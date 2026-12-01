@@ -104,6 +104,16 @@ test('question answers are plain text, because the page prints them without mark
   }
 });
 
+test('the blog list and every post can send an analytics page view', () => {
+  // Analytics only runs on known public pages. The blog was missing from that list, so
+  // visitors who accepted analytics on a post sent nothing.
+  const { analyticsPublicPages } = loadTs('src/lib/analytics-public-pages.ts');
+  assert.ok(Object.hasOwn(analyticsPublicPages, '/blog'));
+  for (const post of posts) {
+    assert.ok(Object.hasOwn(analyticsPublicPages, `/blog/${post.slug}`), `/blog/${post.slug} is not tracked`);
+  }
+});
+
 test('every service lists real guides from the blog', () => {
   const { services } = loadTs('src/lib/services.ts');
   for (const s of services) {

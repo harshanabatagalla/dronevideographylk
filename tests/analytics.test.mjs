@@ -19,6 +19,8 @@ function load(relative, mocks = {}, environment = process.env) {
       if (Object.hasOwn(mocks, name)) return mocks[name];
       const relativeModule = path.resolve(path.dirname(filename), `${name}.ts`);
       if (name.startsWith('./') && fs.existsSync(relativeModule)) return load(relativeModule, mocks, environment);
+      const aliasModule = path.resolve('src', `${name.slice(2)}.ts`);
+      if (name.startsWith('@/') && fs.existsSync(aliasModule)) return load(aliasModule, mocks, environment);
       return localRequire(name);
     }, testModule, testModule.exports, { env: environment },
   );
@@ -116,6 +118,9 @@ test('only supported ranges and public labels are accepted', () => {
   assert.equal(publicPageLabel('/customer/person@example.test'), 'Other pages');
   assert.equal(publicPageLabel('/fleet/alice-smith'), 'Other pages');
   assert.equal(publicPageLabel('/shop/dji-mini-2?email=example'), '/shop/dji-mini-2');
+  assert.equal(publicPageLabel('/blog'), '/blog');
+  assert.equal(publicPageLabel('/blog/bringing-a-drone-to-sri-lanka/'), '/blog/bringing-a-drone-to-sri-lanka');
+  assert.equal(publicPageLabel('/blog/not-a-post'), 'Other pages');
   assert.throws(() => new Ga4Client({ ...config, propertyId: '../../other' }));
 });
 
