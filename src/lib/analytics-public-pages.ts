@@ -2,6 +2,7 @@ import { drones } from "./content";
 import { products } from "./shop";
 import { services } from "./services";
 import { POPULAR, pairPath } from "./compare";
+import { BLOG_PATH, postPath, posts } from "./blog";
 import type { PublicPages } from "./analytics-consent";
 
 // Static published catalog slugs only; no database, form or user-derived titles.
@@ -17,4 +18,7 @@ export const analyticsPublicPages: PublicPages = {
   ...Object.fromEntries(products.map(({ slug }) => [`/shop/${slug}`, `Product: ${slug.replaceAll("-", " ")}`])),
   "/compare": "Compare drones",
   ...Object.fromEntries(POPULAR.map(([a, b]) => [pairPath(a, b), `Compare: ${a.replaceAll("-", " ")} vs ${b.replaceAll("-", " ")}`])),
+  // The blog is where most search visitors land, so every published post is a known public page.
+  [BLOG_PATH]: "Blog",
+  ...Object.fromEntries(posts.map(({ slug }) => [postPath(slug), `Blog: ${slug.replaceAll("-", " ")}`])),
 };
