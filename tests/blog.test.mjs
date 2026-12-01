@@ -96,6 +96,22 @@ test('internal links point at real pages and related posts exist', () => {
   }
 });
 
+test('question answers are plain text, because the page prints them without markup', () => {
+  for (const post of posts) {
+    for (const f of post.faqs) {
+      assert.ok(!/\]\(|\*\*/.test(f.a), `${post.slug}: link or bold in the answer to "${f.q}"`);
+    }
+  }
+});
+
+test('every service lists real guides from the blog', () => {
+  const { services } = loadTs('src/lib/services.ts');
+  for (const s of services) {
+    assert.ok(s.guides.length >= 2, `${s.slug}: needs at least 2 guides`);
+    for (const g of s.guides) assert.ok(getPost(g), `${s.slug}: guide ${g} is not a blog post`);
+  }
+});
+
 test('markup helper removes links and bold', () => {
   assert.equal(plain('Read [our guide](/blog/x) for **all** the rules'), 'Read our guide for all the rules');
 });

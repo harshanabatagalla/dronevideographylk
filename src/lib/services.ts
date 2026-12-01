@@ -39,6 +39,8 @@ export type Service = {
   faqs: ServiceFaq[];
   message: string;
   related: string[];
+  /** Blog post slugs listed as guides for this shoot. Checked by tests/blog.test.mjs. */
+  guides: string[];
 };
 
 export const SERVICES_PATH = "/services";
@@ -160,9 +162,29 @@ export const services: Service[] = [
         q: "Do I get clips for social media?",
         a: ["Yes. Along with the main video, you also get short clips for social media."],
       },
+      {
+        q: "Can you film a proposal or a family photoshoot on our holiday?",
+        a: [
+          "Yes. We film proposals from a distance so the surprise holds, and short family shoots close to where you are staying. We can work alongside a ground photographer if you book one.",
+        ],
+      },
+      {
+        q: "Can I bring my own drone to Sri Lanka instead?",
+        a: [
+          "You can. CAASL says a visitor's drone for temporary use does not go through the import process, but the drone and the pilot must be registered and every flight needs approval. On a short trip it is often easier to book us for the shots that matter.",
+        ],
+      },
     ],
     message: "Hi! I'm planning a trip to Sri Lanka and would like a drone video of my trip. My dates and places are: ",
     related: ["drone-photography", "wedding-drone-videography"],
+    guides: [
+      "drone-shots-of-your-sri-lanka-trip-without-a-drone",
+      "two-week-sri-lanka-route-for-aerial-views",
+      "holiday-photoshoot-in-sri-lanka",
+      "family-holiday-drone-video-in-sri-lanka",
+      "surprise-proposal-drone-video-in-sri-lanka",
+      "bringing-a-drone-to-sri-lanka",
+    ],
   },
   {
     slug: "wedding-drone-videography",
@@ -246,9 +268,21 @@ export const services: Service[] = [
           "As early as you can. Your date is fixed, and some approvals, such as flights in restricted areas, must be requested at least 14 days before the flight.",
         ],
       },
+      {
+        q: "We live abroad. Can you film our destination wedding in Sri Lanka?",
+        a: [
+          "Yes. Most of the planning happens by message. Send us the venue and the date, and we check the approvals and ask the venue for a letter if one is needed.",
+        ],
+      },
     ],
     message: "Hi! We are getting married in Sri Lanka and would like drone filming. Our date and venue are: ",
     related: ["hotel-resort-drone-videography", "travel-drone-videography"],
+    guides: [
+      "destination-wedding-in-sri-lanka",
+      "pre-wedding-shoot-in-sri-lanka",
+      "wedding-drone-video-in-sri-lanka",
+      "surprise-proposal-drone-video-in-sri-lanka",
+    ],
   },
   {
     slug: "hotel-resort-drone-videography",
@@ -322,9 +356,20 @@ export const services: Service[] = [
         q: "Do you film outside Colombo?",
         a: ["Yes. We are based in Colombo and travel to shoots across Sri Lanka."],
       },
+      {
+        q: "Can you film our villa, retreat or surf camp?",
+        a: [
+          "Yes. We film private villas for rental listings, and retreats and camps for their websites, with the guests' agreement and the right approvals.",
+        ],
+      },
     ],
     message: "Hi! I'd like a drone video for our hotel in Sri Lanka. The hotel and location are: ",
     related: ["property-drone-photography", "drone-photography"],
+    guides: [
+      "hotel-drone-video-in-sri-lanka",
+      "drone-video-for-retreats-and-surf-camps-in-sri-lanka",
+      "villa-drone-video-for-rental-listings-in-sri-lanka",
+    ],
   },
   {
     slug: "property-drone-photography",
@@ -393,6 +438,11 @@ export const services: Service[] = [
     ],
     message: "Hi! I'd like drone photos or video of a property in Sri Lanka. The location is: ",
     related: ["hotel-resort-drone-videography", "drone-photography"],
+    guides: [
+      "property-drone-photography-in-sri-lanka",
+      "villa-drone-video-for-rental-listings-in-sri-lanka",
+      "living-in-sri-lanka-with-a-drone",
+    ],
   },
   {
     slug: "drone-photography",
@@ -465,9 +515,22 @@ export const services: Service[] = [
           "Yes, if drones are allowed to fly there. Some places need extra approval, and some cannot be flown at all. Ask us about your place and we will check it.",
         ],
       },
+      {
+        q: "Can you work with our ground photographer?",
+        a: [
+          "Yes. We plan the drone shots around your photographer, so you do not repeat every pose for each camera.",
+        ],
+      },
     ],
     message: "Hi! I'd like drone photos in Sri Lanka. The place and date are: ",
     related: ["travel-drone-videography", "property-drone-photography"],
+    guides: [
+      "holiday-photoshoot-in-sri-lanka",
+      "what-to-wear-for-a-drone-photoshoot-in-sri-lanka",
+      "ella-photoshoot-with-drone-shots",
+      "mirissa-photoshoot-with-drone-shots",
+      "sri-lanka-instagram-spots-checked-for-drones",
+    ],
   },
   {
     slug: "commercial-drone-filming",
@@ -549,6 +612,11 @@ export const services: Service[] = [
     ],
     message: "Hi! We are planning a commercial shoot in Sri Lanka and need a drone operator. The project, dates and places are: ",
     related: ["hotel-resort-drone-videography", "drone-photography"],
+    guides: [
+      "commercial-drone-filming-in-sri-lanka",
+      "drone-video-for-retreats-and-surf-camps-in-sri-lanka",
+      "how-to-choose-a-drone-videographer-in-sri-lanka",
+    ],
   },
 ];
 

@@ -8,6 +8,7 @@ import { EnquiryCta, WhatsAppLink } from "@/components/booking/EnquiryCta";
 import { BookingSteps, DroneList, PhotoGrid } from "@/components/services/ServiceBlocks";
 import { getService, services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { RULES_PATH } from "@/lib/drone-rules";
+import { getPost, postPath, type BlogPost } from "@/lib/blog";
 import { pageMetadata, serviceJsonLd, JsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -29,6 +30,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
 
   const related = s.related.map((r) => getService(r)).filter((r) => r !== undefined);
+  const guides = s.guides.map((g) => getPost(g)).filter((p): p is BlogPost => p !== undefined);
 
   return (
     <>
@@ -156,6 +158,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             }))}
           />
         </div>
+
+        {guides.length > 0 && (
+          <div className="mt-12">
+            <h2 className="font-display text-xl font-semibold text-night">Guides for this shoot</h2>
+            <ul className="mt-4 divide-y divide-night/10 border-y border-night/10">
+              {guides.map((p) => (
+                <li key={p.slug}>
+                  <Link href={postPath(p.slug)} className="group block py-4">
+                    <span className="font-semibold text-night group-hover:text-ocean">{p.title}</span>
+                    <span className="mt-1 block text-sm text-night/65">{p.excerpt}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {related.length > 0 && (
           <div className="mt-12">

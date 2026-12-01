@@ -30,6 +30,26 @@ import { knuckles } from "@/content/blog/drone-filming-in-the-knuckles-range-and
 import { waterfalls } from "@/content/blog/drone-filming-at-sri-lankan-waterfalls";
 import { eastCoast } from "@/content/blog/drone-filming-at-arugam-bay-and-the-east-coast";
 import { northwest } from "@/content/blog/drone-filming-in-kalpitiya-and-the-northwest";
+import { noDrone } from "@/content/blog/drone-shots-of-your-sri-lanka-trip-without-a-drone";
+import { chooseVideographer } from "@/content/blog/how-to-choose-a-drone-videographer-in-sri-lanka";
+import { bringingDrone } from "@/content/blog/bringing-a-drone-to-sri-lanka";
+import { under250 } from "@/content/blog/flying-a-drone-under-250g-in-sri-lanka";
+import { permitCost } from "@/content/blog/drone-permit-cost-in-sri-lanka";
+import { residentDrone } from "@/content/blog/living-in-sri-lanka-with-a-drone";
+import { twoWeekRoute } from "@/content/blog/two-week-sri-lanka-route-for-aerial-views";
+import { whatToWear } from "@/content/blog/what-to-wear-for-a-drone-photoshoot-in-sri-lanka";
+import { proposal } from "@/content/blog/surprise-proposal-drone-video-in-sri-lanka";
+import { holidayShoot } from "@/content/blog/holiday-photoshoot-in-sri-lanka";
+import { familyHoliday } from "@/content/blog/family-holiday-drone-video-in-sri-lanka";
+import { destinationWedding } from "@/content/blog/destination-wedding-in-sri-lanka";
+import { preWedding } from "@/content/blog/pre-wedding-shoot-in-sri-lanka";
+import { surf } from "@/content/blog/surf-drone-video-in-sri-lanka";
+import { villaListing } from "@/content/blog/villa-drone-video-for-rental-listings-in-sri-lanka";
+import { retreats } from "@/content/blog/drone-video-for-retreats-and-surf-camps-in-sri-lanka";
+import { nineArch } from "@/content/blog/nine-arch-bridge-drone-video";
+import { instaSpots } from "@/content/blog/sri-lanka-instagram-spots-checked-for-drones";
+import { ellaShoot } from "@/content/blog/ella-photoshoot-with-drone-shots";
+import { mirissaShoot } from "@/content/blog/mirissa-photoshoot-with-drone-shots";
 
 /**
  * Blog posts are plain data, so every page, the sitemap and the tests read the same source.
@@ -114,6 +134,27 @@ export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
  * stays first and the home page shows the three most useful ones.
  */
 export const posts: BlogPost[] = [
+  // Round 3 (December 2026): written for visitors, planning a trip or already here.
+  noDrone,
+  chooseVideographer,
+  bringingDrone,
+  twoWeekRoute,
+  under250,
+  permitCost,
+  residentDrone,
+  whatToWear,
+  proposal,
+  holidayShoot,
+  familyHoliday,
+  destinationWedding,
+  preWedding,
+  surf,
+  villaListing,
+  retreats,
+  nineArch,
+  instaSpots,
+  ellaShoot,
+  mirissaShoot,
   pillar,
   places,
   season,
