@@ -301,6 +301,34 @@ export default function DroneRulesPage() {
                       ),
                     },
                     {
+                      q: "Can I bring my drone into Sri Lanka as a tourist?",
+                      a: (
+                        <p>
+                          Yes. CAASL says its drone import process is only for drones brought in for permanent use. A
+                          visitor&apos;s drone for temporary use does not go through it, and you apply for flight
+                          approval on the online portal instead. The drone and the pilot still need registering.{" "}
+                          <Link href="/blog/bringing-a-drone-to-sri-lanka" className="font-semibold text-ocean hover:underline">
+                            Read our guide to bringing a drone to Sri Lanka
+                          </Link>
+                          .
+                        </p>
+                      ),
+                    },
+                    {
+                      q: "How much does a drone permit cost in Sri Lanka?",
+                      a: (
+                        <p>
+                          CAASL does not list a drone fee in its published fee schedule, and its drone portal shows
+                          none on its public pages, so check the portal when you apply. The cost you can plan is
+                          insurance for a drone of 250 g or more.{" "}
+                          <Link href="/blog/drone-permit-cost-in-sri-lanka" className="font-semibold text-ocean hover:underline">
+                            See what a drone permit costs in money and time
+                          </Link>
+                          .
+                        </p>
+                      ),
+                    },
+                    {
                       q: "How long does drone approval take?",
                       a: (
                         <p>
