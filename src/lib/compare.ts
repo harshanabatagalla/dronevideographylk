@@ -670,10 +670,23 @@ export const isPopularExact = (a: string, b: string) => {
   return Boolean(p && p[0] === a && p[1] === b);
 };
 
-/** Link to compare two drones, in the popular order when there is one. */
-export function comparePath(a: string, b: string): string {
+const listOrder = new Map(drones.map((d, i) => [d.slug, i]));
+
+/**
+ * The one order a pair is served in: the popular order when there is one, otherwise the
+ * order of the drone list. Without this, "a vs b" and "b vs a" were two URLs for one page,
+ * and Google crawled both.
+ */
+export function canonicalPair(a: string, b: string): [string, string] {
   const p = popularPair(a, b);
-  return p ? pairPath(p[0], p[1]) : pairPath(a, b);
+  if (p) return p;
+  return (listOrder.get(a) ?? 0) <= (listOrder.get(b) ?? 0) ? [a, b] : [b, a];
+}
+
+/** Link to compare two drones, always in the pair's canonical order. */
+export function comparePath(a: string, b: string): string {
+  const [x, y] = canonicalPair(a, b);
+  return pairPath(x, y);
 }
 
 /** Popular comparisons that include this drone. */

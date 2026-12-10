@@ -83,6 +83,14 @@ test('pair links parse both ways and popular pairs are valid and unique', () => 
     assert.equal(y.slug, b);
     assert.equal(c.comparePath(b, a), `/compare/${a}-vs-${b}`, 'reversed popular pair should link to the listed order');
   }
+  // Every pair, popular or not, has one URL whichever order it is asked for in.
+  for (const x of drones) for (const y of drones) {
+    if (x.slug === y.slug) continue;
+    const path = c.comparePath(x.slug, y.slug);
+    assert.equal(path, c.comparePath(y.slug, x.slug), `${x.slug} and ${y.slug} link to two different URLs`);
+    const [first, second] = c.canonicalPair(x.slug, y.slug);
+    assert.equal(path, `/compare/${first}-vs-${second}`);
+  }
   const keys = POPULAR.map(([a, b]) => [a, b].sort().join('|'));
   assert.equal(new Set(keys).size, keys.length, 'a popular pair is listed twice');
   assert.equal(c.parsePair('dji-air-3s-vs-dji-air-3s'), null);
