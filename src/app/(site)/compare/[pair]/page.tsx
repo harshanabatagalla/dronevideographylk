@@ -22,6 +22,7 @@ import {
   advantages,
   areaScores,
   biggestDifferences,
+  canonicalPair,
   comparePath,
   drones,
   pairPath,
@@ -80,8 +81,9 @@ export default async function PairPage({ params }: Params) {
   const found = parsePair(pair);
   if (!found) notFound();
   const [a, b] = found;
-  const popular = popularPair(a.slug, b.slug);
-  if (popular && popular[0] !== a.slug) permanentRedirect(pairPath(popular[0], popular[1]));
+  // Every pair has one URL: the reverse order redirects to it.
+  const [first, second] = canonicalPair(a.slug, b.slug);
+  if (first !== a.slug) permanentRedirect(pairPath(first, second));
 
   const verdict = ruling(a, b);
   const sa = areaScores(a);

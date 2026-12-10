@@ -207,7 +207,11 @@ export const products: ShopProduct[] = [
       "Colours are harder to fix when you edit.",
       "The camera cable can break in a hard crash.",
     ],
-    goodToKnow: ["DJI does not make this drone any more. The Mini 4K replaced it."],
+    goodToKnow: [
+      "DJI does not make this drone any more. The Mini 4K replaced it.",
+      "We still fly a Mini 2 on our own shoots. At 249 g it is quiet near people, so we use it for villages, temples and tight spaces.",
+      "At 249 g it is under Sri Lanka's 250 g insurance line, but a camera drone still has to be registered with CAASL before it flies.",
+    ],
   },
   {
     slug: "dji-mini-2-se",
