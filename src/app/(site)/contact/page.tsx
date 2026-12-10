@@ -116,6 +116,17 @@ export default async function ContactPage() {
               </ul>
             </div>
 
+            <div className="mt-8 rounded-2xl border border-night/10 bg-white p-5">
+              <h2 className="font-display text-lg font-semibold text-night">Already filmed with us?</h2>
+              <p className="mt-2 text-sm text-night/70">
+                A short Google review helps other travellers find us. Tell people what you filmed and where.
+              </p>
+              {/* A plain link: /review is a redirect to Google, not a page to prefetch. */}
+              <a href="/review" className="mt-3 inline-flex text-sm font-semibold text-ocean hover:underline">
+                Leave a Google review
+              </a>
+            </div>
+
             {socialLinks.length > 0 && (
               <div className="mt-8">
                 <h3 className="font-display text-lg font-semibold text-night">Follow our flights</h3>

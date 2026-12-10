@@ -19,6 +19,9 @@ export const site = {
   email: "sankalpabandara60@gmail.com",
   phone: "+94 77 540 6357",
   address: "Colombo, Sri Lanka",
+  // The Google Business Profile's own review form, from "Ask for reviews" (checked 2026-12-10).
+  // Share it as dronevideography.lk/review, which redirects here.
+  googleReviewUrl: "https://g.page/r/CaQLKOdxT6aDEBM/review",
   // Social links, editable from the admin dashboard. Only add profiles that exist:
   // the YouTube handle that used to sit here returned 404.
   socials: {
