@@ -22,8 +22,8 @@ const UPDATED = {
   /** The "Read before you book" block. */
   home: "2026-11-09",
   servicesHub: "2026-11-09",
-  /** Guide lists and new questions on every service page. */
-  services: "2026-12-01",
+  /** The "What changes the price" list on every service page. */
+  services: "2026-12-11",
   /** Two new questions. RULES_REVIEWED is a separate date: when the rules themselves were re checked. */
   rules: "2026-12-01",
   locations: "2026-11-09",
