@@ -1,6 +1,6 @@
 import { Section, SectionHeading, Button } from "@/components/ui/Section";
 import { PostRow } from "@/components/blog/PostRow";
-import { posts } from "@/lib/blog";
+import { HOME_POSTS } from "@/lib/blog";
 
 /** Three guides on the home page, so readers and search engines find the blog from the top page. */
 export function LatestPosts() {
@@ -11,7 +11,7 @@ export function LatestPosts() {
         subtitle="Plain guides to the places, the weather, the rules and the cost of drone filming in Sri Lanka."
       />
       <ul className="mt-10 border-t border-night/20">
-        {posts.slice(0, 3).map((p) => (
+        {HOME_POSTS.map((p) => (
           <PostRow key={p.slug} post={p} />
         ))}
       </ul>
