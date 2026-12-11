@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { formatLkr, getSku } from "@/lib/shop";
 import { whatsappHref } from "@/lib/site";
+import { CART_PRICE_NOTE } from "@/lib/business-facts";
 import { postJson } from "@/lib/api-client";
 import { useCart } from "./CartProvider";
 import Image from "next/image";
@@ -154,9 +155,7 @@ export function CartView() {
           <span className="font-medium text-night/70">Total</span>
           <span className="num font-display text-2xl font-medium text-night">{formatLkr(total)}</span>
         </div>
-        <p className="mt-2 text-xs text-night/65">
-          Prices in Sri Lankan rupees. We confirm stock, the final price and any delivery cost before you pay.
-        </p>
+        <p className="mt-2 text-xs text-night/65">{CART_PRICE_NOTE}</p>
       </div>
 
       <form onSubmit={onSubmit} className="h-fit space-y-4 rounded-3xl border border-night/10 bg-white p-6">

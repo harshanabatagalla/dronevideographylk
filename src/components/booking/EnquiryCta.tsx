@@ -3,13 +3,9 @@ import { Icon } from "@/components/ui/Icon";
 import { buildWhatsappHref } from "@/lib/site";
 import { getSettings } from "@/lib/db";
 
-export const WHAT_TO_SEND = [
-  "Your travel or shoot date",
-  "The place or places in Sri Lanka",
-  "The type of shoot, for example a trip, wedding, hotel or property",
-  "How many hours or days you need",
-  "What you want in the final video or photos",
-];
+import { WHAT_TO_SEND } from "@/lib/business-facts";
+
+export { WHAT_TO_SEND };
 
 /** WhatsApp link that uses the number from admin settings. */
 export async function WhatsAppLink({

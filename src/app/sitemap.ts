@@ -27,8 +27,8 @@ const UPDATED = {
   /** Two new questions. RULES_REVIEWED is a separate date: when the rules themselves were re checked. */
   rules: "2026-12-01",
   locations: "2026-11-09",
-  /** The Google review box. */
-  contact: "2026-12-10",
+  /** The "Buying a drone?" box. */
+  contact: "2026-12-11",
   shop: "2026-09-21",
   credits: "2026-11-14",
 } as const;

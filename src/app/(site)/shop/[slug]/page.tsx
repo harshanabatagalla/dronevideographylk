@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `Wind resistance ${windLabel(p)}.`,
     ]),
     path: `/shop/${p.slug}`,
+    textView: true,
     ...(p.image ? { image: p.image } : {}),
   });
 }

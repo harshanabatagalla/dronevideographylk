@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { formatLkr, type ShopProduct } from "@/lib/shop";
 import { whatsappHref } from "@/lib/site";
+import { PRODUCT_PRICE_NOTE } from "@/lib/business-facts";
 import { AddToCartButton } from "./AddToCartButton";
 
 /**
@@ -65,10 +66,7 @@ export function VariantPicker({ product }: { product: ShopProduct }) {
         </a>
       </div>
 
-      <p className="mt-4 text-xs text-night/65">
-        Prices follow the DJI distributor in Sri Lanka and can change. We confirm the final price and
-        delivery before you pay. Payment is by bank transfer or cash on delivery.
-      </p>
+      <p className="mt-4 text-xs text-night/65">{PRODUCT_PRICE_NOTE}</p>
     </div>
   );
 }

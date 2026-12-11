@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: postPath(post.slug),
     type: "article",
     image: photo?.poster,
+    textView: true,
   });
   return {
     ...base,

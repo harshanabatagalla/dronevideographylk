@@ -8,9 +8,9 @@ const LINK =
 /**
  * Renders post text with the two kinds of markup the blog allows: [text](link) and **bold**.
  * Links that start with a slash are internal. Everything else opens in a new tab.
- * Nothing is ever passed to innerHTML.
+ * Nothing is ever passed to innerHTML. `linkClass` lets other sections keep their own link style.
  */
-export function Inline({ text }: { text: string }) {
+export function Inline({ text, linkClass = LINK }: { text: string; linkClass?: string }) {
   return (
     <>
       {text.split(TOKEN).map((part, i) => {
@@ -18,11 +18,11 @@ export function Inline({ text }: { text: string }) {
         if (link) {
           const [, label, href] = link;
           return href.startsWith("/") ? (
-            <Link key={i} href={href} className={LINK}>
+            <Link key={i} href={href} className={linkClass}>
               {label}
             </Link>
           ) : (
-            <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+            <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
               {label}
             </a>
           );

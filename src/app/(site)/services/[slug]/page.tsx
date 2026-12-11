@@ -6,10 +6,11 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Faq } from "@/components/ui/Faq";
 import { EnquiryCta, WhatsAppLink } from "@/components/booking/EnquiryCta";
 import { BookingSteps, DroneList, PhotoGrid } from "@/components/services/ServiceBlocks";
-import { getService, services, servicePath, SERVICES_PATH } from "@/lib/services";
+import { PRICE_FACTORS, getService, services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { RULES_PATH } from "@/lib/drone-rules";
 import { getPost, postPath, type BlogPost } from "@/lib/blog";
 import { pageMetadata, serviceJsonLd, JsonLd } from "@/lib/seo";
+import { BASE_AND_AREA, PERMIT_HELP, PRICE_INTRO } from "@/lib/business-facts";
 
 export const dynamicParams = false;
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMetadata({ title: s.title, description: s.description, path: servicePath(s.slug) });
+  return pageMetadata({ title: s.title, description: s.description, path: servicePath(s.slug), textView: true });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -93,19 +94,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-3xl border border-night/10 bg-sand/60 p-6">
               <h2 className="font-display text-xl font-semibold text-night">Drone permits</h2>
-              <p className="mt-2 text-sm leading-relaxed text-night/70">
-                When we fly for you, we handle the drone approval as the operator. Some places need extra
-                letters or approvals, and a few cannot be flown.
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-night/70">{PERMIT_HELP}</p>
               <Link href={RULES_PATH} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:underline">
                 Read the Sri Lanka drone rules <Icon name="arrow-right" size={14} />
               </Link>
             </div>
             <div className="rounded-3xl border border-night/10 bg-white p-6">
               <h2 className="font-display text-xl font-semibold text-night">Where we film</h2>
-              <p className="mt-2 text-sm leading-relaxed text-night/70">
-                We are based in Colombo and film across the island, from the coasts to the hill country.
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-night/70">{BASE_AND_AREA}</p>
               <Link href="/locations" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:underline">
                 See our filming locations <Icon name="arrow-right" size={14} />
               </Link>
@@ -145,6 +141,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="mt-8">
             <BookingSteps />
           </div>
+          <h3 className="mt-12 font-display text-xl font-semibold text-night">What changes the price</h3>
+          <p className="mt-3 max-w-2xl leading-relaxed text-night/70">{PRICE_INTRO}</p>
+          <ul className="mt-4 space-y-3">
+            {PRICE_FACTORS.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-night/75">
+                <span className="mt-1 shrink-0 text-teal">
+                  <Icon name="check" size={12} />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </Section>
       </div>
 
