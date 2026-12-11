@@ -7,12 +7,15 @@ import { CloudflareEmailOff } from "@/components/ui/CloudflareEmailOff";
 import { buildWhatsappHref } from "@/lib/site";
 import { getSettings } from "@/lib/db";
 import { pageMetadata } from "@/lib/seo";
+import { CONTACT_INTRO, REPLY_TIME, SHOP_PAYMENT } from "@/lib/business-facts";
+import Link from "next/link";
 
 export const metadata = pageMetadata({
   title: "Book a Drone Shoot in Sri Lanka",
   description:
-    "Get a price for drone filming in Sri Lanka for your trip, wedding, hotel or property. Message us on WhatsApp or send an enquiry. We reply within 24 hours.",
+    `Get a price for drone filming in Sri Lanka for your trip, wedding, hotel or property. Message us on WhatsApp or send an enquiry. ${REPLY_TIME}`,
   path: "/contact",
+  textView: true,
 });
 
 export default async function ContactPage() {
@@ -33,10 +36,7 @@ export default async function ContactPage() {
         crumbs={[{ name: "Contact", path: "/contact" }]}
         title="Contact us about your drone shoot"
         intro={
-          <p>
-            Tell us your dates and the shots you want. WhatsApp is the fastest way to reach us, and you can
-            message us before you arrive in Sri Lanka.
-          </p>
+          <p>{CONTACT_INTRO}</p>
         }
       />
 
@@ -114,6 +114,14 @@ export default async function ContactPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-night/10 bg-white p-5">
+              <h2 className="font-display text-lg font-semibold text-night">Buying a drone?</h2>
+              <p className="mt-2 text-sm text-night/70">{SHOP_PAYMENT}</p>
+              <Link href="/shop" className="mt-3 inline-flex text-sm font-semibold text-ocean hover:underline">
+                See drone prices in the shop
+              </Link>
             </div>
 
             <div className="mt-8 rounded-2xl border border-night/10 bg-white p-5">

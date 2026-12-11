@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "./site";
+import { textViewPath } from "./negotiate";
 
 /** Raster share image. SVG og:images are ignored by Facebook, WhatsApp and most chat apps. */
 export const OG_IMAGE = "/og-image.jpg";
@@ -21,6 +22,7 @@ export function fitDescription(sentences: string[], max = 158): string {
 /**
  * Build consistent page metadata (title, description, Open Graph, Twitter,
  * canonical). Every public page uses this so titles and canonicals never drift.
+ * `textView` adds <link rel="alternate" type="text/markdown"> to the page's text view at /agent.
  */
 export function pageMetadata({
   title,
@@ -28,12 +30,14 @@ export function pageMetadata({
   path = "/",
   image = OG_IMAGE,
   type = "website",
+  textView = false,
 }: {
   title: string;
   description?: string;
   path?: string;
   image?: string;
   type?: "website" | "article";
+  textView?: boolean;
 }): Metadata {
   const url = `${site.url}${path}`;
   const fullTitle = path === "/" ? title : `${title} | ${site.brand}`;
@@ -42,7 +46,10 @@ export function pageMetadata({
     // Absolute, so the root layout's "%s | brand" template doesn't add the brand twice.
     title: { absolute: fullTitle },
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(textView ? { types: { "text/markdown": `${site.url}${textViewPath(path)}` } } : {}),
+    },
     openGraph: {
       type,
       url,
@@ -87,6 +94,7 @@ export function localBusinessJsonLd(sameAs: string[] = []) {
       addressCountry: "LK",
     },
     areaServed: { "@type": "Country", name: "Sri Lanka" },
+    hasMap: site.googleMapsUrl,
     knowsAbout: [
       "Drone videography",
       "Aerial photography",

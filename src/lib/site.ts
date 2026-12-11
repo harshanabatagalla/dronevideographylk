@@ -22,6 +22,9 @@ export const site = {
   // The Google Business Profile's own review form, from "Ask for reviews" (checked 2026-12-10).
   // Share it as dronevideography.lk/review, which redirects here.
   googleReviewUrl: "https://g.page/r/CaQLKOdxT6aDEBM/review",
+  // The Business Profile on Google Maps, by its place id (cid), so search engines know which
+  // Maps listing is ours. Other drone businesses nearby use similar names.
+  googleMapsUrl: "https://www.google.com/maps?cid=9486357015730588580",
   // Social links, editable from the admin dashboard. Only add profiles that exist:
   // the YouTube handle that used to sit here returned 404.
   socials: {

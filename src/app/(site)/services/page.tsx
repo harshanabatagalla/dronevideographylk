@@ -7,12 +7,14 @@ import { BookingSteps } from "@/components/services/ServiceBlocks";
 import { PRICE_FACTORS, services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { PERMIT_PATH, RULES_PATH } from "@/lib/drone-rules";
 import { pageMetadata } from "@/lib/seo";
+import { PRICE_INTRO, SERVICES_INTRO } from "@/lib/business-facts";
 
 export const metadata = pageMetadata({
   title: "Drone Filming Services in Sri Lanka",
   description:
     "Drone videography and photography in Sri Lanka for trips, weddings, hotels and property. See what each shoot includes, what changes the price and how to book.",
   path: SERVICES_PATH,
+  textView: true,
 });
 
 export default function ServicesPage() {
@@ -22,10 +24,7 @@ export default function ServicesPage() {
         crumbs={[{ name: "Drone Services", path: SERVICES_PATH }]}
         title="Drone filming services in Sri Lanka"
         intro={
-          <p>
-            We film and photograph from the air for travellers, couples, hotels and property owners across Sri
-            Lanka. Choose a service below, or send us your plan and we will suggest the right shoot.
-          </p>
+          <p>{SERVICES_INTRO}</p>
         }
       >
         <WhatsAppLink message="Hi! I'd like to ask about a drone shoot in Sri Lanka. My plan is: ">
@@ -61,9 +60,7 @@ export default function ServicesPage() {
         <div className="grid gap-8 lg:grid-cols-2">
           <section className="rounded-3xl border border-night/10 bg-white p-7">
             <h2 className="font-display text-2xl font-medium text-night">How much does drone filming cost?</h2>
-            <p className="mt-3 leading-relaxed text-night/70">
-              There is no single price, because every shoot is different. These things change the price:
-            </p>
+            <p className="mt-3 leading-relaxed text-night/70">{PRICE_INTRO}</p>
             <ul className="mt-4 space-y-2.5">
               {PRICE_FACTORS.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-night/75">

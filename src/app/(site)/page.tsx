@@ -16,6 +16,7 @@ export const metadata = pageMetadata({
   title: `Drone Videography in Sri Lanka | ${site.brand}`,
   description: site.description,
   path: "/",
+  textView: true,
 });
 
 export default function Home() {
