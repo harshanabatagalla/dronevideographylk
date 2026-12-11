@@ -137,6 +137,9 @@ test('the home and contact text views carry the home questions, the contact rout
   for (const text of [site.phone, site.email, 'https://wa.me/', facts.REPLY_TIME, ...facts.WHAT_TO_SEND]) {
     assert.ok(contact.includes(text), text);
   }
+  assert.ok(contact.includes(facts.CONTACT_INTRO), "contact intro");
+  assert.ok(view("/services").includes(facts.SERVICES_INTRO), "services intro");
+  assert.ok(view("/shop").includes(facts.SHOP_INTRO), "shop intro");
   // The index at /agent lists every text view and the pages that have none yet.
   for (const path of agentPaths()) assert.ok(home.includes(path === '/' ? `${site.url}/agent` : `${site.url}/agent${path}`), path);
 });

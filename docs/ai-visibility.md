@@ -37,8 +37,8 @@ The sitemap lists only the normal pages. robots.txt is unchanged.
 
 To change a fact, change it in one of these files. The page and the text view change together on
 the next deploy. Each key fact in `business-facts.ts` records its source, the day it was checked and
-what should make someone check it again. `OWNER_TO_CONFIRM` lists claims that wait for the owner
-and are kept out of the key facts.
+what should make someone check it again. A claim the owner has not confirmed does not go in the
+key facts.
 
 `tests/agent-view.test.mjs` checks that every text view carries the page's headings, questions,
 prices and payment terms, that no dollar price or stock claim appears, and that the list of pages

@@ -7,7 +7,7 @@
  *
  * Each fact records where it comes from, when it was last checked and what should make someone
  * check it again. Only facts the business already publishes go here. Claims that still wait for
- * the owner are listed in OWNER_TO_CONFIRM and are kept out of the key facts summary.
+ * the owner are kept out of this file until the owner confirms them.
  *
  * Copy rules: plain English, no dashes or hyphens, no marketing filler. The same text is shown to
  * people and to AI assistants, so write it for people.
@@ -46,6 +46,15 @@ export const WHAT_TO_SEND = [
   "How many hours or days you need",
   "What you want in the final video or photos",
 ];
+
+/** Page introductions shown under the title. */
+export const SERVICES_INTRO =
+  "We film and photograph from the air for travellers, couples, hotels and property owners across Sri Lanka. Choose a service below, or send us your plan and we will suggest the right shoot.";
+export const CONTACT_INTRO =
+  "Tell us your dates and the shots you want. WhatsApp is the fastest way to reach us, and you can message us before you arrive in Sri Lanka.";
+export const SHOP_INTRO =
+  "DJI drones from the Mavic Mini to the Mavic 3 Cine, with spare batteries, propellers and tools. Each drone comes as a standard kit or a Fly More Combo.";
+export const SHOP_WHATSAPP_MESSAGE = "Hi! Can you help me choose a DJI drone to buy?";
 
 /** Above the price factors on /services and every service page. */
 export const PRICE_INTRO = "There is no single price, because every shoot is different. These things change the price:";
@@ -183,27 +192,4 @@ export const NOT_STATED = [
   "How long editing takes and how files are delivered",
   "Delivery times and delivery costs for shop orders",
   "Warranty terms for drones bought in the shop",
-];
-
-/**
- * Claims that need the owner before they go into the key facts. They stay on the pages where they
- * already are until the owner confirms or removes them. Nothing here is rendered.
- */
-export const OWNER_TO_CONFIRM = [
-  {
-    claim: "\"A licensed, insured pilot flies every one.\" (/fleet)",
-    need: "The pilot registration or licence and the insurer, or remove the sentence.",
-  },
-  {
-    claim: "Fleet: the store lists DJI Air 3S, Mavic 4 Pro and Avata 360; the owner's own files show Air 3, Mini 2, Mavic Air 2 and Mavic 2 Pro.",
-    need: "Which drones the business owns today. Service pages promise 6K with the Mavic 4 Pro and 8K 360 with the Avata 360.",
-  },
-  {
-    claim: "All 23 shop drones are marked in stock (inStock: true), and the 7 priced ones carry InStock in their Product markup, while the pages say stock is confirmed after you order.",
-    need: "Either real stock levels, or mark them as available to order.",
-  },
-  {
-    claim: "Cancellation, deposit and refund terms are not published.",
-    need: "The terms the business actually uses, if it wants them shown.",
-  },
 ];

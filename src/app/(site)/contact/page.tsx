@@ -7,7 +7,7 @@ import { CloudflareEmailOff } from "@/components/ui/CloudflareEmailOff";
 import { buildWhatsappHref } from "@/lib/site";
 import { getSettings } from "@/lib/db";
 import { pageMetadata } from "@/lib/seo";
-import { REPLY_TIME, SHOP_PAYMENT } from "@/lib/business-facts";
+import { CONTACT_INTRO, REPLY_TIME, SHOP_PAYMENT } from "@/lib/business-facts";
 import Link from "next/link";
 
 export const metadata = pageMetadata({
@@ -36,10 +36,7 @@ export default async function ContactPage() {
         crumbs={[{ name: "Contact", path: "/contact" }]}
         title="Contact us about your drone shoot"
         intro={
-          <p>
-            Tell us your dates and the shots you want. WhatsApp is the fastest way to reach us, and you can
-            message us before you arrive in Sri Lanka.
-          </p>
+          <p>{CONTACT_INTRO}</p>
         }
       />
 

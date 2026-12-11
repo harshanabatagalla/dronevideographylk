@@ -24,7 +24,11 @@ import {
   NOT_STATED,
   PRICE_INTRO,
   PRODUCT_PRICE_NOTE,
+  CONTACT_INTRO,
   REPLY_TIME,
+  SERVICES_INTRO,
+  SHOP_INTRO,
+  SHOP_WHATSAPP_MESSAGE,
   SHOP_PAYMENT,
   SHOP_PRICES,
   SHOP_REGISTRATION,
@@ -185,7 +189,7 @@ function index(): string {
 function servicesHub(data: AgentData): string {
   return doc([
     header("Drone filming services in Sri Lanka", SERVICES_PATH, data),
-    "We film and photograph from the air for travellers, couples, hotels and property owners across Sri Lanka. Choose a service below, or send us your plan and we will suggest the right shoot.",
+    SERVICES_INTRO,
     keyFacts(),
     `## Services\n\n${services.map((s) => `### ${s.title}\n\n${s.cardText}\n\n${url(servicePath(s.slug))}`).join("\n\n")}`,
     `## How booking works\n\n${BOOKING_STEPS.map((b, i) => `${i + 1}. **${b.title}.** ${b.text}`).join("\n")}`,
@@ -230,7 +234,7 @@ function contact(data: AgentData): string {
   const socials = Object.entries(s.socials).filter(([, href]) => Boolean(href));
   return doc([
     header("Contact us about your drone shoot", "/contact", data),
-    "Tell us your dates and the shots you want. WhatsApp is the fastest way to reach us, and you can message us before you arrive in Sri Lanka.",
+    CONTACT_INTRO,
     nextStep(data, s.whatsappMessage),
     `## Based in\n\n${s.address}. We film all over the island.`,
     `## What to send us\n\n${list(WHAT_TO_SEND)}`,
@@ -250,7 +254,7 @@ function shop(data: AgentData): string {
   const products = getProducts();
   return doc([
     header("DJI drone prices in Sri Lanka", "/shop", data),
-    "DJI drones from the Mavic Mini to the Mavic 3 Cine, with batteries, propellers and tools.",
+    SHOP_INTRO,
     `## How payment works\n\n${SHOP_PAYMENT}`,
     `## About prices\n\n${SHOP_PRICES}`,
     `## Flying in Sri Lanka\n\n${SHOP_REGISTRATION} Read the drone rules: ${url(RULES_PATH)}`,
@@ -267,7 +271,7 @@ function shop(data: AgentData): string {
       accessories.map((a) => [a.name, a.fits, typeof a.lkr === "number" ? formatLkr(a.lkr) : "Price on request"]),
     )}`,
     notStated(),
-    nextStep(data, "Hi! Can you help me pick a drone? I want it for: "),
+    nextStep(data, SHOP_WHATSAPP_MESSAGE),
   ]);
 }
 

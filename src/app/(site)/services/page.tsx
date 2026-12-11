@@ -7,7 +7,7 @@ import { BookingSteps } from "@/components/services/ServiceBlocks";
 import { PRICE_FACTORS, services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { PERMIT_PATH, RULES_PATH } from "@/lib/drone-rules";
 import { pageMetadata } from "@/lib/seo";
-import { PRICE_INTRO } from "@/lib/business-facts";
+import { PRICE_INTRO, SERVICES_INTRO } from "@/lib/business-facts";
 
 export const metadata = pageMetadata({
   title: "Drone Filming Services in Sri Lanka",
@@ -24,10 +24,7 @@ export default function ServicesPage() {
         crumbs={[{ name: "Drone Services", path: SERVICES_PATH }]}
         title="Drone filming services in Sri Lanka"
         intro={
-          <p>
-            We film and photograph from the air for travellers, couples, hotels and property owners across Sri
-            Lanka. Choose a service below, or send us your plan and we will suggest the right shoot.
-          </p>
+          <p>{SERVICES_INTRO}</p>
         }
       >
         <WhatsAppLink message="Hi! I'd like to ask about a drone shoot in Sri Lanka. My plan is: ">
