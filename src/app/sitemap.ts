@@ -4,16 +4,38 @@ import { footage } from "@/lib/content";
 import { products } from "@/lib/shop";
 import { services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { PERMIT_PATH, RULES_PATH, RULES_REVIEWED } from "@/lib/drone-rules";
-import { BLOG_PATH, getPhoto, postPath, posts } from "@/lib/blog";
+import { BLOG_PATH, HOME_POSTS, getPhoto, getPost, postPath, posts } from "@/lib/blog";
 import { COMPARE_PATH, COMPARE_UPDATED, POPULAR, getCompareDrone, pairPath } from "@/lib/compare";
 
 /**
- * lastModified is the date the page content last changed in a meaningful way,
- * not the build time. Update the constant when you change a page's content.
+ * lastModified is the date a page's text or links last changed, not the build time and not a
+ * design change. Google only trusts lastmod when it is accurate, and it uses a newer date as a
+ * reason to crawl the page again and find the new links on it.
+ *
+ * Update the date here when you change a page. Pages that list blog posts also take the newest
+ * listed post's date by themselves (see `newest` below), so putting a new post on the home page
+ * or in a service page's guide list moves that page's date without a manual edit.
  */
-const SITE_UPDATED = "2026-09-28";
-const SHOP_UPDATED = "2026-09-21";
-const CREDITS_UPDATED = "2026-09-23";
+const UPDATED = {
+  /** Portfolio and fleet: no text change since the SEO overhaul. */
+  site: "2026-09-28",
+  /** The "Read before you book" block. */
+  home: "2026-11-09",
+  servicesHub: "2026-11-09",
+  /** Guide lists and new questions on every service page. */
+  services: "2026-12-01",
+  /** Two new questions. RULES_REVIEWED is a separate date: when the rules themselves were re checked. */
+  rules: "2026-12-01",
+  locations: "2026-11-09",
+  /** The Google review box. */
+  contact: "2026-12-10",
+  shop: "2026-09-21",
+  credits: "2026-11-14",
+} as const;
+
+/** The latest of some YYYY-MM-DD dates. */
+const newest = (first: string, ...rest: (string | undefined)[]) =>
+  rest.reduce<string>((a, d) => (d && d > a ? d : a), first);
 
 const abs = (path: string) => `${site.url}${path}`;
 const photo = (id: string) => footage.find((f) => f.id === id);
@@ -24,33 +46,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const allPhotos = footage.map((f) => abs(f.poster));
 
   const core: MetadataRoute.Sitemap = [
-    { url: abs("/"), lastModified: SITE_UPDATED, images: allPhotos.slice(0, 6) },
-    { url: abs(SERVICES_PATH), lastModified: SITE_UPDATED },
-    { url: abs(RULES_PATH), lastModified: RULES_REVIEWED },
+    { url: abs("/"), lastModified: newest(UPDATED.home, ...HOME_POSTS.map((p) => p.published)), images: allPhotos.slice(0, 6) },
+    { url: abs(SERVICES_PATH), lastModified: UPDATED.servicesHub },
+    { url: abs(RULES_PATH), lastModified: newest(UPDATED.rules, RULES_REVIEWED) },
     { url: abs(PERMIT_PATH), lastModified: RULES_REVIEWED },
-    { url: abs("/locations"), lastModified: SITE_UPDATED, images: allPhotos },
-    { url: abs("/portfolio"), lastModified: SITE_UPDATED, images: allPhotos },
-    { url: abs("/fleet"), lastModified: SITE_UPDATED },
-    { url: abs("/shop"), lastModified: SHOP_UPDATED },
-    { url: abs("/contact"), lastModified: SITE_UPDATED },
-    { url: abs("/credits"), lastModified: CREDITS_UPDATED },
+    { url: abs("/locations"), lastModified: UPDATED.locations, images: allPhotos },
+    { url: abs("/portfolio"), lastModified: UPDATED.site, images: allPhotos },
+    { url: abs("/fleet"), lastModified: UPDATED.site },
+    { url: abs("/shop"), lastModified: UPDATED.shop },
+    { url: abs("/contact"), lastModified: UPDATED.contact },
+    { url: abs("/credits"), lastModified: UPDATED.credits },
   ];
 
+  // A service page lists its guides, so it changes when a new guide joins the list. Set the
+  // service's own `updated` when an older guide is added, since the guide's date will not move it.
   const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
     url: abs(servicePath(s.slug)),
-    lastModified: SITE_UPDATED,
+    lastModified: newest(UPDATED.services, s.updated, ...s.guides.map((g) => getPost(g)?.published)),
     images: photoUrls(s.photos),
   }));
 
   // /fleet/<slug> pages are noindex (thin spec cards), so they stay out of the sitemap.
+  // A product page also shows links to drone comparisons when the drone is in the compare data.
   const shopPages: MetadataRoute.Sitemap = products.map((p) => ({
     url: abs(`/shop/${p.slug}`),
-    lastModified: SHOP_UPDATED,
+    lastModified: newest(UPDATED.shop, getCompareDrone(p.slug) ? COMPARE_UPDATED : undefined, p.updated),
     ...(p.image ? { images: [abs(p.image)] } : {}),
   }));
 
   // Blog: the list page changes whenever a post does, and each post lists its own photos.
-  const blogLatest = posts.map((p) => p.updated).sort().at(-1) ?? SITE_UPDATED;
+  const blogLatest = newest(UPDATED.site, ...posts.map((p) => p.updated));
   const blogPages: MetadataRoute.Sitemap = [
     { url: abs(BLOG_PATH), lastModified: blogLatest },
     ...posts.map((p) => {

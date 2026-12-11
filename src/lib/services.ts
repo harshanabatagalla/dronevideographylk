@@ -41,6 +41,8 @@ export type Service = {
   related: string[];
   /** Blog post slugs listed as guides for this shoot. Checked by tests/blog.test.mjs. */
   guides: string[];
+  /** YYYY-MM-DD, set when this page's text or guide list changes. Feeds the sitemap. */
+  updated?: string;
 };
 
 export const SERVICES_PATH = "/services";
@@ -183,8 +185,10 @@ export const services: Service[] = [
       "holiday-photoshoot-in-sri-lanka",
       "family-holiday-drone-video-in-sri-lanka",
       "surprise-proposal-drone-video-in-sri-lanka",
+      "surf-drone-video-in-sri-lanka",
       "bringing-a-drone-to-sri-lanka",
     ],
+    updated: "2026-12-11",
   },
   {
     slug: "wedding-drone-videography",
@@ -282,7 +286,9 @@ export const services: Service[] = [
       "pre-wedding-shoot-in-sri-lanka",
       "wedding-drone-video-in-sri-lanka",
       "surprise-proposal-drone-video-in-sri-lanka",
+      "how-to-choose-a-drone-videographer-in-sri-lanka",
     ],
+    updated: "2026-12-11",
   },
   {
     slug: "hotel-resort-drone-videography",

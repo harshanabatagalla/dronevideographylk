@@ -51,6 +51,8 @@ export type ShopProduct = {
   issues: string[];
   goodToKnow: string[];
   image?: string;
+  /** YYYY-MM-DD, set when this product's own text changes after the shop launch. Feeds the sitemap. */
+  updated?: string;
 };
 
 export const SERIES: { key: ShopSeries; label: string; blurb: string }[] = [
@@ -212,6 +214,7 @@ export const products: ShopProduct[] = [
       "We still fly a Mini 2 on our own shoots. At 249 g it is quiet near people, so we use it for villages, temples and tight spaces.",
       "At 249 g it is under Sri Lanka's 250 g insurance line, but a camera drone still has to be registered with CAASL before it flies.",
     ],
+    updated: "2026-12-10",
   },
   {
     slug: "dji-mini-2-se",

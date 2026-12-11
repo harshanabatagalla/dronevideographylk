@@ -188,6 +188,9 @@ export const posts: BlogPost[] = [
   northwest,
 ].sort((a, b) => (a.published === b.published ? 0 : a.published < b.published ? 1 : -1));
 
+/** The three guides shown on the home page. The sitemap dates the home page from these. */
+export const HOME_POSTS = posts.slice(0, 3);
+
 export function getPost(slug: string): BlogPost | undefined {
   return posts.find((p) => p.slug === slug);
 }
