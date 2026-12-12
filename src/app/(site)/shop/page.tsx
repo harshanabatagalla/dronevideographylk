@@ -8,6 +8,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { RULES_PATH } from "@/lib/drone-rules";
+import { underFiveLakhs } from "@/lib/short-answers";
 import { SHOP_INTRO, SHOP_PAYMENT, SHOP_PRICES, SHOP_REGISTRATION, SHOP_WHATSAPP_MESSAGE } from "@/lib/business-facts";
 
 export const metadata = pageMetadata({
@@ -20,6 +21,7 @@ export const metadata = pageMetadata({
 
 export default function ShopPage() {
   const products = getProducts();
+  const budgetLine = underFiveLakhs();
   return (
     <>
       <header className="bg-night pb-16 pt-32">
@@ -58,6 +60,7 @@ export default function ShopPage() {
         <h2 className="mb-6 font-display text-2xl font-medium text-night sm:text-3xl">
           DJI drones and prices
         </h2>
+        {budgetLine && <p className="mb-8 max-w-3xl leading-relaxed text-night/80">{budgetLine}</p>}
         <ShopGrid products={products} />
         <AccessoryGrid />
       </Section>

@@ -10,7 +10,7 @@ export const registration: BlogPost = {
     "Two registrations come before a flight approval in Sri Lanka: your drone and you as the pilot. Here is what each one means.",
   category: "Rules",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-12",
   cover: "lakegala-peak-meemure",
   keywords: [
     "drone registration Sri Lanka",
@@ -88,6 +88,10 @@ export const registration: BlogPost = {
     },
   ],
   faqs: [
+    {
+      q: "How do I register a drone in Sri Lanka?",
+      a: "To register a drone in Sri Lanka, apply through the CAASL Drone Flight Approval Portal, which asks for your pilot and drone details. A drone with a camera needs registration even under 250 g. Registration costs a set fee and lasts five years. The registered drone must carry the identification label that CAASL issues, and you carry proof of registration every time you fly. See [how to get a drone permit](/sri-lanka-drone-rules/how-to-get-a-drone-permit) for the step by step.",
+    },
     {
       q: "Do tourists need a Flyer ID in Sri Lanka?",
       a: "Anyone who flies a drone in Sri Lanka, apart from toys, must be registered with CAASL, and the standard says people who do not live in Sri Lanka follow the same rules. For normal flights that means an online training course and a theory exam.",

@@ -34,6 +34,7 @@ import {
   SHOP_REGISTRATION,
   WHAT_TO_SEND,
 } from "@/lib/business-facts";
+import { underFiveLakhs } from "@/lib/short-answers";
 import { textViewPath } from "@/lib/negotiate";
 
 export const MARKDOWN_CONTENT_TYPE = "text/markdown; charset=utf-8";
@@ -258,6 +259,7 @@ function shop(data: AgentData): string {
     `## How payment works\n\n${SHOP_PAYMENT}`,
     `## About prices\n\n${SHOP_PRICES}`,
     `## Flying in Sri Lanka\n\n${SHOP_REGISTRATION} Read the drone rules: ${url(RULES_PATH)}`,
+    underFiveLakhs(),
     ...SERIES.map((series) => {
       const items = products.filter((p) => p.series === series.key);
       if (items.length === 0) return null;

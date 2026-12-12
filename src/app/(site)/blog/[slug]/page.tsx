@@ -154,7 +154,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <section id="questions" className="mt-16 scroll-mt-28">
                 <h2 className="font-display text-3xl font-medium text-night sm:text-[2rem]">Questions people ask</h2>
                 <div className="mt-6">
-                  <Faq items={post.faqs.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} />
+                  <Faq items={post.faqs.map((f) => ({ q: f.q, a: <p><Inline text={f.a} /></p> }))} />
                 </div>
               </section>
             )}

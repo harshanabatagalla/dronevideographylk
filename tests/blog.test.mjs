@@ -96,10 +96,10 @@ test('internal links point at real pages and related posts exist', () => {
   }
 });
 
-test('question answers are plain text, because the page prints them without markup', () => {
+test('question answers may carry links, but no bold', () => {
   for (const post of posts) {
     for (const f of post.faqs) {
-      assert.ok(!/\]\(|\*\*/.test(f.a), `${post.slug}: link or bold in the answer to "${f.q}"`);
+      assert.ok(!/\*\*/.test(f.a), `${post.slug}: bold in the answer to "${f.q}"`);
     }
   }
 });
