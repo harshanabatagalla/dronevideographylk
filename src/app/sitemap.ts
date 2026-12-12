@@ -5,7 +5,7 @@ import { products } from "@/lib/shop";
 import { services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { PERMIT_PATH, RULES_PATH, RULES_REVIEWED } from "@/lib/drone-rules";
 import { BLOG_PATH, HOME_POSTS, getPhoto, getPost, postPath, posts } from "@/lib/blog";
-import { COMPARE_PATH, COMPARE_UPDATED, POPULAR, getCompareDrone, pairPath } from "@/lib/compare";
+import { COMPARE_PATH, COMPARE_UPDATED, PAIR_TITLES, POPULAR, getCompareDrone, pairPath } from "@/lib/compare";
 import { SHORT_ANSWERS_DATE, pairAnswer } from "@/lib/short-answers";
 
 /**
@@ -99,7 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         .map(abs);
       const [x, y] = [getCompareDrone(a), getCompareDrone(b)];
       const answered = x && y && pairAnswer(x, y) ? SHORT_ANSWERS_DATE : undefined;
-      return { url: abs(pairPath(a, b)), lastModified: newest(COMPARE_UPDATED, answered), ...(images.length ? { images } : {}) };
+      return { url: abs(pairPath(a, b)), lastModified: newest(COMPARE_UPDATED, answered, PAIR_TITLES[`${a}-vs-${b}`]?.since), ...(images.length ? { images } : {}) };
     }),
   ];
 

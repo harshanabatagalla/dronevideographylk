@@ -16,6 +16,15 @@ export { drones, SENSORS };
 export type { CompareDrone };
 
 export const COMPARE_PATH = "/compare";
+
+/**
+ * Pairs whose search title is written by hand, to test wording against the standard pattern that
+ * the other popular pairs keep. Keyed by the two slugs in URL order.
+ */
+export const PAIR_TITLES: Record<string, { title: string; since: string }> = {
+  // Most searches put the Flip first and ask which is better. Read four weeks after Google shows it.
+  "dji-lito-x1-vs-dji-flip": { title: "DJI Flip vs Lito X1: Which Is Better?", since: "2026-12-12" },
+};
 /** Date the specs were last checked against DJI. Used for the sitemap and the source note. */
 export const COMPARE_UPDATED = "2026-11-14";
 export const SOURCE_CHECKED = "14 November 2026";
