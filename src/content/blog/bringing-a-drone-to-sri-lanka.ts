@@ -10,7 +10,7 @@ export const bringingDrone: BlogPost = {
     "What CAASL says about bringing a drone into Sri Lanka for a holiday, what to pack and what to sort before your first flight.",
   category: "Rules",
   published: "2026-12-01",
-  updated: "2026-12-01",
+  updated: "2026-12-12",
   cover: "kandalama-reservoir",
   keywords: [
     "can I bring a drone to Sri Lanka",
@@ -104,6 +104,10 @@ export const bringingDrone: BlogPost = {
     },
   ],
   faqs: [
+    {
+      q: "Can I take my drone on the plane to Sri Lanka?",
+      a: "Yes, you can bring a drone to Sri Lanka, but your airline, not Sri Lanka, sets the rules for drone batteries on the plane. Airlines usually ask for spare lithium batteries in your cabin bag, not in the hold, with the terminals covered. Keep the drone and its batteries together in your hand luggage. Flying it here is a separate step. Check your airline's page before you pack.",
+    },
     {
       q: "Can I bring a drone to Sri Lanka as a tourist?",
       a: "Yes. CAASL says its import process applies only to drones brought in for permanent use. A visitor with a drone for temporary use applies for flight approval on the CAASL online portal instead.",

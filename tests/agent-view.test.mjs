@@ -125,7 +125,7 @@ test('blog text views carry every heading, question and paragraph of the post', 
       if (b.type === 'h2' || b.type === 'h3') assert.ok(md.includes(b.text), `${p.slug}: heading ${b.text}`);
       if (b.type === 'p') assert.ok(md.includes(b.text.replace(/\]\(\//g, `](${site.url}/`)), `${p.slug}: paragraph "${plain(b.text).slice(0, 40)}"`);
     }
-    for (const f of p.faqs) assert.ok(md.includes(`### ${f.q}`) && md.includes(f.a), `${p.slug}: ${f.q}`);
+    for (const f of p.faqs) assert.ok(md.includes(`### ${f.q}`) && md.includes(f.a.replace(/\]\(\//g, `](${site.url}/`)), `${p.slug}: ${f.q}`);
   }
 });
 

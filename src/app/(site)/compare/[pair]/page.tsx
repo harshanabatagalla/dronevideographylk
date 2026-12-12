@@ -42,6 +42,7 @@ import {
   type Row,
 } from "@/lib/compare";
 import { RULES_PATH } from "@/lib/drone-rules";
+import { pairAnswer } from "@/lib/short-answers";
 import { whatsappHref } from "@/lib/site";
 import { fitDescription, pageMetadata } from "@/lib/seo";
 
@@ -86,6 +87,7 @@ export default async function PairPage({ params }: Params) {
   if (first !== a.slug) permanentRedirect(pairPath(first, second));
 
   const verdict = ruling(a, b);
+  const answer = pairAnswer(a, b);
   const sa = areaScores(a);
   const sb = areaScores(b);
   const toItem = (r: Row): DiffItem => ({
@@ -138,6 +140,7 @@ export default async function PairPage({ params }: Params) {
             <p className="mt-2 font-display text-2xl font-medium leading-snug text-white text-balance sm:text-3xl">
               <Verdict a={a} text={verdict.text} winner={verdict.winner} />
             </p>
+            {answer && <p className="mt-5 text-left leading-relaxed text-white/75 sm:text-center">{answer}</p>}
           </div>
 
           <div className="mx-auto mt-12 max-w-4xl border-t border-white/10 pt-8">

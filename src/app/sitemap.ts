@@ -6,6 +6,7 @@ import { services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { PERMIT_PATH, RULES_PATH, RULES_REVIEWED } from "@/lib/drone-rules";
 import { BLOG_PATH, HOME_POSTS, getPhoto, getPost, postPath, posts } from "@/lib/blog";
 import { COMPARE_PATH, COMPARE_UPDATED, POPULAR, getCompareDrone, pairPath } from "@/lib/compare";
+import { SHORT_ANSWERS_DATE, pairAnswer } from "@/lib/short-answers";
 
 /**
  * lastModified is the date a page's text or links last changed, not the build time and not a
@@ -30,6 +31,8 @@ const UPDATED = {
   /** The "Buying a drone?" box. */
   contact: "2026-12-11",
   shop: "2026-09-21",
+  /** The "under 5 lakhs" line on the shop list page. Product pages did not change. */
+  shopList: SHORT_ANSWERS_DATE,
   credits: "2026-11-14",
 } as const;
 
@@ -53,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/locations"), lastModified: UPDATED.locations, images: allPhotos },
     { url: abs("/portfolio"), lastModified: UPDATED.site, images: allPhotos },
     { url: abs("/fleet"), lastModified: UPDATED.site },
-    { url: abs("/shop"), lastModified: UPDATED.shop },
+    { url: abs("/shop"), lastModified: UPDATED.shopList },
     { url: abs("/contact"), lastModified: UPDATED.contact },
     { url: abs("/credits"), lastModified: UPDATED.credits },
   ];
@@ -95,7 +98,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const images = [getCompareDrone(a)?.image, getCompareDrone(b)?.image]
         .filter((src): src is string => Boolean(src))
         .map(abs);
-      return { url: abs(pairPath(a, b)), lastModified: COMPARE_UPDATED, ...(images.length ? { images } : {}) };
+      const [x, y] = [getCompareDrone(a), getCompareDrone(b)];
+      const answered = x && y && pairAnswer(x, y) ? SHORT_ANSWERS_DATE : undefined;
+      return { url: abs(pairPath(a, b)), lastModified: newest(COMPARE_UPDATED, answered), ...(images.length ? { images } : {}) };
     }),
   ];
 
