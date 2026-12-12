@@ -68,11 +68,11 @@ export const SHOP_PAYMENT =
 
 /** Shop: what the prices are. Shown on /shop. */
 export const SHOP_PRICES =
-  "Prices are in Sri Lankan rupees and follow the DJI distributor here. Some older models have no set price, so ask us and we will check.";
+  "Prices are in Sri Lankan rupees and follow the DJI distributor here. They include import duty and all taxes. Some older models have no set price, so ask us and we will check.";
 
 /** Under the kit chooser on every drone page. */
 export const PRODUCT_PRICE_NOTE =
-  "Prices follow the DJI distributor in Sri Lanka and can change. We confirm the final price and delivery before you pay. Payment is by bank transfer or cash on delivery.";
+  "Prices follow the DJI distributor in Sri Lanka and can change. They include import duty and all taxes. We confirm the final price and delivery before you pay. Payment is by bank transfer or cash on delivery.";
 
 /** Shop: the rule every buyer must follow before flying. */
 export const SHOP_REGISTRATION =
@@ -169,9 +169,9 @@ export const KEY_FACTS: BusinessFact[] = [
     id: "shop",
     label: "Buying a drone",
     text: `${SHOP_PAYMENT} ${SHOP_PRICES} ${SHOP_REGISTRATION}`,
-    source: "/shop and every drone page (src/app/(site)/shop/page.tsx, VariantPicker)",
-    checked: CHECKED,
-    recheck: "Payment methods, the price source or the registration rule change",
+    source: "/shop and every drone page (src/app/(site)/shop/page.tsx, VariantPicker). Tax: confirmed by the owner",
+    checked: "2026-12-12",
+    recheck: "Payment methods, the price source, what prices include or the registration rule change",
   },
   {
     id: "contact",
