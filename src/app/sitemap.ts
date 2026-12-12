@@ -30,9 +30,8 @@ const UPDATED = {
   locations: "2026-11-09",
   /** The "Buying a drone?" box. */
   contact: "2026-12-11",
-  shop: "2026-09-21",
-  /** The "under 5 lakhs" line on the shop list page. Product pages did not change. */
-  shopList: SHORT_ANSWERS_DATE,
+  /** The price notes on the shop list and on every product page. */
+  shop: "2026-12-12",
   credits: "2026-11-14",
 } as const;
 
@@ -56,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/locations"), lastModified: UPDATED.locations, images: allPhotos },
     { url: abs("/portfolio"), lastModified: UPDATED.site, images: allPhotos },
     { url: abs("/fleet"), lastModified: UPDATED.site },
-    { url: abs("/shop"), lastModified: UPDATED.shopList },
+    { url: abs("/shop"), lastModified: UPDATED.shop },
     { url: abs("/contact"), lastModified: UPDATED.contact },
     { url: abs("/credits"), lastModified: UPDATED.credits },
   ];
