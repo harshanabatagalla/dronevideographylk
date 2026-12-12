@@ -117,3 +117,14 @@ test('no visible text contains a dash, a hyphen or a stock AI word', () => {
   const all = texts.join(' ').toLowerCase();
   for (const word of BANNED) assert.ok(!all.includes(word), `uses "${word}"`);
 });
+
+// A hand written title only works if its key is a popular pair in URL order, and it has to fit
+// with " | Drone Videography LK" (23 characters) after it.
+test('hand written pair titles belong to popular pairs and follow the writing rules', () => {
+  for (const [key, { title, since }] of Object.entries(c.PAIR_TITLES)) {
+    assert.ok(POPULAR.some(([a, b]) => `${a}-vs-${b}` === key), `${key} is not a popular pair in URL order`);
+    assert.ok(!DASHES.test(title), title);
+    assert.ok(title.length + 23 <= 66, `${title} is too long`);
+    assert.match(since, /^\d{4}-\d{2}-\d{2}$/);
+  }
+});

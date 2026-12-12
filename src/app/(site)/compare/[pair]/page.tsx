@@ -16,6 +16,7 @@ import { DroneMini, PairCards, fleetHref, pickerOptions, shopInfo } from "@/comp
 import {
   AREAS,
   COMPARE_PATH,
+  PAIR_TITLES,
   SENSORS,
   SOURCE_CHECKED,
   SOURCE_URL,
@@ -54,6 +55,8 @@ export function generateStaticParams() {
 }
 
 function titleFor(a: CompareDrone, b: CompareDrone): string {
+  const written = PAIR_TITLES[`${a.slug}-vs-${b.slug}`];
+  if (written) return written.title;
   const base = `${a.name} vs ${b.name}`;
   // pageMetadata adds " | Drone Videography LK" (23 characters).
   return `${base}: Specs Compared`.length + 23 <= 66 ? `${base}: Specs Compared` : base;
