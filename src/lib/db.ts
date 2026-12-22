@@ -100,12 +100,21 @@ type Store = {
   enquiries: Enquiry[];
   orders?: Order[];
   settings: SiteSettings;
+  /** Ids of the one time changes, like CONTACT_EMAIL_CHANGE, that were already applied to this store. */
+  migrations?: string[];
 };
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
 const BACKUP_DIR = path.join(DATA_DIR, "backups");
 const BACKUP_DAYS = 14;
+
+/**
+ * The stored settings win over the defaults in site.ts, so a new default never reaches a store
+ * that already holds the old value. A change the owner asked for is applied here once, and
+ * recorded in the store, so a later edit in the admin Settings page is kept.
+ */
+const CONTACT_EMAIL_CHANGE = { id: "contact-email-2026-12", from: "sankalpabandara60@gmail.com" };
 
 function defaultSettings(): SiteSettings {
   return {
@@ -301,7 +310,20 @@ export async function deleteTestimonial(id: string): Promise<void> {
 /* ----------------------------- Settings ---------------------------- */
 
 export async function getSettings(): Promise<SiteSettings> {
-  const s = await read();
+  let s = await read();
+  if (!s.migrations?.includes(CONTACT_EMAIL_CHANGE.id)) {
+    try {
+      await mutate((store) => {
+        if (store.migrations?.includes(CONTACT_EMAIL_CHANGE.id)) return;
+        if (store.settings?.email === CONTACT_EMAIL_CHANGE.from) store.settings.email = site.email;
+        store.migrations = [...(store.migrations ?? []), CONTACT_EMAIL_CHANGE.id];
+      });
+    } catch (err) {
+      // Never stop a page from rendering over this. The next request tries again.
+      console.error("Contact email change not saved", err);
+    }
+    s = await read();
+  }
   // Backfill fields added after the store was first seeded.
   const defaults = defaultSettings();
   return {
