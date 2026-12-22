@@ -16,7 +16,7 @@ export const site = {
   whatsapp: "+94775406357",
   whatsappMessage:
     "Hi! I'm visiting Sri Lanka and I'd love a drone videography quote.",
-  email: "sankalpabandara60@gmail.com",
+  email: "info@dronevideography.lk",
   phone: "+94 77 540 6357",
   address: "Colombo, Sri Lanka",
   // The Google Business Profile's own review form, from "Ask for reviews" (checked 2026-12-10).

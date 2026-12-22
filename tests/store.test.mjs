@@ -88,3 +88,38 @@ test('old backups are removed after 14 days', async () => {
   await s.db.addEnquiry(enquiry(2)); // makes today's backup and prunes
   assert.equal(fs.readdirSync(dir).length, 14);
 });
+
+// The stored settings win over site.ts, so the new contact email has to be moved once.
+const OLD_EMAIL = 'sankalpabandara60@gmail.com';
+const storedSettings = (email) => ({ whatsapp: '+94000000000', whatsappMessage: 'Hi', email, phone: '+94 0', address: 'Colombo', socials: {}, media: {} });
+function storeWithEmail(s, email) {
+  fs.mkdirSync(path.dirname(s.file), { recursive: true });
+  fs.writeFileSync(s.file, JSON.stringify({ drones: [], footage: [], testimonials: [], enquiries: [], settings: storedSettings(email) }));
+}
+
+test('the old contact email moves to the new default once, and a later admin edit is kept', async () => {
+  const s = freshStore();
+  storeWithEmail(s, OLD_EMAIL);
+  assert.equal((await s.db.getSettings()).email, 'a@b.co');
+  assert.equal(s.read().settings.email, 'a@b.co', 'the change was saved');
+  assert.ok(s.read().migrations.includes('contact-email-2026-12'));
+  await s.db.saveSettings({ ...(await s.db.getSettings()), email: OLD_EMAIL });
+  assert.equal((await s.db.getSettings()).email, OLD_EMAIL, 'the owner can still choose the old address');
+});
+
+test('a different contact email saved in the admin is left alone', async () => {
+  const s = freshStore();
+  storeWithEmail(s, 'someone@example.com');
+  assert.equal((await s.db.getSettings()).email, 'someone@example.com');
+  assert.ok(s.read().migrations.includes('contact-email-2026-12'), 'recorded so it is not checked again');
+});
+
+test('many page loads at once change the contact email only once and keep other data', async () => {
+  const s = freshStore();
+  storeWithEmail(s, OLD_EMAIL);
+  await s.db.addEnquiry(enquiry(1));
+  const all = await Promise.all(Array.from({ length: 30 }, () => s.db.getSettings()));
+  assert.ok(all.every((x) => x.email === 'a@b.co'));
+  assert.deepEqual(s.read().migrations, ['contact-email-2026-12']);
+  assert.equal(s.read().enquiries.length, 1);
+});
