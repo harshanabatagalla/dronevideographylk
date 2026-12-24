@@ -7,6 +7,7 @@ import { PERMIT_PATH, RULES_PATH, RULES_REVIEWED } from "@/lib/drone-rules";
 import { BLOG_PATH, HOME_POSTS, getPhoto, getPost, postPath, posts } from "@/lib/blog";
 import { COMPARE_PATH, COMPARE_UPDATED, PAIR_TITLES, POPULAR, getCompareDrone, pairPath } from "@/lib/compare";
 import { SHORT_ANSWERS_DATE, pairAnswer } from "@/lib/short-answers";
+import { visitorPages } from "@/lib/visitors";
 
 /**
  * lastModified is the date a page's text or links last changed, not the build time and not a
@@ -58,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/shop"), lastModified: UPDATED.shop },
     { url: abs("/contact"), lastModified: UPDATED.contact },
     { url: abs("/credits"), lastModified: UPDATED.credits },
+    ...visitorPages.map((p) => ({ url: abs(p.path), lastModified: p.updated, images: photoUrls(p.photos) })),
   ];
 
   // A service page lists its guides, so it changes when a new guide joins the list. Set the
