@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 import { textViewPath } from "./negotiate";
+import { fullPageTitle } from "./page-title";
 
 /** Raster share image. SVG og:images are ignored by Facebook, WhatsApp and most chat apps. */
 export const OG_IMAGE = "/og-image.jpg";
@@ -40,7 +41,7 @@ export function pageMetadata({
   textView?: boolean;
 }): Metadata {
   const url = `${site.url}${path}`;
-  const fullTitle = path === "/" ? title : `${title} | ${site.brand}`;
+  const fullTitle = fullPageTitle(title, site.brand, path);
 
   return {
     // Absolute, so the root layout's "%s | brand" template doesn't add the brand twice.

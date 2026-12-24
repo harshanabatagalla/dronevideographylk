@@ -10,7 +10,7 @@ export const bringingDrone: BlogPost = {
     "What CAASL says about bringing a drone into Sri Lanka for a holiday, what to pack and what to sort before your first flight.",
   category: "Rules",
   published: "2026-12-01",
-  updated: "2026-12-12",
+  updated: "2026-12-24",
   cover: "kandalama-reservoir",
   keywords: [
     "can I bring a drone to Sri Lanka",
@@ -40,7 +40,7 @@ export const bringingDrone: BlogPost = {
     { type: "h2", id: "packing", text: "Packing the drone for the flight" },
     {
       type: "p",
-      text: "Your airline, not Sri Lanka, sets the rules for drone batteries on the plane. Airlines usually ask for spare lithium batteries in your cabin bag, not in the hold, with the terminals covered. Check your airline's page before you pack, and keep the drone and its batteries together in your hand luggage, so you can show them if someone asks.",
+      text: "Your airline, not Sri Lanka, sets the rules for drone batteries on the plane. Airlines usually ask for spare lithium batteries in your cabin bag, not in the hold, with the terminals covered. Check your airline's page before you pack, and keep the drone and its batteries together in your hand luggage, so you can show them if someone asks. Our guide to [drone batteries on a flight to Sri Lanka](/blog/drone-batteries-on-a-flight-to-sri-lanka) explains the watt hour limits.",
     },
     {
       type: "p",

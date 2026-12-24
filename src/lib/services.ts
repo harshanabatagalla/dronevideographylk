@@ -84,7 +84,7 @@ export const services: Service[] = [
     title: "Travel Drone Videography in Sri Lanka",
     h1: "Travel drone videography in Sri Lanka",
     description:
-      "Hire a local drone pilot to film your Sri Lanka trip, honeymoon or travel content. We handle the drone approval and plan flights around your route and weather.",
+      "Hire a local drone pilot to film your Sri Lanka trip, honeymoon or travel content. We handle the drone approval and plan flights around your route.",
     cardText: "Drone video of your trip, honeymoon or travel content, filmed at the places on your route.",
     serviceType: "Travel drone videography",
     intro: [
@@ -187,8 +187,11 @@ export const services: Service[] = [
       "surprise-proposal-drone-video-in-sri-lanka",
       "surf-drone-video-in-sri-lanka",
       "bringing-a-drone-to-sri-lanka",
+      "drone-batteries-on-a-flight-to-sri-lanka",
+      "drone-filming-at-polonnaruwa-anuradhapura-and-dambulla",
+      "adams-peak-and-horton-plains-drone-filming",
     ],
-    updated: "2026-12-11",
+    updated: "2026-12-24",
   },
   {
     slug: "wedding-drone-videography",
@@ -456,7 +459,7 @@ export const services: Service[] = [
     title: "Drone Photography in Sri Lanka",
     h1: "Drone photography in Sri Lanka",
     description:
-      "Aerial photos of places, hotels, property and your trip in Sri Lanka, taken with our own DJI drones. See our photos of Sigiriya, Kandy, the hills and the coast.",
+      "Aerial photos of places, hotels, property and your trip in Sri Lanka, taken with our own DJI drones. See our photos of Sigiriya, Kandy, the hills and coast.",
     cardText: "High resolution aerial photos of places, hotels, property and your trip.",
     serviceType: "Drone photography",
     intro: [
@@ -544,7 +547,7 @@ export const services: Service[] = [
     title: "Commercial Drone Filming in Sri Lanka",
     h1: "Commercial drone filming in Sri Lanka",
     description:
-      "Drone filming in Sri Lanka for brands, film crews, tourism campaigns and paid creator content. We handle the commercial flight approval and the letters it needs.",
+      "Drone filming in Sri Lanka for brands, film crews, tourism campaigns and paid creator content. We handle the commercial flight approval and its letters.",
     cardText: "Aerial shots for brands, production crews, tourism campaigns and paid creator content.",
     serviceType: "Commercial drone filming",
     intro: [

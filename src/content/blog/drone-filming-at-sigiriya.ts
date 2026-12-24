@@ -10,7 +10,7 @@ export const sigiriya: BlogPost = {
     "Sigiriya is the first place most visitors want to see from the air, and one of the hardest to get approval for. Here is what is allowed and how to plan.",
   category: "Places",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "sigiriya-sunset",
   keywords: [
     "drone Sigiriya",
@@ -61,7 +61,7 @@ export const sigiriya: BlogPost = {
     { type: "h2", id: "nearby", text: "Places nearby that are easier to plan" },
     {
       type: "p",
-      text: "The area around Sigiriya has more than the rock. We have flown at Kandalama Reservoir near Dambulla, at Moragahakanda Reservoir further east and along the Mahaweli River near Somawathiya.",
+      text: "The area around Sigiriya has more than the rock. We have flown at Kandalama Reservoir near Dambulla, at Moragahakanda Reservoir further east and along the Mahaweli River near Somawathiya. For the ancient cities of the same region, read [drone filming at Polonnaruwa, Anuradhapura and Dambulla](/blog/drone-filming-at-polonnaruwa-anuradhapura-and-dambulla).",
     },
     { type: "photo", id: "kandalama-reservoir", caption: "Kandalama Reservoir, near Dambulla." },
     { type: "photo", id: "mahaweli-river-somawathiya", caption: "The Mahaweli River winding through forest near Somawathiya." },

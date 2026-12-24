@@ -3,7 +3,7 @@ import type { BlogPost } from "@/lib/blog";
 export const propertyDrone: BlogPost = {
   slug: "property-drone-photography-in-sri-lanka",
   title: "Drone photography for property and land in Sri Lanka",
-  seoTitle: "Property Drone Photography in Sri Lanka",
+  seoTitle: "Property Drone Photos in Sri Lanka: A Guide",
   description:
     "Aerial photos and video of villas, houses and land for sale or rent in Sri Lanka: what a drone shows, what the owner must agree to and what it cannot replace.",
   excerpt:

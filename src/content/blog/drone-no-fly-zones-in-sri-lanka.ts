@@ -10,7 +10,7 @@ export const noFly: BlogPost = {
     "Where drones may not fly in Sri Lanka, which places need extra approval, and how to check any spot on the official zone map.",
   category: "Rules",
   published: "2026-11-09",
-  updated: "2026-12-12",
+  updated: "2026-12-24",
   cover: "sigiriya-rock-pidurangala",
   keywords: [
     "drone no fly zone Sri Lanka",
@@ -100,7 +100,7 @@ export const noFly: BlogPost = {
   faqs: [
     {
       q: "Where is the drone map for Sri Lanka?",
-      a: "The official drone map for Sri Lanka is the CAASL [drone zone map](https://portal.caa.lk/drone/map.html). It shows restricted, authorisation, altitude and warning areas across the island. Check the exact spot, not only the town, because a hotel can sit just outside a zone and the next field can be inside one. Restricted areas need special clearance from the Ministry of Defence, asked for at least 14 days before the flight. When we plan a shoot, we do these checks for you.",
+      a: "The official drone map for Sri Lanka is the CAASL [drone zone map](https://portal.caa.lk/drone/map.html). It shows restricted, authorisation, altitude and warning areas across the island. Check the exact spot, not only the town, because a hotel can sit just outside a zone and the next field can be inside one. Restricted areas need special clearance from the Ministry of Defence, asked for at least 14 days before the flight. When we plan a shoot, we do these checks for you. Our guide to [reading the Sri Lanka drone map](/blog/sri-lanka-drone-map-how-to-read-it) walks through the layers and the four zone types.",
     },
     {
       q: "Where can I not fly a drone in Sri Lanka?",

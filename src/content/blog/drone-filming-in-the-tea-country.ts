@@ -10,7 +10,7 @@ export const teaCountry: BlogPost = {
     "Tea slopes, tall waterfalls and Adam's Peak close by. What to plan for when you film the central hills from the air.",
   category: "Places",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "gartmore-falls",
   keywords: [
     "drone Nuwara Eliya",
@@ -36,7 +36,7 @@ export const teaCountry: BlogPost = {
     { type: "h2", id: "maskeliya", text: "Maskeliya and Adam's Peak" },
     {
       type: "p",
-      text: "Maskeliya is also in Nuwara Eliya District. The town is built on a combination of three estates, and it is a popular stop because of Adam's Peak, at 2,243 m. The Maskeliya Reservoir can be seen from the Peak Wilderness Sanctuary. Check each spot near the peak, because some of the land is protected.",
+      text: "Maskeliya is also in Nuwara Eliya District. The town is built on a combination of three estates, and it is a popular stop because of Adam's Peak, at 2,243 m. The Maskeliya Reservoir can be seen from the Peak Wilderness Sanctuary. Check each spot near the peak, because some of the land is protected. Read [Adam's Peak and Horton Plains: drone rules](/blog/adams-peak-and-horton-plains-drone-filming) for the pilgrim season and the national park rules.",
     },
     { type: "photo", id: "gartmore-falls", caption: "Gartmore Falls near Maskeliya. Our team took this photo." },
 

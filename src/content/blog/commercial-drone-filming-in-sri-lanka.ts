@@ -3,7 +3,7 @@ import type { BlogPost } from "@/lib/blog";
 export const commercialDrone: BlogPost = {
   slug: "commercial-drone-filming-in-sri-lanka",
   title: "Commercial drone filming in Sri Lanka: documents, timing and cameras",
-  seoTitle: "Commercial Drone Filming in Sri Lanka",
+  seoTitle: "Commercial Drone Filming: Documents and Timing",
   description:
     "Commercial drone filming in Sri Lanka for brands, crews and tourism campaigns: the documents the approval asks for, how early to start and the cameras we use.",
   excerpt:
