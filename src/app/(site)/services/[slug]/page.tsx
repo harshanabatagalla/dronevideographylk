@@ -11,6 +11,7 @@ import { RULES_PATH } from "@/lib/drone-rules";
 import { getPost, postPath, type BlogPost } from "@/lib/blog";
 import { pageMetadata, serviceJsonLd, JsonLd } from "@/lib/seo";
 import { BASE_AND_AREA, PERMIT_HELP, PRICE_INTRO } from "@/lib/business-facts";
+import { ENGLISH_EQUIVALENT, languageAlternates } from "@/lib/visitors";
 
 export const dynamicParams = false;
 
@@ -22,7 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMetadata({ title: s.title, description: s.description, path: servicePath(s.slug), textView: true });
+  const meta = pageMetadata({ title: s.title, description: s.description, path: servicePath(s.slug), textView: true });
+  // The travel page has German, Russian, French and Chinese versions, so they point at each other.
+  if (servicePath(s.slug) !== ENGLISH_EQUIVALENT) return meta;
+  return { ...meta, alternates: { ...meta.alternates, languages: languageAlternates } };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

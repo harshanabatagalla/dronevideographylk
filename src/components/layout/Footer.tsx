@@ -6,6 +6,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { CloudflareEmailOff } from "@/components/ui/CloudflareEmailOff";
 import type { SiteSettings } from "@/lib/db";
+import { visitorPages } from "@/lib/visitors";
 
 const socialIcons: { key: keyof SiteSettings["socials"]; icon: IconName; label: string }[] = [
   { key: "instagram", icon: "instagram", label: "Instagram" },
@@ -61,7 +62,7 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
   );
 
   return (
-    <footer className="cv border-t border-white/10 bg-night text-white/80 [--cv-d:483px] [--cv-m:1747px]">
+    <footer className="cv border-t border-white/10 bg-night text-white/80 [--cv-d:524px] [--cv-m:1812px]">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5 text-white" aria-label="dronevideography.lk home">
@@ -110,6 +111,13 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
         <FooterLinks title="Guides" items={guides} />
         <FooterLinks title="Explore" items={explore} />
       </div>
+      <nav aria-label="Other languages" className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-5 pb-6 text-sm sm:px-8">
+        {visitorPages.map((p) => (
+          <Link key={p.path} href={p.path} hrefLang={p.lang} lang={p.lang} className="tap text-white/60 transition hover:text-sunset">
+            {p.name}
+          </Link>
+        ))}
+      </nav>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-white/65 sm:flex-row sm:px-8">
           <p>© {new Date().getFullYear()} {site.brand}. All rights reserved.</p>

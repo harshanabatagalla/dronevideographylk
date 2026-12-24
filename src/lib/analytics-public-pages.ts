@@ -13,6 +13,8 @@ export const analyticsPublicPages: PublicPages = {
   "/services": "Services", "/locations": "Filming locations",
   "/sri-lanka-drone-rules": "Sri Lanka drone rules",
   "/sri-lanka-drone-rules/how-to-get-a-drone-permit": "Drone permit guide",
+  "/de": "Visitor page: German", "/ru": "Visitor page: Russian",
+  "/fr": "Visitor page: French", "/zh": "Visitor page: Chinese",
   ...Object.fromEntries(services.map(({ slug }) => [`/services/${slug}`, `Service: ${slug.replaceAll("-", " ")}`])),
   ...Object.fromEntries(drones.map(({ slug }) => [`/fleet/${slug}`, `Drone: ${slug.replaceAll("-", " ")}`])),
   ...Object.fromEntries(products.map(({ slug }) => [`/shop/${slug}`, `Product: ${slug.replaceAll("-", " ")}`])),
