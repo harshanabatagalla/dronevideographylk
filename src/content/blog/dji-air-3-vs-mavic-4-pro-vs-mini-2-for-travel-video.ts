@@ -77,6 +77,11 @@ export const droneCompare: BlogPost = {
       text: "You do not need to choose. When you hire us, we pick the drone for the place, the weather and the shots, and we say why. See all of them on the [drone fleet page](/fleet).",
     },
 
+    {
+      type: "p",
+      text: "If you already own an older drone and wonder what a newer one adds, see [Mavic Air 2 vs Air 3](/compare/dji-mavic-air-2-vs-dji-air-3), [Air 2S vs Air 3S](/compare/dji-air-2s-vs-dji-air-3s) or [Mavic 2 Pro vs Air 3S](/compare/dji-mavic-2-pro-vs-dji-air-3s).",
+    },
+
     { type: "h2", id: "own", text: "If you fly your own" },
     {
       type: "p",

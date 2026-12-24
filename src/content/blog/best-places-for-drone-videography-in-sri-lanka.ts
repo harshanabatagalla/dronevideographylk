@@ -10,7 +10,7 @@ export const places: BlogPost = {
     "A region by region guide to the best places for drone videography in Sri Lanka, with our own photos and a rule check for each place.",
   category: "Places",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "knuckles-rice-terraces",
   keywords: [
     "drone filming locations Sri Lanka",
@@ -118,6 +118,11 @@ export const places: BlogPost = {
       type: "note",
       title: "Rule check",
       text: "Kumana National Park is close by, and national parks need extra approval. The east coast is usually drier from May to September, when the southwest monsoon brings rain to the other side of the island.",
+    },
+
+    {
+      type: "p",
+      text: "If you are selling a house, land or a villa in one of these places, see [property drone photography](/services/property-drone-photography).",
     },
 
     { type: "h2", id: "how-to-choose", text: "How to choose a place for your shoot" },

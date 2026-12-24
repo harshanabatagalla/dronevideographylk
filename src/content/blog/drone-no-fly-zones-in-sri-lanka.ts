@@ -3,9 +3,9 @@ import type { BlogPost } from "@/lib/blog";
 export const noFly: BlogPost = {
   slug: "drone-no-fly-zones-in-sri-lanka",
   title: "Drone no fly zones in Sri Lanka and how to check them",
-  seoTitle: "Drone No Fly Zones in Sri Lanka",
+  seoTitle: "Drone No Fly Zones in Sri Lanka: Map and List",
   description:
-    "Drone no fly zones in Sri Lanka: restricted areas, airports, heritage sites, parks and forests, and how to check any place on the CAASL map.",
+    "The official drone map for Sri Lanka and a plain list of no fly zones: airports, military areas, Sigiriya and other old sites, national parks and forests.",
   excerpt:
     "Where drones may not fly in Sri Lanka, which places need extra approval, and how to check any spot on the official zone map.",
   category: "Rules",
@@ -19,6 +19,7 @@ export const noFly: BlogPost = {
     "restricted areas drone Sri Lanka",
   ],
   intro: [
+    "The official drone map for Sri Lanka is the [CAASL drone zone map](https://portal.caa.lk/drone/map.html). It is free to open and shows every zone on the island. Our guide to [reading the drone map](/blog/sri-lanka-drone-map-how-to-read-it) explains the colours and layers.",
     "Sri Lanka is small, and many of its best views sit close to something a drone must avoid: an airport, a military area, an ancient site, a park. A place can be on a list of famous spots and still be closed to drones.",
     "This guide explains the main kinds of no fly zone, which places need extra approval, and how to check a spot before you plan a flight. It follows the current CAASL standard and the official sources in our [drone rules guide](/sri-lanka-drone-rules).",
   ],

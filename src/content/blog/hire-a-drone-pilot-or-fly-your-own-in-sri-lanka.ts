@@ -10,7 +10,7 @@ export const hireOrOwn: BlogPost = {
     "What it takes to fly your own drone in Sri Lanka, what a local pilot handles for you, and how to choose for your trip.",
   category: "Planning",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "lakegala-peak-meemure",
   keywords: [
     "bring drone to Sri Lanka",
@@ -41,6 +41,11 @@ export const hireOrOwn: BlogPost = {
     {
       type: "p",
       text: "Read our [drone rules guide](/sri-lanka-drone-rules) for the official sources. CAASL does not publish a fixed processing time, so start as early as you can.",
+    },
+
+    {
+      type: "p",
+      text: "The cost of the papers is in our guide to [drone permit cost](/blog/drone-permit-cost-in-sri-lanka), and small drones have their own guide, [flying a drone under 250 g](/blog/flying-a-drone-under-250g-in-sri-lanka).",
     },
 
     { type: "h2", id: "flying-rules", text: "The flying rules still apply on the day" },

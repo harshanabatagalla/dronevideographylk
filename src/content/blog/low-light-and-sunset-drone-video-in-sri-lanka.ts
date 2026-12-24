@@ -10,7 +10,7 @@ export const lowLight: BlogPost = {
     "Drones fly only in daylight, and the best light is at the edges of the day. Here is how to plan sunrise and sunset shots inside the rules.",
   category: "Drones",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "sea-of-clouds-sunrise",
   keywords: [
     "sunset drone video Sri Lanka",
@@ -67,6 +67,11 @@ export const lowLight: BlogPost = {
     {
       type: "p",
       text: "No camera makes night flying legal. The sensor helps in the minutes when the light is dropping, and it helps in shade and in forests, but the daylight rule stays.",
+    },
+
+    {
+      type: "p",
+      text: "If you fly your own, compare the cameras before you buy: [Air 3S vs Air 3](/compare/dji-air-3s-vs-dji-air-3), [Mavic 3 Classic vs Air 3S](/compare/dji-mavic-3-classic-vs-dji-air-3s) or [Lito X1 vs Mini 5 Pro](/compare/dji-lito-x1-vs-dji-mini-5-pro).",
     },
 
     { type: "h2", id: "plan", text: "How to plan the shoot" },

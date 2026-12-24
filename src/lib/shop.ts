@@ -360,6 +360,7 @@ export const products: ShopProduct[] = [
       { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
       { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, spare propellers and a bag" },
     ],
+    discontinued: true,
     inStock: true,
     headline: "The first Mini that sees obstacles and follows you.",
     purpose:
@@ -390,7 +391,7 @@ export const products: ShopProduct[] = [
       "The camera sticks out and can get knocked in a crash.",
       "The Mini 4 Pro replaced it, so ask us about stock first.",
     ],
-    goodToKnow: ["This price is with the basic remote. The remote with a built in screen costs more."],
+    goodToKnow: ["The standard kit comes with the basic remote. The remote with a built in screen costs more."],
   },
   {
     slug: "dji-mini-4-pro",
@@ -435,7 +436,7 @@ export const products: ShopProduct[] = [
       "The propellers wear out fast if you take off from sand.",
     ],
     goodToKnow: [
-      "This price is with the basic remote. The remote with a built in screen costs more.",
+      "The listed price is for the kit with the RC 2, the remote with a built in screen. The standard kit comes with the basic remote.",
       "Use a landing pad on sand or grass.",
     ],
   },
@@ -479,10 +480,10 @@ export const products: ShopProduct[] = [
     issues: [
       "It weighs right on the 250 g line, so check the rules where you fly.",
       "New model, so spare parts are still hard to find.",
-      "It costs almost the same as the Air 3S, which is better in wind.",
+      "It costs almost the same as the Air 3S, which flies longer and has a zoom camera.",
       "Large video files need a fast memory card.",
     ],
-    goodToKnow: ["DJI has no official US dollar price for this drone. Our price is an estimate. We will confirm it with you."],
+    goodToKnow: ["The bigger Plus battery takes it to 250 g or more, and then it needs insurance in Sri Lanka."],
   },
 
   /* ------------------------------ Flip ------------------------------ */
@@ -634,6 +635,7 @@ export const products: ShopProduct[] = [
       { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
       { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, spare propellers and a bag" },
     ],
+    discontinued: true,
     inStock: true,
     headline: "Two cameras and up to 46 minutes in the air.",
     purpose:
@@ -769,6 +771,7 @@ export const products: ShopProduct[] = [
       { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
       { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, spare propellers and a bag" },
     ],
+    discontinued: true,
     inStock: true,
     headline: "The Mavic 3 main camera for less money.",
     purpose:
@@ -843,7 +846,7 @@ export const products: ShopProduct[] = [
       "Extras cost a lot.",
       "Obstacle sensing does not work at night.",
     ],
-    goodToKnow: ["This price includes the remote with a built in screen."],
+    goodToKnow: ["The standard kit already includes the remote with a built in screen."],
   },
   {
     slug: "dji-mavic-4-pro",
@@ -886,9 +889,8 @@ export const products: ShopProduct[] = [
       "The heaviest drone here. Plan for the travel weight.",
       "100 MP photos take up a lot of space.",
       "New model, so spare parts are still limited.",
-      "No official US dollar price.",
     ],
-    goodToKnow: ["DJI has no official US dollar price for this drone. Our price is an estimate. We will confirm it with you."],
+    goodToKnow: ["It weighs more than 900 g, so it needs the higher insurance cover in Sri Lanka, at least LKR 400,000."],
   },
   {
     slug: "dji-mavic-3-pro-cine",
@@ -1084,7 +1086,7 @@ export const products: ShopProduct[] = [
     inStock: true,
     headline: "An easy goggle drone. Flips and rolls with one button.",
     purpose:
-      "The Avata 2 is DJI's newest small goggle drone. It is made for tour videos of hotels and venues, and for exciting shots with flips and rolls.",
+      "The Avata 2 is a small goggle drone. It is made for tour videos of hotels and venues, and for exciting shots with flips and rolls.",
     bestFor: ["Hotel and venue tours", "Event videos", "New goggle pilots"],
     wind: {
       ms: 10.7,

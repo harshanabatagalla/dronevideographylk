@@ -10,7 +10,7 @@ export const kandy: BlogPost = {
     "Kandy is a lake city in the hills with a busy sacred centre. Here is what to know before you film it from the air, including the Perahera.",
   category: "Places",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "kandy-lake-dusk",
   keywords: [
     "drone Kandy Sri Lanka",
@@ -81,6 +81,10 @@ export const kandy: BlogPost = {
     },
 
     { type: "h2", id: "hotels", text: "Hotels around the lake and the hills" },
+    {
+      type: "p",
+      text: "If you are getting married at a hotel in Kandy, our [wedding drone videography](/services/wedding-drone-videography) page explains how the drone fits into the day.",
+    },
     {
       type: "p",
       text: "Many hotels in Kandy sit on the hills above the lake, and a drone shows the view that guests pay for. A hotel shoot needs the owner's permission, usually with a short letter giving the date, time and place. Read [drone video for hotels and villas in Sri Lanka](/blog/hotel-drone-video-in-sri-lanka) for what to prepare.",

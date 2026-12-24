@@ -61,6 +61,11 @@ export const under250: BlogPost = {
       text: "We fly a DJI Mini 2 ourselves. It weighs 249 g and stays quiet near people, so we use it for villages, temples and tight spaces. You can see it next to our larger drones on the [fleet page](/fleet). Our guide to [DJI drone names](/blog/dji-drone-names-explained) lists which small drones pass 250 g with a larger battery.",
     },
 
+    {
+      type: "p",
+      text: "If you are choosing between small drones, we put them side by side: [Mini 2 SE vs Mini 2](/compare/dji-mini-2-se-vs-dji-mini-2), [Mini SE vs Mini 2](/compare/dji-mini-se-vs-dji-mini-2), [Lito 1 vs Mini 4K](/compare/dji-lito-1-vs-dji-mini-4k), [Lito 1 vs Flip](/compare/dji-lito-1-vs-dji-flip) and [Lito X1 vs Mini 4 Pro](/compare/dji-lito-x1-vs-dji-mini-4-pro).",
+    },
+
     { type: "h2", id: "flying-rules", text: "The flying rules for small drones" },
     {
       type: "p",

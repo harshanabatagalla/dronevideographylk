@@ -10,7 +10,7 @@ export const southCoast: BlogPost = {
     "Bays, fishing ports and surf breaks: what the south coast looks like from above, when to film it and what to check first.",
   category: "Places",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "hiriketiya-bay",
   keywords: [
     "drone south coast Sri Lanka",
@@ -46,6 +46,11 @@ export const southCoast: BlogPost = {
     {
       type: "p",
       text: "Galle Fort covers 52 hectares on a point of land, and it is a UNESCO World Heritage Site. It is one of the places that needs a special heritage approval for a drone flight. Read [drone filming at Galle Fort](/blog/drone-filming-at-galle-fort).",
+    },
+
+    {
+      type: "p",
+      text: "Planning a beach wedding or a hotel film on this coast? See our [wedding drone videography](/services/wedding-drone-videography) and [hotel and resort drone videography](/services/hotel-resort-drone-videography) pages.",
     },
 
     { type: "h2", id: "rules", text: "What the rules mean on a beach" },

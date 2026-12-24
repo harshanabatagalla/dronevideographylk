@@ -3,14 +3,14 @@ import { Section } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
 import { Faq } from "@/components/ui/Faq";
 import { EnquiryCta } from "@/components/booking/EnquiryCta";
-import { Bullets, Ext, GuideSection, OfficialSources, ReviewedNote, Toc } from "@/components/guides/GuideParts";
+import { Bullets, Ext, GuideSection, OfficialSources, ReadMore, ReviewedNote, Toc } from "@/components/guides/GuideParts";
 import { OFFICIAL, PERMIT_PATH, RULES_PATH, RULES_PUBLISHED, RULES_REVIEWED } from "@/lib/drone-rules";
 import { servicePath } from "@/lib/services";
 import { articleJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
-const TITLE = "Sri Lanka Drone Rules for Tourists (2026)";
+const TITLE = "Sri Lanka Drone Laws and Rules (2026)";
 const DESCRIPTION =
-  "Can tourists fly drones in Sri Lanka? Yes, with CAASL approval. A plain guide to registration, insurance, no fly zones, Sigiriya and national parks.";
+  "Sri Lanka drone laws in plain words. Tourists can fly, but only with CAASL approval. Registration, insurance, no fly zones, Sigiriya and national parks.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: RULES_PATH, type: "article" });
 
@@ -44,7 +44,7 @@ export default function DroneRulesPage() {
       />
       <PageHero
         crumbs={[{ name: "Sri Lanka Drone Rules", path: RULES_PATH }]}
-        title="Sri Lanka drone rules for tourists"
+        title="Sri Lanka drone laws and rules for tourists"
         intro={
           <p>
             What you need to fly a drone in Sri Lanka as a visitor: the approval, registration, insurance, the
@@ -101,6 +101,12 @@ export default function DroneRulesPage() {
                 We could not find a separate customs procedure for visitors on the official websites. If you
                 are not sure what to expect at the airport, contact CAASL before you travel.
               </p>
+              <ReadMore
+                links={[
+                  { href: "/blog/bringing-a-drone-to-sri-lanka", label: "bringing a drone to Sri Lanka" },
+                  { href: "/blog/drone-batteries-on-a-flight-to-sri-lanka", label: "drone batteries on the plane" },
+                ]}
+              />
             </GuideSection>
 
             <GuideSection id="ministry-of-defence" title="Do you need Ministry of Defence clearance?">
@@ -141,6 +147,14 @@ export default function DroneRulesPage() {
                 Any drone of 250 g or more needs valid public liability insurance. CAASL lists the minimum
                 cover by drone weight on its <Ext href={OFFICIAL.caaslDrones}>drones page</Ext>.
               </p>
+              <ReadMore
+                links={[
+                  { href: "/blog/do-you-need-a-drone-licence-in-sri-lanka", label: "do you need a drone licence" },
+                  { href: "/blog/drone-registration-and-flyer-id-in-sri-lanka", label: "registration and the Flyer ID" },
+                  { href: "/blog/drone-insurance-in-sri-lanka", label: "drone insurance and the cover you need" },
+                  { href: "/blog/flying-a-drone-under-250g-in-sri-lanka", label: "drones under 250 g" },
+                ]}
+              />
             </GuideSection>
 
             <GuideSection id="flying-rules" title="Flying rules">
@@ -201,6 +215,14 @@ export default function DroneRulesPage() {
                 and forest reserves by the <Ext href={OFFICIAL.forest}>Forest Department</Ext>. Ask them before
                 you plan any flight inside a park or reserve.
               </p>
+              <ReadMore
+                links={[
+                  { href: "/blog/drone-no-fly-zones-in-sri-lanka", label: "drone no fly zones" },
+                  { href: "/blog/sri-lanka-drone-map-how-to-read-it", label: "how to read the drone map" },
+                  { href: "/blog/drone-filming-at-sigiriya", label: "drones at Sigiriya" },
+                  { href: "/blog/drone-filming-in-sri-lankan-national-parks", label: "drones in national parks" },
+                ]}
+              />
             </GuideSection>
 
             <GuideSection id="commercial" title="Commercial drone filming">
@@ -240,6 +262,12 @@ export default function DroneRulesPage() {
                 2010, with penalties under Section 104. The Ministry of Defence says anyone flying without proper
                 registration and approval may face legal action.
               </p>
+              <ReadMore
+                links={[
+                  { href: "/blog/what-happens-if-you-fly-a-drone-without-approval-in-sri-lanka", label: "flying without approval" },
+                  { href: "/blog/drone-permit-cost-in-sri-lanka", label: "what a permit costs" },
+                ]}
+              />
             </GuideSection>
 
             <GuideSection id="hire-a-pilot" title="If you would rather not fly yourself">

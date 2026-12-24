@@ -37,6 +37,11 @@ export const bringingDrone: BlogPost = {
       text: "If you plan to live here and keep the drone, the import process does apply. Read [living in Sri Lanka with a drone](/blog/living-in-sri-lanka-with-a-drone) for those steps.",
     },
 
+    {
+      type: "p",
+      text: "Still choosing which drone to bring? Weight decides if you need insurance here, so many visitors pack a Mini. See [Mini 2 vs Mini 4K](/compare/dji-mini-2-vs-dji-mini-4k), [Mini 4K vs Mini 2 SE](/compare/dji-mini-4k-vs-dji-mini-2-se) or [Air 2S vs Mini 4 Pro](/compare/dji-air-2s-vs-dji-mini-4-pro).",
+    },
+
     { type: "h2", id: "packing", text: "Packing the drone for the flight" },
     {
       type: "p",
@@ -68,6 +73,11 @@ export const bringingDrone: BlogPost = {
       text: "CAASL does not publish a fixed processing time. Start the registrations and the application weeks before your flight, not on arrival. Restricted areas need Ministry of Defence clearance at least 14 days ahead.",
     },
     { type: "photo", id: "kandalama-reservoir", caption: "Kandalama Reservoir near Dambulla, one of the places in our own portfolio." },
+
+    {
+      type: "p",
+      text: "For the money side, read [what a drone permit costs in Sri Lanka](/blog/drone-permit-cost-in-sri-lanka).",
+    },
 
     { type: "h2", id: "on-the-day", text: "The rules on the day" },
     {

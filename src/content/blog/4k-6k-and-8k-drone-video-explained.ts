@@ -10,7 +10,7 @@ export const resolution: BlogPost = {
     "A plain explanation of resolution and frame rate for drone video, and how to choose the quality for your project.",
   category: "Drones",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "sigiriya-sunset",
   keywords: [
     "4K 6K 8K drone video",
@@ -67,6 +67,11 @@ export const resolution: BlogPost = {
     {
       type: "p",
       text: "Most people watch video on a phone or a laptop. For a honeymoon film, a travel video, a hotel page or social media, 4K has more detail than the screen can show. A higher resolution will not make those videos look better, and it will make the files slower to send. If you are not sure, ask for 4K.",
+    },
+
+    {
+      type: "p",
+      text: "If the film is for a brand or an advert, tell us where it will be shown. Our [commercial drone filming](/services/commercial-drone-filming) page explains how we plan that.",
     },
 
     { type: "h2", id: "our-drones", text: "Which of our drones film in which quality" },

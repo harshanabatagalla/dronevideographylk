@@ -3,14 +3,14 @@ import { Section } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
 import { Faq } from "@/components/ui/Faq";
 import { EnquiryCta } from "@/components/booking/EnquiryCta";
-import { Bullets, Ext, GuideSection, OfficialSources, ReviewedNote, Toc } from "@/components/guides/GuideParts";
+import { Bullets, Ext, GuideSection, OfficialSources, ReadMore, ReviewedNote, Toc } from "@/components/guides/GuideParts";
 import { OFFICIAL, PERMIT_PATH, RULES_PATH, RULES_PUBLISHED, RULES_REVIEWED } from "@/lib/drone-rules";
 import { SERVICES_PATH } from "@/lib/services";
 import { articleJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
-const TITLE = "Drone Permit and Registration in Sri Lanka";
+const TITLE = "How to Get a Drone Permit in Sri Lanka";
 const DESCRIPTION =
-  "How to register a drone and get flight approval in Sri Lanka, step by step: the CAASL portal, documents for leisure and commercial flights, and extra approvals.";
+  "How to get a drone permit in Sri Lanka, step by step: the CAASL portal, the documents for leisure and commercial flights, extra approvals and timing.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PERMIT_PATH, type: "article" });
 
@@ -101,6 +101,13 @@ export default function DronePermitPage() {
                   "Carry proof of registration every time you fly.",
                 ]}
               />
+              <ReadMore
+                links={[
+                  { href: "/blog/drone-registration-and-flyer-id-in-sri-lanka", label: "registration and the Flyer ID" },
+                  { href: "/blog/drone-permit-cost-in-sri-lanka", label: "what a drone permit costs" },
+                  { href: "/blog/drone-insurance-in-sri-lanka", label: "drone insurance" },
+                ]}
+              />
             </GuideSection>
 
             <GuideSection id="step-1" title="Step 1: Check the drone zone map">
@@ -109,6 +116,12 @@ export default function DronePermitPage() {
                 to fly. It shows restricted, authorisation, altitude and warning areas. This tells you if you
                 need extra approvals in step 2, or if a place cannot be flown at all.
               </p>
+              <ReadMore
+                links={[
+                  { href: "/blog/sri-lanka-drone-map-how-to-read-it", label: "how to read the drone map" },
+                  { href: "/blog/drone-no-fly-zones-in-sri-lanka", label: "drone no fly zones" },
+                ]}
+              />
             </GuideSection>
 
             <GuideSection id="step-2" title="Step 2: Get any extra approvals">

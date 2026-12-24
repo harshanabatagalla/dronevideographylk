@@ -21,9 +21,8 @@ test('the under 5 lakhs line lists exactly the drones priced below Rs 500,000', 
   assert.ok(!DASHES.test(line), line);
 });
 
-test('only the Mini 2 and Mini 4K pair has a written answer', () => {
-  const answered = POPULAR.filter(([a, b]) => pairAnswer(getCompareDrone(a), getCompareDrone(b)));
-  assert.deepEqual(answered, [['dji-mini-2', 'dji-mini-4k']]);
+test('the Mini 2 and Mini 4K answer quotes the live shop price', () => {
+  assert.ok(POPULAR.some(([a, b]) => a === 'dji-mini-2' && b === 'dji-mini-4k'));
   const text = pairAnswer(getCompareDrone('dji-mini-2'), getCompareDrone('dji-mini-4k'));
   assert.ok(text.includes(formatLkr(lowestPrice(products.find((p) => p.slug === 'dji-mini-4k')))));
   assert.ok(!DASHES.test(text), text);

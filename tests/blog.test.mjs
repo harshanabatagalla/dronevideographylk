@@ -4,6 +4,7 @@ import { loadTs } from './helpers/load-ts.mjs';
 
 const blog = loadTs('src/lib/blog.ts');
 const { posts, postTexts, plain, wordCount, getPhoto, getPost } = blog;
+const { POPULAR } = loadTs('src/lib/compare.ts');
 
 // Writing rules for this site: plain English, no dashes or hyphens of any kind, no stock AI words.
 const DASHES = /[-‐-―−]/;
@@ -79,6 +80,8 @@ test('internal links point at real pages and related posts exist', () => {
     '/services/travel-drone-videography', '/services/wedding-drone-videography',
     '/services/hotel-resort-drone-videography', '/services/property-drone-photography',
     '/services/drone-photography', '/services/commercial-drone-filming',
+    // Only the popular pairs, in the order of their own address. The other pairs are noindex.
+    ...POPULAR.map(([a, b]) => `/compare/${a}-vs-${b}`),
   ]);
   for (const post of posts) {
     for (const s of post.related) assert.ok(getPost(s), `${post.slug}: related post ${s} does not exist`);

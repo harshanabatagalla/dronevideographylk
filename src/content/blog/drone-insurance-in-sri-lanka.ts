@@ -56,6 +56,11 @@ export const insurance: BlogPost = {
       text: "The standard words the insurance rule as 250 g or more, while the CAASL table lists 0.25 kg or below as not required. The two differ only for a drone that weighs exactly 250 g, and none of the drones on our comparison pages does. The table works on maximum take off weight, which can be higher than the weight DJI lists once you fit a bigger battery. Six small DJI drones pass 250 g with the larger Plus battery, so ask your insurer which weight they use. Our guide to [DJI drone names](/blog/dji-drone-names-explained) lists them.",
     },
 
+    {
+      type: "p",
+      text: "To see which row your drone falls in, look at the weight column in our [DJI drone price list](/shop), which shows the minimum cover for each model. An upgrade can change the row. The Mavic 2 Pro weighs 907 g and needs LKR 400,000 of cover, while the Air 3S at 724 g needs LKR 100,000. See [Mavic 2 Pro vs Air 3S](/compare/dji-mavic-2-pro-vs-dji-air-3s) for the rest of the differences.",
+    },
+
     { type: "h2", id: "what", text: "What public liability cover means" },
     {
       type: "p",
@@ -75,6 +80,11 @@ export const insurance: BlogPost = {
       text: "The DJI Mini 2 weighs 249 g. By the 250 g line as the standard states it, that is under the insurance rule, but the drone still needs registration and a flight approval. Do not treat the line as a reason to fly carelessly. A 249 g drone can still hurt a person. If you fly a small drone, check the current weight rules with CAASL before you travel.",
     },
 
+    {
+      type: "p",
+      text: "If your drone is close to the line, read [what changes under 250 g](/blog/flying-a-drone-under-250g-in-sri-lanka). A larger battery is enough to move a Mini over it.",
+    },
+
     { type: "h2", id: "ask-an-insurer", text: "Questions to ask an insurer" },
     {
       type: "ul",
@@ -89,6 +99,11 @@ export const insurance: BlogPost = {
     {
       type: "p",
       text: "Do not assume your travel policy or home policy covers a drone. Many policies exclude drones, so ask in writing before you fly.",
+    },
+
+    {
+      type: "p",
+      text: "Insurance is only one part of the bill. Our guide to [what a drone permit costs in Sri Lanka](/blog/drone-permit-cost-in-sri-lanka) covers the rest.",
     },
 
     { type: "h2", id: "pilot", text: "If you hire a pilot" },
