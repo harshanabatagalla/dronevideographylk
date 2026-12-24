@@ -10,7 +10,7 @@ export const registration: BlogPost = {
     "Two registrations come before a flight approval in Sri Lanka: your drone and you as the pilot. Here is what each one means.",
   category: "Rules",
   published: "2026-11-09",
-  updated: "2026-12-12",
+  updated: "2026-12-24",
   cover: "lakegala-peak-meemure",
   keywords: [
     "drone registration Sri Lanka",
@@ -84,7 +84,7 @@ export const registration: BlogPost = {
     { type: "h2", id: "alternative", text: "The short trip alternative" },
     {
       type: "p",
-      text: "If you only want the footage, a local operator with registered drones and a registered pilot can fly for you and handle the approval. Read [hiring a pilot or flying your own](/blog/hire-a-drone-pilot-or-fly-your-own-in-sri-lanka) to compare, and [how to get a drone permit](/sri-lanka-drone-rules/how-to-get-a-drone-permit) for the step by step.",
+      text: "If you only want the footage, a local operator with registered drones and a registered pilot can fly for you and handle the approval. Read [hiring a pilot or flying your own](/blog/hire-a-drone-pilot-or-fly-your-own-in-sri-lanka) to compare, and [how to get a drone permit](/sri-lanka-drone-rules/how-to-get-a-drone-permit) for the step by step. All five papers in one list are in [do you need a drone licence in Sri Lanka](/blog/do-you-need-a-drone-licence-in-sri-lanka).",
     },
   ],
   faqs: [

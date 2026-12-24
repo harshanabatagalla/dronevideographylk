@@ -10,7 +10,7 @@ export const under250: BlogPost = {
     "What the 250 g line changes for a small drone in Sri Lanka, and the rules that still apply to a DJI Mini.",
   category: "Rules",
   published: "2026-12-01",
-  updated: "2026-12-01",
+  updated: "2026-12-24",
   cover: "bomburu-ella",
   keywords: [
     "Sri Lanka drone laws under 250g",
@@ -58,7 +58,7 @@ export const under250: BlogPost = {
     },
     {
       type: "p",
-      text: "We fly a DJI Mini 2 ourselves. It weighs 249 g and stays quiet near people, so we use it for villages, temples and tight spaces. You can see it next to our larger drones on the [fleet page](/fleet).",
+      text: "We fly a DJI Mini 2 ourselves. It weighs 249 g and stays quiet near people, so we use it for villages, temples and tight spaces. You can see it next to our larger drones on the [fleet page](/fleet). Our guide to [DJI drone names](/blog/dji-drone-names-explained) lists which small drones pass 250 g with a larger battery.",
     },
 
     { type: "h2", id: "flying-rules", text: "The flying rules for small drones" },

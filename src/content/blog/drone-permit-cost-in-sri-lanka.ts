@@ -10,7 +10,7 @@ export const permitCost: BlogPost = {
     "The fee question everyone asks, what CAASL actually publishes, and the costs that matter more on a short trip.",
   category: "Rules",
   published: "2026-12-01",
-  updated: "2026-12-12",
+  updated: "2026-12-24",
   cover: "theppukulama-mountain",
   keywords: [
     "how much does a drone permit cost in Sri Lanka",
@@ -100,7 +100,7 @@ export const permitCost: BlogPost = {
   faqs: [
     {
       q: "How much is a drone licence in Sri Lanka?",
-      a: "For normal flights, a drone licence in Sri Lanka is the Flyer ID, which CAASL gives after an online training course and a theory exam. Every drone pilot, including visitors, must be registered with CAASL. The drone rules say the Flyer ID is issued on payment of a set fee, but CAASL's fee document, SLCAP 7100, has no line for drones. Check the portal when you apply, or ask CAASL by email at drone@caa.lk.",
+      a: "For normal flights, a drone licence in Sri Lanka is the Flyer ID, which CAASL gives after an online training course and a theory exam. Every drone pilot, including visitors, must be registered with CAASL. The drone rules say the Flyer ID is issued on payment of a set fee, but CAASL's fee document, SLCAP 7100, has no line for drones. Check the portal when you apply, or ask CAASL by email at drone@caa.lk. The full list of papers is in [do you need a drone licence in Sri Lanka](/blog/do-you-need-a-drone-licence-in-sri-lanka).",
     },
     {
       q: "How much does a drone permit cost in Sri Lanka?",

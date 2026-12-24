@@ -10,7 +10,7 @@ export const insurance: BlogPost = {
     "Any drone of 250 g or more needs public liability insurance in Sri Lanka. Here is what that means and how to check your cover.",
   category: "Rules",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "kalpitiya-sand-islands",
   keywords: [
     "drone insurance Sri Lanka",
@@ -30,7 +30,30 @@ export const insurance: BlogPost = {
     },
     {
       type: "p",
-      text: "The registration rule is different. A drone with a camera must be registered with CAASL even if it weighs less than 250 g, but the insurance rule starts at 250 g. Our guide to [drone registration and the Flyer ID](/blog/drone-registration-and-flyer-id-in-sri-lanka) covers registration.",
+      text: "The registration rule is different. A drone with a camera must be registered with CAASL even if it weighs less than 250 g, but the insurance rule starts at 250 g. Our guide to [drone registration and the Flyer ID](/blog/drone-registration-and-flyer-id-in-sri-lanka) covers registration, and [do you need a drone licence in Sri Lanka](/blog/do-you-need-a-drone-licence-in-sri-lanka) puts every paper in one list.",
+    },
+
+    { type: "h2", id: "table", text: "How much cover CAASL asks for" },
+    {
+      type: "p",
+      text: "The CAASL drones page, which we read in December 2026, gives a minimum third party liability cover for each weight band. The cover is the amount the policy must pay out up to for injury or damage to others. It is not the price of the policy, and CAASL does not publish premiums.",
+    },
+    {
+      type: "table",
+      caption: "Minimum third party liability cover on the CAASL drones page, in Sri Lankan rupees.",
+      head: ["Weight of the drone", "Minimum cover", "Example from the DJI range"],
+      rows: [
+        ["0.25 kg or below", "Not required", "Mini 4K at 246 g"],
+        ["Above 0.25 kg up to 0.9 kg", "LKR 100,000", "Air 3S at 724 g"],
+        ["Above 0.9 kg up to 4 kg", "LKR 400,000", "Mavic 3 Pro at 958 g"],
+        ["Above 4 kg up to 15 kg", "LKR 1,500,000", "Large camera and survey drones"],
+        ["Above 15 kg up to 25 kg", "LKR 2,500,000", "Heavy lift drones"],
+        ["Above 25 kg", "LKR 2,500,000 plus LKR 100,000 for each extra kg", "Heavy lift drones"],
+      ],
+    },
+    {
+      type: "p",
+      text: "The standard words the insurance rule as 250 g or more, while the CAASL table lists 0.25 kg or below as not required. The two differ only for a drone that weighs exactly 250 g, and none of the drones on our comparison pages does. The table works on maximum take off weight, which can be higher than the weight DJI lists once you fit a bigger battery. Six small DJI drones pass 250 g with the larger Plus battery, so ask your insurer which weight they use. Our guide to [DJI drone names](/blog/dji-drone-names-explained) lists them.",
     },
 
     { type: "h2", id: "what", text: "What public liability cover means" },
@@ -82,6 +105,14 @@ export const insurance: BlogPost = {
     {
       q: "Do I need insurance to fly a drone in Sri Lanka?",
       a: "Any drone of 250 g or more needs valid public liability insurance. CAASL lists the minimum cover by weight on its drones page.",
+    },
+    {
+      q: "How much drone insurance cover does Sri Lanka ask for?",
+      a: "CAASL lists the minimum third party cover by weight. A drone above 0.25 kg and up to 0.9 kg needs LKR 100,000 of cover, and one above 0.9 kg and up to 4 kg needs LKR 400,000. Drones of 0.25 kg or below are listed as not required. The cover is not the price of the policy.",
+    },
+    {
+      q: "How much does drone insurance cost in Sri Lanka?",
+      a: "CAASL does not publish premiums, and we do not quote one we cannot check. The premium depends on the insurer, the drone and the type of flying, so ask for a written quote that names the CAASL minimum cover for your drone's weight.",
     },
     {
       q: "What is public liability insurance for a drone?",
