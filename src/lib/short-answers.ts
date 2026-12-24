@@ -1,5 +1,6 @@
 import { SENSORS, type CompareDrone } from "@/lib/compare";
 import { formatLkr, getProduct, getProducts, lowestPrice } from "@/lib/shop";
+import { COMPARE_NOTES, type CompareNote } from "@/content/compare-notes";
 
 /**
  * Short answers to questions people search for. They are built from the shop and comparison data,
@@ -31,12 +32,17 @@ function priceSentence(d: CompareDrone): string {
   return from ? `The ${d.short} is in our shop from ${formatLkr(from)}.` : `For the ${d.short}, ask us for today's price.`;
 }
 
+/** The written advice for one comparison, when we have it. */
+export const pairNote = (a: CompareDrone, b: CompareDrone): CompareNote | undefined =>
+  COMPARE_NOTES[`${a.slug}-vs-${b.slug}`];
+
 /**
- * A written answer for one comparison. Only pairs the owner has read get one, because the facts
- * the two drones share (such as the body) differ from pair to pair.
+ * A written answer for one comparison, or null when nobody has written one. Answers live in
+ * src/content/compare-notes.ts. The Mini 2 and Mini 4K one is built here because it quotes live
+ * shop prices.
  */
 export function pairAnswer(a: CompareDrone, b: CompareDrone): string | null {
-  if (a.slug !== "dji-mini-2" || b.slug !== "dji-mini-4k") return null;
+  if (a.slug !== "dji-mini-2" || b.slug !== "dji-mini-4k") return pairNote(a, b)?.answer ?? null;
   return [
     `The ${a.name} and the ${b.name} use the same body and the same size of sensor, ${SENSORS[b.sensor].label}.`,
     `The ${b.short} is newer, released in ${b.released}, with the newer ${b.link} video link and a weight of ${b.weightG} g.`,

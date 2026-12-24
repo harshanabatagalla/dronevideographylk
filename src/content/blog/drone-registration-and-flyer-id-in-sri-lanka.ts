@@ -81,6 +81,11 @@ export const registration: BlogPost = {
       text: "The standard says drone registration and the Flyer ID are issued on payment of a set fee. Check the current fees on the CAASL website, because they can change. CAASL does not publish a fixed processing time, so start as early as you can, and never fly before the approval arrives.",
     },
 
+    {
+      type: "p",
+      text: "To plan the whole budget, read [what a drone permit costs in Sri Lanka](/blog/drone-permit-cost-in-sri-lanka).",
+    },
+
     { type: "h2", id: "alternative", text: "The short trip alternative" },
     {
       type: "p",

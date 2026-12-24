@@ -52,6 +52,11 @@ export const droneLicence: BlogPost = {
       text: "The first two are about you and your drone, and they last. Flight approval is different, because you ask for it each time. Insurance depends on weight, and the extra letters depend on where you fly.",
     },
 
+    {
+      type: "p",
+      text: "The weight of the drone decides the insurance. Read [flying a drone under 250 g](/blog/flying-a-drone-under-250g-in-sri-lanka) for small drones and [drone insurance in Sri Lanka](/blog/drone-insurance-in-sri-lanka) for the rest.",
+    },
+
     { type: "h2", id: "flyer-id", text: "Why the Flyer ID is the closest thing to a licence" },
     {
       type: "p",

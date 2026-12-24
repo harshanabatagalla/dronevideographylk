@@ -5,7 +5,10 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ProductVisual } from "@/components/shop/ProductVisual";
 import { PhotoCredit } from "@/components/shop/PhotoCredit";
 import { VariantPicker } from "@/components/shop/VariantPicker";
-import { getProduct, getProducts, lowestPrice, SERIES, windLabel } from "@/lib/shop";
+import { Faq } from "@/components/ui/Faq";
+import { Inline } from "@/components/blog/Inline";
+import { priceAnswer, productFaqs } from "@/lib/product-answers";
+import { formatLkr, getProduct, getProducts, lowestPrice, SERIES, windLabel } from "@/lib/shop";
 import { site } from "@/lib/site";
 import { fitDescription, pageMetadata, JsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -20,10 +23,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return pageMetadata({ title: "Drone not found", path: `/shop/${slug}` });
+  const from = lowestPrice(p);
   return pageMetadata({
     title: `${p.name} Price in Sri Lanka`,
     description: fitDescription([
-      `${p.name} price in Sri Lanka.`,
+      from
+        ? `${p.name} price in Sri Lanka: ${formatLkr(from)} with duty and taxes.`
+        : `${p.name} price in Sri Lanka. Ask us for today's price.`,
       p.headline,
       "See the kit, wind handling and common problems before you buy.",
       `Wind resistance ${windLabel(p)}.`,
@@ -88,28 +94,23 @@ export default async function ShopProductPage({ params }: { params: Promise<{ sl
       </div>
 
       <Section className="py-12">
-        <div className="grid gap-10 lg:grid-cols-2">
+        {/* On a phone the name, price and kits come right after the photo, and the specs follow. */}
+        <div className="grid gap-x-10 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
               <ProductVisual product={p} priority sizes="(max-width: 1024px) 100vw, 576px" />
             </div>
             <PhotoCredit slug={p.slug} className="mt-2" />
-            <dl className="mt-6 divide-y divide-night/15 border-y border-night/15">
-              {p.specs.map((s) => (
-                <div key={s.label} className="flex items-baseline justify-between gap-6 py-3 text-sm">
-                  <dt className="shrink-0 text-night/65">{s.label}</dt>
-                  <dd className="num text-right text-night/85">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
-          <div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <p className="text-sm font-semibold text-ocean">
               {SERIES.find((s) => s.key === p.series)?.label}, {p.released}
               {p.discontinued && ", no longer made"}
             </p>
-            <h1 className="mt-2 font-display text-4xl font-medium text-night sm:text-5xl">{p.name}</h1>
+            <h1 className="mt-2 font-display text-4xl font-medium text-night text-balance sm:text-5xl">
+              {p.name} price in Sri Lanka
+            </h1>
             <p className="mt-3 text-lg text-night/70">{p.headline}</p>
 
             <VariantPicker product={p} />
@@ -130,7 +131,29 @@ export default async function ShopProductPage({ params }: { params: Promise<{ sl
               <p className="mt-1">{p.wind.note}</p>
             </Block>
           </div>
+
+          <dl className="h-fit divide-y divide-night/15 border-y border-night/15 lg:col-start-1 lg:row-start-2">
+            {p.specs.map((s) => (
+              <div key={s.label} className="flex items-baseline justify-between gap-6 py-3 text-sm">
+                <dt className="shrink-0 text-night/65">{s.label}</dt>
+                <dd className="num text-right text-night/85">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+
+        <section className="mt-12 max-w-3xl">
+          <h2 className="font-display text-2xl font-medium text-night sm:text-3xl">
+            How much is the {p.name} in Sri Lanka?
+          </h2>
+          <div className="mt-4 space-y-3 text-lg leading-relaxed text-night/80">
+            {priceAnswer(p).map((text) => (
+              <p key={text}>
+                <Inline text={text} />
+              </p>
+            ))}
+          </div>
+        </section>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <ListCard icon="check" tone="good" title={`Why buy the ${p.name}`} items={p.benefits} />
@@ -159,8 +182,15 @@ export default async function ShopProductPage({ params }: { params: Promise<{ sl
           </ul>
         </div>
 
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-medium text-night sm:text-3xl">Before you fly it here</h2>
+          <div className="mt-5">
+            <Faq items={productFaqs(p).map((f) => ({ q: f.q, a: <p><Inline text={f.a} /></p> }))} />
+          </div>
+        </section>
+
         {compared && (
-          <div className="mt-6 rounded-3xl border border-night/10 bg-white p-6">
+          <div className="mt-14 rounded-3xl border border-night/10 bg-white p-6">
             <h2 className="font-display text-xl font-semibold text-night">Compare the {p.name}</h2>
             <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
               {compareLinks.map((o) => (
@@ -200,7 +230,7 @@ export default async function ShopProductPage({ params }: { params: Promise<{ sl
             <p className="mt-4 text-sm text-night/65">
               Not sure which one fits your trip?{" "}
               <Link href="/shop" className="font-semibold text-ocean hover:underline">
-                Compare all DJI drones and prices
+                See the full DJI drone price list
               </Link>
               .
             </p>

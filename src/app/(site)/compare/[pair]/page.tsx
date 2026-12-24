@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Faq } from "@/components/ui/Faq";
+import { Inline } from "@/components/blog/Inline";
 import { Icon } from "@/components/ui/Icon";
 import { ComparePicker } from "@/components/compare/ComparePicker";
 import { AreaExplorer, type DiffItem } from "@/components/compare/AreaExplorer";
@@ -43,7 +44,8 @@ import {
   type Row,
 } from "@/lib/compare";
 import { RULES_PATH } from "@/lib/drone-rules";
-import { pairAnswer } from "@/lib/short-answers";
+import { pairAnswer, pairNote } from "@/lib/short-answers";
+import { INSURANCE_GUIDE, formatCover, minimumCoverLkr } from "@/lib/drone-cover";
 import { whatsappHref } from "@/lib/site";
 import { fitDescription, pageMetadata } from "@/lib/seo";
 
@@ -91,6 +93,7 @@ export default async function PairPage({ params }: Params) {
 
   const verdict = ruling(a, b);
   const answer = pairAnswer(a, b);
+  const note = pairNote(a, b);
   const sa = areaScores(a);
   const sb = areaScores(b);
   const toItem = (r: Row): DiffItem => ({
@@ -171,6 +174,19 @@ export default async function PairPage({ params }: Params) {
           <WhyList a={a} b={b} side="b" />
         </div>
       </Section>
+
+      {note && (
+        <Section className="pb-14 sm:pb-16">
+          <SectionHeading title={note.title} align="left" />
+          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-night/80">
+            {note.body.map((text) => (
+              <p key={text}>
+                <Inline text={text} />
+              </p>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section className="bg-sand py-14 sm:py-16">
         <SectionHeading title="See the difference" subtitle="The specs that matter most when you travel, drawn to scale where we can." />
@@ -386,6 +402,15 @@ function GetCard({ d, side }: { d: CompareDrone; side: "a" | "b" }) {
   );
 }
 
+/** The least cover CAASL lists for each drone heavy enough to need it. Empty when neither does. */
+function coverLine(a: CompareDrone, b: CompareDrone): string {
+  const [x, y] = [minimumCoverLkr(a.weightG), minimumCoverLkr(b.weightG)];
+  if (!x && !y) return "";
+  if (x === y && x) return `The minimum cover CAASL lists is ${formatCover(x)} for either drone.`;
+  const parts = ([[a, x], [b, y]] as const).filter(([, c]) => c).map(([d, c]) => `${formatCover(c as number)} for the ${d.short}`);
+  return `The minimum cover CAASL lists is ${parts.join(" and ")}.`;
+}
+
 function faqs(a: CompareDrone, b: CompareDrone): { q: string; a: ReactNode }[] {
   const v = ruling(a, b);
   const longer = a.flightMin === b.flightMin ? null : a.flightMin > b.flightMin ? a : b;
@@ -456,9 +481,17 @@ function faqs(a: CompareDrone, b: CompareDrone): { q: string; a: ReactNode }[] {
             : light.length === 1
               ? `The ${light[0].short} (${weightLabel(light[0])}) does not with its standard battery. The ${light[0] === a ? b.short : a.short} (${weightLabel(light[0] === a ? b : a)}) does, because it weighs 250 g or more.`
               : `Yes, both. They weigh ${weightLabel(a)} and ${weightLabel(b)}, and every drone of 250 g or more needs public liability insurance.`}{" "}
-          Every camera drone must be registered with CAASL whatever it weighs, and each flight needs approval.{" "}
+          {coverLine(a, b)} Every camera drone must be registered with CAASL whatever it weighs, and each flight needs approval.{" "}
           <Link href={RULES_PATH} className="font-semibold text-ocean hover:underline">
             Read the Sri Lanka drone rules
+          </Link>
+          , our{" "}
+          <Link href={INSURANCE_GUIDE} className="font-semibold text-ocean hover:underline">
+            drone insurance guide
+          </Link>{" "}
+          and{" "}
+          <Link href="/blog/flying-a-drone-under-250g-in-sri-lanka" className="font-semibold text-ocean hover:underline">
+            what changes under 250 g
           </Link>
           .
         </p>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { OFFICIAL, RULES_REVIEWED, RULES_REVIEWED_LABEL } from "@/lib/drone-rules";
@@ -85,5 +86,23 @@ export function OfficialSources() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** One line of links to our longer guides, at the end of a section. */
+export function ReadMore({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <p>
+      Read more:{" "}
+      {links.map((l, i) => (
+        <span key={l.href}>
+          {i > 0 && (i === links.length - 1 ? " and " : ", ")}
+          <Link href={l.href} className="font-semibold text-ocean hover:underline">
+            {l.label}
+          </Link>
+        </span>
+      ))}
+      .
+    </p>
   );
 }

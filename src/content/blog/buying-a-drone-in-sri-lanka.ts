@@ -107,10 +107,10 @@ export const buyingDrone: BlogPost = {
       text: "Most buyers sit in the first three rows. Our guide to [DJI drone names](/blog/dji-drone-names-explained) shows which family falls in which row.",
     },
 
-    { type: "h2", id: "prices", text: "Why you will not find a price list here" },
+    { type: "h2", id: "prices", text: "What drones cost here" },
     {
       type: "p",
-      text: "Prices for DJI drones in Sri Lanka follow the distributor and can change, and some older models have no set price at all. Our shop shows a price only where we have confirmed one. For the others, send us a message and we will check. If a price looks far below the shop, ask the seller if it includes import duty and taxes, and if the model is on the CAASL approved drone type list.",
+      text: "Prices for DJI drones in Sri Lanka follow the distributor and can change, and some older models have no set price at all. Our [DJI drone price list](/shop) shows a rupee price only where we have confirmed one. For the others, send us a message and we will check. If a price looks far below the shop, ask the seller if it includes import duty and taxes, and if the model is on the CAASL approved drone type list.",
     },
 
     { type: "h2", id: "before-you-pay", text: "Before you pay" },

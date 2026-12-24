@@ -58,6 +58,11 @@ export const djiNames: BlogPost = {
       caption: "Lakshapana Falls. The same waterfall looks different from a Mini and from a Mavic, because the sensor and the lens are not the same.",
     },
 
+    {
+      type: "p",
+      text: "Close names can hide a big gap. Compare the [Mavic Air 2 with the Air 3](/compare/dji-mavic-air-2-vs-dji-air-3), the [Air 2S with the Air 3S](/compare/dji-air-2s-vs-dji-air-3s) or the [Mini SE with the Mini 2](/compare/dji-mini-se-vs-dji-mini-2) to see what changed.",
+    },
+
     { type: "h2", id: "letters", text: "What the letters and extra words mean" },
     {
       type: "ul",

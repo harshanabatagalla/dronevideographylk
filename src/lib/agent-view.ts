@@ -35,6 +35,7 @@ import {
   WHAT_TO_SEND,
 } from "@/lib/business-facts";
 import { underFiveLakhs } from "@/lib/short-answers";
+import { priceAnswer, productFaqs, shopFaqs, type Answer } from "@/lib/product-answers";
 import { textViewPath } from "@/lib/negotiate";
 
 export const MARKDOWN_CONTENT_TYPE = "text/markdown; charset=utf-8";
@@ -251,6 +252,8 @@ function priceLabel(p: ShopProduct): string {
   return typeof from === "number" ? `from ${formatLkr(from)}` : "price on request";
 }
 
+const answers = (items: Answer[]) => items.map((f) => `### ${f.q}\n\n${md(f.a)}`).join("\n\n");
+
 function shop(data: AgentData): string {
   const products = getProducts();
   return doc([
@@ -272,6 +275,7 @@ function shop(data: AgentData): string {
       ["Item", "Fits", "Price"],
       accessories.map((a) => [a.name, a.fits, typeof a.lkr === "number" ? formatLkr(a.lkr) : "Price on request"]),
     )}`,
+    `## Questions before you buy\n\n${answers(shopFaqs())}`,
     notStated(),
     nextStep(data, SHOP_WHATSAPP_MESSAGE),
   ]);
@@ -289,6 +293,7 @@ function product(slug: string, data: AgentData): string | null {
     header(`${p.name} price in Sri Lanka`, path, data),
     `${p.headline} ${series} series, released ${p.released}${p.discontinued ? ", no longer made" : ""}.`,
     `## Kits and prices\n\n${kits.join("\n")}\n\n${PRODUCT_PRICE_NOTE}`,
+    `## How much is the ${p.name} in Sri Lanka?\n\n${priceAnswer(p).map(md).join("\n\n")}`,
     `## What it is good for\n\n${p.purpose}\n\nBest for: ${p.bestFor.join(", ")}.`,
     `## How it handles wind\n\n${windLabel(p)}. ${p.wind.note}`,
     `## Specs\n\n${list(p.specs.map((s) => `${s.label}: ${s.value}`))}`,
@@ -298,6 +303,7 @@ function product(slug: string, data: AgentData): string | null {
       ...p.goodToKnow,
       `Register your drone with the Civil Aviation Authority of Sri Lanka (CAASL) before flying. Read the Sri Lanka drone rules: ${url(RULES_PATH)}`,
     ])}`,
+    `## Before you fly it here\n\n${answers(productFaqs(p))}`,
     `## How to order\n\n${SHOP_PAYMENT}\n\n* Order on the page: ${url(path)}\n* Ask about price and stock on WhatsApp: ${buildWhatsappHref(
       data.settings.whatsapp,
       `Hi! I would like the price and stock for the ${p.name} (${p.variants?.[0]?.label ?? "Standard"}).`,

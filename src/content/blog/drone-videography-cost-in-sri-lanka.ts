@@ -10,7 +10,7 @@ export const cost: BlogPost = {
     "Why there is no single price for drone videography in Sri Lanka, what sets the price, and the questions to ask before you hire a pilot.",
   category: "Planning",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "kandalama-reservoir",
   keywords: [
     "drone videography cost Sri Lanka",
@@ -48,6 +48,11 @@ export const cost: BlogPost = {
     {
       type: "p",
       text: "Raw clips are one thing. A finished video with music, colour work and short cuts for social media is another. Tell us which files you want and where you will use them.",
+    },
+
+    {
+      type: "p",
+      text: "Each kind of shoot has its own page with what is included: [weddings](/services/wedding-drone-videography), [hotels and resorts](/services/hotel-resort-drone-videography), [property](/services/property-drone-photography), [travel](/services/travel-drone-videography) and [business films](/services/commercial-drone-filming).",
     },
 
     { type: "h2", id: "clear-quote", text: "What a clear quote lists" },

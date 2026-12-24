@@ -6,7 +6,7 @@ import { services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { PERMIT_PATH, RULES_PATH, RULES_REVIEWED } from "@/lib/drone-rules";
 import { BLOG_PATH, HOME_POSTS, getPhoto, getPost, postPath, posts } from "@/lib/blog";
 import { COMPARE_PATH, COMPARE_UPDATED, PAIR_TITLES, POPULAR, getCompareDrone, pairPath } from "@/lib/compare";
-import { SHORT_ANSWERS_DATE, pairAnswer } from "@/lib/short-answers";
+import { SHORT_ANSWERS_DATE, pairAnswer, pairNote } from "@/lib/short-answers";
 import { visitorPages } from "@/lib/visitors";
 
 /**
@@ -26,13 +26,15 @@ const UPDATED = {
   servicesHub: "2026-11-09",
   /** The "What changes the price" list on every service page. */
   services: "2026-12-11",
-  /** Two new questions. RULES_REVIEWED is a separate date: when the rules themselves were re checked. */
-  rules: "2026-12-01",
+  /** Links to our guides in each section. RULES_REVIEWED is a separate date: when the rules themselves were re checked. */
+  rules: "2026-12-24",
   locations: "2026-11-09",
   /** The "Buying a drone?" box. */
   contact: "2026-12-11",
-  /** The price notes on the shop list and on every product page. */
-  shop: "2026-12-12",
+  /** The price list and questions on the shop page, and the price answer on every product page. */
+  shop: "2026-12-24",
+  /** Two more popular pairs on the hub, and the insurance cover line and guide links on every pair. */
+  compare: "2026-12-24",
   credits: "2026-11-14",
 } as const;
 
@@ -52,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/"), lastModified: newest(UPDATED.home, ...HOME_POSTS.map((p) => p.published)), images: allPhotos.slice(0, 6) },
     { url: abs(SERVICES_PATH), lastModified: UPDATED.servicesHub },
     { url: abs(RULES_PATH), lastModified: newest(UPDATED.rules, RULES_REVIEWED) },
-    { url: abs(PERMIT_PATH), lastModified: RULES_REVIEWED },
+    { url: abs(PERMIT_PATH), lastModified: newest(UPDATED.rules, RULES_REVIEWED) },
     { url: abs("/locations"), lastModified: UPDATED.locations, images: allPhotos },
     { url: abs("/portfolio"), lastModified: UPDATED.site, images: allPhotos },
     { url: abs("/fleet"), lastModified: UPDATED.site },
@@ -94,14 +96,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Drone comparisons: the hub and the popular pairs. Other pairs are noindex, so they stay out.
   const comparePages: MetadataRoute.Sitemap = [
-    { url: abs(COMPARE_PATH), lastModified: COMPARE_UPDATED },
+    { url: abs(COMPARE_PATH), lastModified: newest(COMPARE_UPDATED, UPDATED.compare) },
     ...POPULAR.map(([a, b]) => {
       const images = [getCompareDrone(a)?.image, getCompareDrone(b)?.image]
         .filter((src): src is string => Boolean(src))
         .map(abs);
       const [x, y] = [getCompareDrone(a), getCompareDrone(b)];
       const answered = x && y && pairAnswer(x, y) ? SHORT_ANSWERS_DATE : undefined;
-      return { url: abs(pairPath(a, b)), lastModified: newest(COMPARE_UPDATED, answered, PAIR_TITLES[`${a}-vs-${b}`]?.since), ...(images.length ? { images } : {}) };
+      const noted = x && y ? pairNote(x, y)?.updated : undefined;
+      return { url: abs(pairPath(a, b)), lastModified: newest(COMPARE_UPDATED, UPDATED.compare, answered, noted, PAIR_TITLES[`${a}-vs-${b}`]?.since), ...(images.length ? { images } : {}) };
     }),
   ];
 
