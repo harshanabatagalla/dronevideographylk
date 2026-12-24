@@ -50,6 +50,10 @@ import { nineArch } from "@/content/blog/nine-arch-bridge-drone-video";
 import { instaSpots } from "@/content/blog/sri-lanka-instagram-spots-checked-for-drones";
 import { ellaShoot } from "@/content/blog/ella-photoshoot-with-drone-shots";
 import { mirissaShoot } from "@/content/blog/mirissa-photoshoot-with-drone-shots";
+import { droneMap } from "@/content/blog/sri-lanka-drone-map-how-to-read-it";
+import { droneBatteries } from "@/content/blog/drone-batteries-on-a-flight-to-sri-lanka";
+import { culturalTriangle } from "@/content/blog/drone-filming-at-polonnaruwa-anuradhapura-and-dambulla";
+import { adamsPeak } from "@/content/blog/adams-peak-and-horton-plains-drone-filming";
 
 /**
  * Blog posts are plain data, so every page, the sitemap and the tests read the same source.
@@ -134,6 +138,11 @@ export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
  * stays first and the home page shows the three most useful ones.
  */
 export const posts: BlogPost[] = [
+  // Round 4 (24 December 2026): the zone map, flying with batteries and two protected regions.
+  droneMap,
+  droneBatteries,
+  culturalTriangle,
+  adamsPeak,
   // Round 3 (December 2026): written for visitors, planning a trip or already here.
   noDrone,
   chooseVideographer,

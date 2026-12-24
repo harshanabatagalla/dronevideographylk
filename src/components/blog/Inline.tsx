@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import { CloudflareEmailOff } from "@/components/ui/CloudflareEmailOff";
+import { splitEmails } from "@/lib/text-emails";
 
 const TOKEN = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
 const LINK =
@@ -35,7 +37,23 @@ export function Inline({ text, linkClass = LINK }: { text: string; linkClass?: s
             </strong>
           );
         }
-        return <Fragment key={i}>{part}</Fragment>;
+        // Plain text may hold an email address. Cloudflare would rewrite it in the HTML and break
+        // hydration, so addresses are links wrapped in the email_off markers.
+        return (
+          <Fragment key={i}>
+            {splitEmails(part).map((piece, j) =>
+              piece.email ? (
+                <CloudflareEmailOff key={j}>
+                  <a href={`mailto:${piece.value}`} className={linkClass}>
+                    {piece.value}
+                  </a>
+                </CloudflareEmailOff>
+              ) : (
+                <Fragment key={j}>{piece.value}</Fragment>
+              ),
+            )}
+          </Fragment>
+        );
       })}
     </>
   );
