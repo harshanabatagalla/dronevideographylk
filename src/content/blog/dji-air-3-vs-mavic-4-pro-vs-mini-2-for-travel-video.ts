@@ -10,7 +10,7 @@ export const droneCompare: BlogPost = {
     "Three drones we use, side by side: what each one films, how long it flies and which Sri Lanka shoots suit it.",
   category: "Drones",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-24",
   cover: "knuckles-rice-terraces",
   keywords: [
     "DJI Air 3 vs Mavic 4 Pro",
@@ -80,7 +80,7 @@ export const droneCompare: BlogPost = {
     { type: "h2", id: "own", text: "If you fly your own" },
     {
       type: "p",
-      text: "Weight matters for the rules. The insurance rule starts at 250 g, and the Mini 2 weighs 249 g, but a camera drone still has to be registered, and every outdoor flight needs approval. Read [hiring a pilot or flying your own](/blog/hire-a-drone-pilot-or-fly-your-own-in-sri-lanka) before you pack, and check the weight rules with CAASL.",
+      text: "Weight matters for the rules. The insurance rule starts at 250 g, and the Mini 2 weighs 249 g, but a camera drone still has to be registered, and every outdoor flight needs approval. Read [hiring a pilot or flying your own](/blog/hire-a-drone-pilot-or-fly-your-own-in-sri-lanka) before you pack, and check the weight rules with CAASL. If the names are confusing, [DJI drone names explained](/blog/dji-drone-names-explained) sorts every family.",
     },
   ],
   faqs: [

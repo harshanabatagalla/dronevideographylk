@@ -86,7 +86,7 @@ export const bringingDrone: BlogPost = {
     },
     {
       type: "p",
-      text: "We are that local operator. We fly our own registered drones, handle the CAASL approval and the zone checks, and send you edited files after the shoot. See our [travel drone videography service](/services/travel-drone-videography), or compare the two ways in [hire a drone pilot or fly your own](/blog/hire-a-drone-pilot-or-fly-your-own-in-sri-lanka).",
+      text: "We are that local operator. We fly our own registered drones, handle the CAASL approval and the zone checks, and send you edited files after the shoot. See our [travel drone videography service](/services/travel-drone-videography), or compare the two ways in [hire a drone pilot or fly your own](/blog/hire-a-drone-pilot-or-fly-your-own-in-sri-lanka). If you plan to keep a drone here after buying it, read [buying a drone in Sri Lanka](/blog/buying-a-drone-in-sri-lanka).",
     },
 
     { type: "h2", id: "checklist", text: "A short checklist before you fly out" },

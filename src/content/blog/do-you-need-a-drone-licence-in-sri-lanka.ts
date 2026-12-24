@@ -1,0 +1,152 @@
+import type { BlogPost } from "@/lib/blog";
+
+export const droneLicence: BlogPost = {
+  slug: "do-you-need-a-drone-licence-in-sri-lanka",
+  title: "Do you need a drone licence in Sri Lanka? The papers explained",
+  seoTitle: "Drone Licence in Sri Lanka: Which Papers You Need",
+  description:
+    "Is there a drone licence in Sri Lanka? Not one paper but five: drone registration, Flyer ID, flight approval, insurance and extra letters. Here is each.",
+  excerpt:
+    "People search for a drone licence in Sri Lanka and expect one card. What CAASL asks for is five separate papers, and this guide lists them in the order to get them.",
+  category: "Rules",
+  published: "2026-12-24",
+  updated: "2026-12-24",
+  cover: "theppukulama-mountain",
+  keywords: [
+    "drone licence Sri Lanka",
+    "drone license Sri Lanka",
+    "do I need a licence to fly a drone in Sri Lanka",
+    "CAASL Flyer ID",
+    "drone pilot certificate Sri Lanka",
+  ],
+  intro: [
+    "People search for a drone licence in Sri Lanka and expect one card and one fee. There is no single licence. The Civil Aviation Authority of Sri Lanka (CAASL) asks for several separate papers, and each answers a different question: is the drone known, is the pilot trained, is this flight allowed, and who pays if something goes wrong.",
+    "This guide puts the papers side by side and lists them in the order to get them. It follows the current CAASL standard, SLCAIS 053 Edition 02, and the CAASL drones page as we read it in December 2026. Rules change, so confirm anything important with CAASL before you fly.",
+  ],
+  blocks: [
+    { type: "h2", id: "short-answer", text: "The short answer" },
+    {
+      type: "p",
+      text: "No, there is no one drone licence in Sri Lanka. The nearest thing is the Flyer ID, which is a pilot certificate. On its own it lets you do nothing. To fly legally you also need the drone registered, insurance if the drone is heavier than 250 g, and an approval for each flight at a named place and time.",
+    },
+    {
+      type: "p",
+      text: "This applies to visitors too. The standard says people who do not live in Sri Lanka follow the same rules as residents, and only toys sit outside them.",
+    },
+
+    { type: "h2", id: "five-papers", text: "The five papers" },
+    {
+      type: "table",
+      caption: "The papers CAASL expects, in plain words.",
+      head: ["Paper", "What it shows", "Who needs it", "Where it comes from"],
+      rows: [
+        ["Drone registration", "Your drone is on the CAASL list and carries its label", "Camera drones, including those under 250 g", "The CAASL portal, for a set fee. It lasts five years"],
+        ["Flyer ID", "You passed the training and the theory exam", "Every pilot, visitors too. Toys are the exception", "CAASL online course and exam"],
+        ["Flight approval", "This flight, at this place and time, is allowed", "Every outdoor flight", "The CAASL Drone Flight Approval Portal"],
+        ["Insurance", "Someone pays if your drone hurts a person or damages property", "Drones heavier than 250 g", "An insurer. CAASL lists the minimum cover by weight"],
+        ["Extra letters", "The people who manage the place agree", "Heritage sites, wildlife areas, forest reserves, private venues and some public places", "The authority or owner of that place"],
+      ],
+    },
+    {
+      type: "p",
+      text: "The first two are about you and your drone, and they last. Flight approval is different, because you ask for it each time. Insurance depends on weight, and the extra letters depend on where you fly.",
+    },
+
+    { type: "h2", id: "flyer-id", text: "Why the Flyer ID is the closest thing to a licence" },
+    {
+      type: "p",
+      text: "For normal flights, which CAASL calls the open category, you complete an online training course and pass a theory exam. CAASL then issues a Remote Pilot Competency Certificate, which it also calls a Flyer ID. Pilots must usually be over 16.",
+    },
+    {
+      type: "p",
+      text: "More complex flights need a practical test and a medical as well. A licence from another country does not replace the Flyer ID for normal flights. CAASL may accept one for more advanced flights, but its theory exam and medical still apply. So a certificate from home does not let you skip the Sri Lankan one.",
+    },
+    {
+      type: "photo",
+      id: "aberdeen-falls",
+      caption: "Aberdeen Falls near Ginigathhena. A flight like this starts with the papers, long before take off.",
+    },
+
+    { type: "h2", id: "order", text: "The order to get them in" },
+    {
+      type: "ol",
+      items: [
+        "Check your spot on the [CAASL drone zone map](https://portal.caa.lk/drone/map.html), so you know if the place is restricted before you spend anything. Our guide to [reading the drone map](/blog/sri-lanka-drone-map-how-to-read-it) shows how.",
+        "Register as a pilot and pass the online training and theory exam to get your Flyer ID.",
+        "Register the drone and fix the CAASL label to it.",
+        "Buy third party insurance if the drone is heavier than 250 g. The minimum cover depends on weight, and our [drone insurance guide](/blog/drone-insurance-in-sri-lanka) has the CAASL table.",
+        "Collect any extra letters for the place, for example from the Department of Archaeology for a heritage site.",
+        "Apply for flight approval on the CAASL portal, with the exact places, dates and times.",
+        "Wait for the approval. CAASL passes the application to the Ministry of Defence for security clearance, and restricted areas need that clearance at least 14 days ahead.",
+      ],
+    },
+    {
+      type: "p",
+      text: "CAASL does not publish a fixed processing time, so start as early as you can and never fly before the approval arrives. Our [permit guide](/sri-lanka-drone-rules/how-to-get-a-drone-permit) shows each step of the application.",
+    },
+
+    { type: "h2", id: "cost", text: "What it costs" },
+    {
+      type: "p",
+      text: "CAASL says drone registration and the Flyer ID are issued on payment of a set fee. Its drones page does not list the amounts, and we do not quote a figure we cannot check. Ask CAASL before you apply, or read our guide to [what a drone permit costs in Sri Lanka](/blog/drone-permit-cost-in-sri-lanka), which separates the money from the time.",
+    },
+    {
+      type: "p",
+      text: "Insurance is a separate cost, paid to an insurer. The CAASL table gives the minimum cover, which is the most the policy pays out for damage to others. It is not the price of the policy.",
+    },
+
+    { type: "h2", id: "carry", text: "What to carry when you fly" },
+    {
+      type: "ul",
+      items: [
+        "Your flight approval from the CAASL portal",
+        "Proof of drone registration",
+        "Your Flyer ID",
+        "Your insurance policy, if the drone is heavier than 250 g",
+        "A copy of your passport biodata page for a leisure flight, because the application asks for it",
+      ],
+    },
+    {
+      type: "p",
+      text: "Fly only at the places and times in the approval, and keep to the flying rules: 120 m maximum height, the drone in sight, daylight only and no flying over crowds.",
+    },
+
+    { type: "h2", id: "short-trip", text: "If you are only here for a week" },
+    {
+      type: "p",
+      text: "On a short trip the papers can take longer than the flying. A local operator with registered drones and a registered, insured pilot can fly for you and handle the approval. Our guide to [hiring a pilot or flying your own](/blog/hire-a-drone-pilot-or-fly-your-own-in-sri-lanka) compares the two routes, and [bringing a drone to Sri Lanka](/blog/bringing-a-drone-to-sri-lanka) covers the airport side.",
+    },
+  ],
+  faqs: [
+    {
+      q: "Do I need a licence to fly a drone in Sri Lanka?",
+      a: "There is no single licence. You need a Flyer ID as the pilot, the drone registered with CAASL, insurance if the drone is heavier than 250 g, and flight approval for each flight. Visitors follow the same rules as residents.",
+    },
+    {
+      q: "How much does a drone licence cost in Sri Lanka?",
+      a: "CAASL says drone registration and the Flyer ID are issued on payment of a set fee, but its drones page does not list the amounts. Check with CAASL before you apply. Insurance is paid separately to an insurer.",
+    },
+    {
+      q: "Can I fly in Sri Lanka with a drone licence from another country?",
+      a: "A licence from another country does not replace the Sri Lankan Flyer ID for normal flights. CAASL may accept one for more advanced flights, but you still take its theory exam and medical.",
+    },
+    {
+      q: "How old do I need to be to fly a drone in Sri Lanka?",
+      a: "The standard says pilots must usually be over 16. Check the current age rule with CAASL if the pilot is close to the limit.",
+    },
+    {
+      q: "Do I need these papers for a drone under 250 g?",
+      a: "A drone with a camera still needs registration, a Flyer ID for the pilot and flight approval, even under 250 g. Only the insurance rule starts above 250 g.",
+    },
+    {
+      q: "Where do I apply for each paper?",
+      a: "Flight approval goes through the CAASL Drone Flight Approval Portal. Registration also goes through the portal, and CAASL lists a paper form on its drones page. For the Flyer ID, follow the training and exam route on the CAASL website.",
+    },
+  ],
+  related: [
+    "drone-registration-and-flyer-id-in-sri-lanka",
+    "drone-insurance-in-sri-lanka",
+    "drone-permit-cost-in-sri-lanka",
+  ],
+  ctaMessage: "Hi! I'd like drone filming in Sri Lanka without arranging the papers myself. My dates and places are: ",
+};
