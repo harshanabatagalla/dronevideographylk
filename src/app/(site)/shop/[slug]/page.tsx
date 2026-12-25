@@ -24,11 +24,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProduct(slug);
   if (!p) return pageMetadata({ title: "Drone not found", path: `/shop/${slug}` });
   const from = lowestPrice(p);
+  const several = (p.variants ?? []).filter((v) => typeof v.lkr === "number").length > 1;
   return pageMetadata({
     title: `${p.name} Price in Sri Lanka`,
     description: fitDescription([
       from
-        ? `${p.name} price in Sri Lanka: ${formatLkr(from)} with duty and taxes.`
+        ? `${p.name} price in Sri Lanka: ${several ? "from " : ""}${formatLkr(from)} with duty and taxes.`
         : `${p.name} price in Sri Lanka. Ask us for today's price.`,
       p.headline,
       "See the kit, wind handling and common problems before you buy.",
@@ -61,7 +62,8 @@ export default async function ShopProductPage({ params }: { params: Promise<{ sl
           url: `${site.url}/shop/${p.slug}`,
           priceCurrency: "LKR",
           price,
-          availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          // No stock claim: the page says we confirm stock after the order.
+          ...(p.inStock ? {} : { availability: "https://schema.org/OutOfStock" }),
           itemCondition: "https://schema.org/NewCondition",
         },
       }

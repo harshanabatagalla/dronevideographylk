@@ -10,7 +10,7 @@
 import { RULES_PATH } from "@/lib/drone-rules";
 import { INSURANCE_GUIDE, formatCover, minimumCoverLkr } from "@/lib/drone-cover";
 import { getCompareDrone, score } from "@/lib/compare";
-import { formatLkr, getProducts, lowestPrice, type ShopProduct } from "@/lib/shop";
+import { formatLkr, getProducts, lowestPrice, type ShopProduct, type Variant } from "@/lib/shop";
 
 export type Answer = { q: string; a: string };
 
@@ -64,10 +64,19 @@ export function priceAnswer(p: ShopProduct): string[] {
   const priced = (p.variants ?? []).filter((v) => typeof v.lkr === "number");
   const unpriced = (p.variants ?? []).filter((v) => typeof v.lkr !== "number");
   if (priced.length) {
-    const out = priced.map(
-      (v) =>
-        `The ${p.name} costs **${formatLkr(v.lkr as number)}** in our shop as the ${v.label}. In the box: ${lowerFirst(v.includes)}. The price includes import duty and all taxes.`,
-    );
+    const out =
+      priced.length === 1
+        ? priced.map(
+            (v) =>
+              `The ${p.name} costs **${formatLkr(v.lkr as number)}** in our shop as the ${v.label}. In the box: ${lowerFirst(v.includes)}. The price includes import duty and all taxes.`,
+          )
+        : [
+            `The ${p.name} costs from **${formatLkr(lowestPrice(p) as number)}** in our shop. The price depends on the kit, and it includes import duty and all taxes.`,
+            ...[...priced]
+              .sort((a, b) => (a.lkr as number) - (b.lkr as number))
+              .map((v) => `**${v.label}: ${formatLkr(v.lkr as number)}.** In the box: ${lowerFirst(v.includes)}.`),
+          ];
+    if (!unpriced.length) out.push("Ask us about stock before you choose. We confirm the final price and delivery before you pay.");
     if (unpriced.length) {
       out.push(
         `The ${joinAnd(unpriced.map((v) => v.label))} kit has no set price, so ask us and we will check it for you. We confirm the final price and delivery before you pay.`,
@@ -90,11 +99,13 @@ export function priceAnswer(p: ShopProduct): string[] {
   ];
 }
 
-/** The listed kit that comes with Plus batteries, which take a small drone to 250 g or more. */
+/** True for a kit that comes with Plus batteries, which take a small drone to 250 g or more. */
+export const hasPlusBatteries = (p: ShopProduct, v: Variant) =>
+  Boolean(getCompareDrone(p.slug)?.plusOver250) && /Plus batter/.test(v.includes);
+
+/** The listed kit that comes with Plus batteries, when there is one. */
 export const plusBatteryKit = (p: ShopProduct) =>
-  getCompareDrone(p.slug)?.plusOver250
-    ? p.variants?.find((v) => typeof v.lkr === "number" && /Plus batter/.test(v.includes))
-    : undefined;
+  p.variants?.find((v) => typeof v.lkr === "number" && hasPlusBatteries(p, v));
 
 /** Questions on every product page. */
 export function productFaqs(p: ShopProduct): Answer[] {
@@ -130,20 +141,25 @@ export function productFaqs(p: ShopProduct): Answer[] {
   return out;
 }
 
+export type PricedKit = { p: ShopProduct; v: Variant & { lkr: number } };
+
+/** Every kit with a listed price, cheapest first. */
+export const pricedKits = (all: ShopProduct[]): PricedKit[] =>
+  all
+    .flatMap((p) => (p.variants ?? []).map((v) => ({ p, v })))
+    .filter((k): k is PricedKit => typeof k.v.lkr === "number")
+    .sort((a, b) => a.v.lkr - b.v.lkr);
+
 /** Questions on the shop page. */
 export function shopFaqs(): Answer[] {
   const all = getProducts();
-  const priced = all
-    .filter((p) => lowestPrice(p) !== undefined)
-    .sort((a, b) => (lowestPrice(a) as number) - (lowestPrice(b) as number));
+  const kits = pricedKits(all);
   const out: Answer[] = [];
-  if (priced.length) {
-    const first = priced[0];
-    const last = priced[priced.length - 1];
-    const kit = (p: ShopProduct) => p.variants?.find((v) => v.lkr === lowestPrice(p))?.label;
+  if (kits.length) {
+    const say = ({ p, v }: PricedKit) => `${formatLkr(v.lkr)} for the [${p.name}](/shop/${p.slug}) (${v.label})`;
     out.push({
       q: "How much does a DJI drone cost in Sri Lanka?",
-      a: `In our shop the listed prices run from ${formatLkr(lowestPrice(first) as number)} for the [${first.name}](/shop/${first.slug}) (${kit(first)}) to ${formatLkr(lowestPrice(last) as number)} for the [${last.name}](/shop/${last.slug}) (${kit(last)}). They include import duty and all taxes. Models without a listed price are on request.`,
+      a: `In our shop the listed prices run from ${say(kits[0])} to ${say(kits[kits.length - 1])}. They include import duty and all taxes. Models without a listed price are on request.`,
     });
   }
   const light = all.filter((p) => !p.discontinued && minimumCoverLkr(weightOf(p)) === null);

@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/locations"), lastModified: UPDATED.locations, images: allPhotos },
     { url: abs("/portfolio"), lastModified: UPDATED.site, images: allPhotos },
     { url: abs("/fleet"), lastModified: UPDATED.site },
-    { url: abs("/shop"), lastModified: UPDATED.shop },
+    { url: abs("/shop"), lastModified: newest(UPDATED.shop, ...products.map((p) => p.updated)) },
     { url: abs("/contact"), lastModified: UPDATED.contact },
     { url: abs("/credits"), lastModified: UPDATED.credits },
     ...visitorPages.map((p) => ({ url: abs(p.path), lastModified: p.updated, images: photoUrls(p.photos) })),
