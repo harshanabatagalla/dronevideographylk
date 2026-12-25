@@ -69,3 +69,23 @@ test('a listed kit with Plus batteries is flagged as needing insurance', () => {
   assert.deepEqual(flagged, products.filter((p) => p.variants.some((v) => v.lkr && /Plus batter/.test(v.includes))).map((p) => p.slug));
   for (const slug of flagged) assert.match(productFaqs(getProduct(slug))[0].a, /plan for insurance with that kit/);
 });
+
+test('the price list holds every listed kit, cheapest first', () => {
+  const { pricedKits } = loadTs('src/lib/product-answers.ts', { cache });
+  const kits = pricedKits(products);
+  const prices = kits.map((k) => k.v.lkr);
+  assert.equal(kits.length, products.flatMap((p) => p.variants).filter((v) => v.lkr).length);
+  assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
+  const range = shopFaqs()[0].a;
+  assert.ok(range.includes(formatLkr(prices[0])) && range.includes(formatLkr(prices.at(-1))), range);
+});
+
+test('only the kit that has Plus batteries is moved to the next insurance band', () => {
+  const { hasPlusBatteries } = loadTs('src/lib/product-answers.ts', { cache });
+  const mini5 = getProduct('dji-mini-5-pro');
+  assert.deepEqual(mini5.variants.filter((v) => hasPlusBatteries(mini5, v)).map((v) => v.id), ['combo-plus']);
+});
+
+test('kit ids are unique, so a cart line always means one kit', () => {
+  for (const p of products) assert.equal(new Set(p.variants.map((v) => v.id)).size, p.variants.length, p.slug);
+});

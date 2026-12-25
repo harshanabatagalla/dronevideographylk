@@ -21,7 +21,12 @@ export type Variant = {
   label: string;
   /** What is in the box. */
   includes: string;
-  /** Price in Sri Lankan rupees. Left out when we have no confirmed price. */
+  /**
+   * Price in Sri Lankan rupees, from the public price list of the DJI distributor here. Left out
+   * when the distributor lists no price for this exact kit. List last read on 2026-12-25. On that
+   * day three kits here still had an older price than the distributor's: the Fly More Combo of the
+   * Mini 5 Pro, the Air 3S (RC-N3) and the Mavic 4 Pro. The owner decides on those.
+   */
   lkr?: number;
 };
 
@@ -269,10 +274,11 @@ export const products: ShopProduct[] = [
     kit: KIT_BASIC,
     image: "/media/shop/dji-mini-4k-v2.webp",
     variants: [
-      { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
+      { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery", lkr: 119500 },
       { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, spare propellers and a bag", lkr: 144500 },
     ],
     inStock: true,
+    updated: "2026-12-25",
     headline: "The cheapest DJI drone with 4K video.",
     purpose:
       "The Mini 4K is the lowest price DJI drone that films in 4K. It is made for beginners and travellers who want sharp video without paying for extra features.",
@@ -451,9 +457,11 @@ export const products: ShopProduct[] = [
     variants: [
       { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
       { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, propellers and a bag", lkr: 369500 },
+      { id: "combo-plus", label: "Fly More Combo Plus (RC 2)", includes: "Drone, RC 2 remote with screen, 3 Plus batteries, charging hub, ND filters, propellers and a bag", lkr: 422500 },
     ],
     priceEstimated: true,
     inStock: true,
+    updated: "2026-12-25",
     headline: "The first Mini with a 1 inch camera sensor.",
     purpose:
       "The Mini 5 Pro has a big 1 inch camera sensor, so night and evening shots look much cleaner. It also has a laser sensor at the front that helps it see obstacles in the dark. Choose it if you want top picture quality in a small drone.",
@@ -496,10 +504,11 @@ export const products: ShopProduct[] = [
     kit: KIT_BASIC,
     image: "/media/shop/dji-flip-v2.webp",
     variants: [
-      { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
-      { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, spare propellers and a bag" },
+      { id: "standard", label: "Standard (RC-N3)", includes: "Drone, RC-N3 remote and 1 battery", lkr: 148500 },
+      { id: "combo", label: "Fly More Combo (RC 2)", includes: "Drone, RC 2 remote with screen, 3 batteries, charging hub, spare propellers and a bag", lkr: 249500 },
     ],
     inStock: true,
+    updated: "2026-12-25",
     headline: "A small drone with covers around the propellers. Safe near people.",
     purpose:
       "The Flip has full covers around its propellers. It can take off from your hand and follow you without the remote. It is made for vlogs and family trips.",
@@ -679,8 +688,10 @@ export const products: ShopProduct[] = [
     variants: [
       { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
       { id: "combo", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, 3 batteries, charging hub, ND filters, propellers and a bag", lkr: 419500 },
+      { id: "combo-rc2", label: "Fly More Combo (RC 2)", includes: "Drone, RC 2 remote with screen, 3 batteries, charging hub, ND filters, propellers and a bag", lkr: 549500 },
     ],
     inStock: true,
+    updated: "2026-12-25",
     headline: "A big 1 inch camera, a zoom camera, and a night sensor.",
     purpose:
       "The Air 3S has a big 1 inch main camera and a 3x zoom camera. A laser sensor at the front helps it see obstacles at night. For most people starting paid drone work, this is the one to buy.",
@@ -857,11 +868,12 @@ export const products: ShopProduct[] = [
     kit: KIT_BASIC,
     image: "/media/shop/dji-mavic-4-pro-v2.webp",
     variants: [
-      { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
+      { id: "standard", label: "Standard (RC 2)", includes: "Drone, RC 2 remote with screen and 1 battery", lkr: 775000 },
       { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, propellers and a bag", lkr: 1099000 },
     ],
     priceEstimated: true,
     inStock: true,
+    updated: "2026-12-25",
     headline: "A 100 MP Hasselblad camera that can turn all the way round.",
     purpose:
       "The Mavic 4 Pro is DJI's newest top drone in this range. Its main camera takes 100 MP photos, and it has two zoom cameras. The camera can turn in a full circle. It is for professionals who want the best pictures.",
