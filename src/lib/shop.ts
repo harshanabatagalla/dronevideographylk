@@ -23,9 +23,8 @@ export type Variant = {
   includes: string;
   /**
    * Price in Sri Lankan rupees, from the public price list of the DJI distributor here. Left out
-   * when the distributor lists no price for this exact kit. List last read on 2026-12-25. On that
-   * day three kits here still had an older price than the distributor's: the Fly More Combo of the
-   * Mini 5 Pro, the Air 3S (RC-N3) and the Mavic 4 Pro. The owner decides on those.
+   * when the distributor lists no price for this exact kit. List last read on 2026-12-25, and on
+   * that day every price here was the same as the distributor's.
    */
   lkr?: number;
 };
@@ -456,7 +455,8 @@ export const products: ShopProduct[] = [
     image: "/media/shop/dji-mini-5-pro-v3.webp",
     variants: [
       { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
-      { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, propellers and a bag", lkr: 369500 },
+      { id: "combo", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, 3 batteries, charging hub, ND filters, propellers and a bag", lkr: 349500 },
+      { id: "combo-rc2", label: "Fly More Combo (RC 2)", includes: "Drone, RC 2 remote with screen, 3 batteries, charging hub, ND filters, propellers and a bag", lkr: 384500 },
       { id: "combo-plus", label: "Fly More Combo Plus (RC 2)", includes: "Drone, RC 2 remote with screen, 3 Plus batteries, charging hub, ND filters, propellers and a bag", lkr: 422500 },
     ],
     priceEstimated: true,
@@ -488,7 +488,7 @@ export const products: ShopProduct[] = [
     issues: [
       "It weighs right on the 250 g line, so check the rules where you fly.",
       "New model, so spare parts are still hard to find.",
-      "It costs almost the same as the Air 3S, which flies longer and has a zoom camera.",
+      "The Air 3S costs more, but it flies longer and has a zoom camera.",
       "Large video files need a fast memory card.",
     ],
     goodToKnow: ["The bigger Plus battery takes it to 250 g or more, and then it needs insurance in Sri Lanka."],
@@ -687,7 +687,7 @@ export const products: ShopProduct[] = [
     image: "/media/shop/dji-air-3s-v2.webp",
     variants: [
       { id: "standard", label: "Standard", includes: "Drone, remote and 1 battery" },
-      { id: "combo", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, 3 batteries, charging hub, ND filters, propellers and a bag", lkr: 419500 },
+      { id: "combo", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, 3 batteries, charging hub, ND filters, propellers and a bag", lkr: 445000 },
       { id: "combo-rc2", label: "Fly More Combo (RC 2)", includes: "Drone, RC 2 remote with screen, 3 batteries, charging hub, ND filters, propellers and a bag", lkr: 549500 },
     ],
     inStock: true,
@@ -869,7 +869,7 @@ export const products: ShopProduct[] = [
     image: "/media/shop/dji-mavic-4-pro-v2.webp",
     variants: [
       { id: "standard", label: "Standard (RC 2)", includes: "Drone, RC 2 remote with screen and 1 battery", lkr: 775000 },
-      { id: "combo", label: "Fly More Combo", includes: "Drone, remote, 3 batteries, charging hub, propellers and a bag", lkr: 1099000 },
+      { id: "combo", label: "Fly More Combo (RC 2)", includes: "Drone, RC 2 remote with screen, 3 batteries, charging hub, propellers and a bag", lkr: 999500 },
     ],
     priceEstimated: true,
     inStock: true,

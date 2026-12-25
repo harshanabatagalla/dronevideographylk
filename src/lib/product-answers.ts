@@ -156,7 +156,9 @@ export function shopFaqs(): Answer[] {
   const kits = pricedKits(all);
   const out: Answer[] = [];
   if (kits.length) {
-    const say = ({ p, v }: PricedKit) => `${formatLkr(v.lkr)} for the [${p.name}](/shop/${p.slug}) (${v.label})`;
+    // "Fly More Combo (RC 2)" becomes "Fly More Combo, RC 2", so there are no brackets inside brackets.
+    const kit = (v: Variant) => v.label.replace(/ \((.+)\)$/, ", $1");
+    const say = ({ p, v }: PricedKit) => `${formatLkr(v.lkr)} for the [${p.name}](/shop/${p.slug}) (${kit(v)})`;
     out.push({
       q: "How much does a DJI drone cost in Sri Lanka?",
       a: `In our shop the listed prices run from ${say(kits[0])} to ${say(kits[kits.length - 1])}. They include import duty and all taxes. Models without a listed price are on request.`,
