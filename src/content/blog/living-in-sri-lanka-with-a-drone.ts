@@ -10,7 +10,7 @@ export const residentDrone: BlogPost = {
     "For expats and long stays: the CAASL import steps for a drone you keep here, buying one locally, and flying legally.",
   category: "Rules",
   published: "2026-12-01",
-  updated: "2026-12-01",
+  updated: "2026-12-25",
   cover: "mahaweli-reservoir-hills",
   keywords: [
     "import drone Sri Lanka",
@@ -57,7 +57,7 @@ export const residentDrone: BlogPost = {
     },
     {
       type: "p",
-      text: "Our [shop](/shop) lists 23 DJI drones, from the Mini range to the Mavic 3 Cine, with standard and Fly More kits. If you are not sure which suits you, our [comparison of three travel drones](/blog/dji-air-3-vs-mavic-4-pro-vs-mini-2-for-travel-video) explains the trade offs for video.",
+      text: "Our [shop](/shop) lists DJI drones from the small Neo to the Mavic 3 Cine, with standard and Fly More kits. If you are not sure which suits you, our [comparison of three travel drones](/blog/dji-air-3-vs-mavic-4-pro-vs-mini-2-for-travel-video) explains the trade offs for video.",
     },
 
     { type: "h2", id: "flying", text: "Registering and flying as a resident" },

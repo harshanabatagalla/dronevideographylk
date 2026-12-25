@@ -168,7 +168,7 @@ export function shopFaqs(): Answer[] {
   out.push(
     {
       q: "Which DJI drone should a beginner buy?",
-      a: "The [DJI Mini 4K](/shop/dji-mini-4k) is made for beginners and travellers who want 4K video without paying for extra features. If you worry about crashing, the [DJI Mini 4 Pro](/shop/dji-mini-4-pro) sees obstacles on every side. You can put any two side by side in our [drone comparison](/compare).",
+      a: "The [DJI Mini 4K](/shop/dji-mini-4k) is made for beginners and travellers who want 4K video without paying for extra features. If you worry about crashing, look at the [DJI Lito 1](/shop/dji-lito-1), which sees obstacles on every side and is made for a first drone. The [DJI Mini 4 Pro](/shop/dji-mini-4-pro) sees them too and has a bigger camera sensor. You can put any two side by side in our [drone comparison](/compare).",
     },
     {
       q: "Which of these drones can I fly without insurance?",
@@ -176,7 +176,7 @@ export function shopFaqs(): Answer[] {
     },
     {
       q: "Is the Fly More Combo worth the extra money?",
-      a: "For travel and paid work, yes in most cases. One battery gives you about half an hour in the air on a small drone. The combo adds spare batteries, a charging hub and a bag, so you can film a whole morning without going back to charge.",
+      a: "For travel and paid work, yes in most cases. One battery gives you about half an hour in the air on a Mini, and under 20 minutes on a Neo. The combo adds spare batteries, a charging hub and a bag, so you can film a whole morning without going back to charge.",
     },
     {
       q: "Can I bring in a drone myself instead?",

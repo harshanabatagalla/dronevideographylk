@@ -35,7 +35,7 @@ const UPDATED = {
   shop: "2026-12-24",
   /** Two more popular pairs on the hub, and the insurance cover line and guide links on every pair. */
   compare: "2026-12-24",
-  credits: "2026-11-14",
+  credits: "2026-12-25",
 } as const;
 
 /** The latest of some YYYY-MM-DD dates. */

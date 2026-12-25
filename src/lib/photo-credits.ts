@@ -31,6 +31,9 @@ const PHOTO_CREDITS_BASE: Record<string, PhotoCredit> = {
   "dji-mavic-4-pro": { author: "C.Stadler/Bwag", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:DJI_-_Drohne_Mavic_4_Pro.JPG" },
   "dji-avata-360": { author: "NDG", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:DJI_Avata_360_in_Store_2026-05-15-1.jpg" },
   "dji-avata-2": { author: "Fumikas Sagisavas", license: "CC0 (public domain)", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:DJI_AVATA_2_cropped.jpg" },
+  "dji-neo": { author: "ZLEA", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:DJI_DN1A0626_Neo_(FA3PEWAH34)_(1-18-2025).jpg" },
+  "dji-neo-2": { author: "BAVhah", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:DJI_NEO_2_in_flight.jpg" },
+  "dji-lito-x1": { author: "NDG", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:DJI_Lito_X1_in_Store_2026-05-15-2.jpg" },
   "dji-flip": { author: "Agent Komodo", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:DJI_Flip_et_radiocommande_RC2.jpg" },
 };
 

@@ -68,7 +68,7 @@ export default function CreditsPage() {
         <p className="mt-6 max-w-3xl text-sm text-night/65">
           Photos marked share alike may be reused under the same licence. We crop and resize them for
           the page, and nothing else. We do not use DJI&apos;s own product photos, because those are
-          copyrighted. DJI, Mavic, Mini, Air and Avata are trademarks of their owner. This shop is not
+          copyrighted. DJI, Mavic, Mini, Lito, Neo, Air and Avata are trademarks of their owner. This shop is not
           run by DJI.
         </p>
       </Section>

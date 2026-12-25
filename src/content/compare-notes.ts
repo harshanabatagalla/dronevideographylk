@@ -21,6 +21,8 @@ export type CompareNote = {
 };
 
 const ADDED = "2026-12-24";
+/** The day the Lito 1 and the Lito X1 joined the shop. */
+const LITO_IN_SHOP = "2026-12-25";
 
 export const COMPARE_NOTES: Record<string, CompareNote> = {
   "dji-air-2s-vs-dji-air-3s": {
@@ -74,9 +76,9 @@ export const COMPARE_NOTES: Record<string, CompareNote> = {
     body: [
       "**If you own a Mini 4 Pro**, stay with it. The sensor size and the lens match, so your video should look much the same, and 2 more minutes in the air will not change your day.",
       "**If you are buying your first drone of this size**, look at the Lito X1 first. The 42 GB inside means a forgotten memory card does not end the shoot, and the laser sensor at the front keeps seeing obstacles when the light drops.",
-      "We list the Mini 4 Pro with a rupee price in [our shop](/shop/dji-mini-4-pro). We do not sell the Lito X1, but you can ask us about it on WhatsApp.",
+      "Both have a listed price in our shop, so you can see the gap in rupees. Look at the kits for the [Lito X1](/shop/dji-lito-x1) and the [Mini 4 Pro](/shop/dji-mini-4-pro).",
     ],
-    updated: ADDED,
+    updated: LITO_IN_SHOP,
   },
   "dji-lito-x1-vs-dji-mini-5-pro": {
     answer:
@@ -117,10 +119,10 @@ export const COMPARE_NOTES: Record<string, CompareNote> = {
     title: "Which is the better first drone?",
     body: [
       "**Choose the Lito 1** if you worry about crashing. Sensors on every side do not make a crash impossible, but they help with a typical beginner mistake, flying backwards into a tree.",
-      "**Choose the Mini 4K** if price comes first. It has a listed price in [our shop](/shop/dji-mini-4k), and 4K at 30 fps is enough for travel clips.",
+      "**Choose the Mini 4K** if price comes first. 4K at 30 fps is enough for travel clips. Both have a listed price in our shop, so check the [Lito 1](/shop/dji-lito-1) and the [Mini 4K](/shop/dji-mini-4k) before you decide.",
       "Both weigh under 250 g, so neither needs insurance in Sri Lanka with the standard battery. You still have to register the drone and yourself with the Civil Aviation Authority. See [which papers you need](/blog/do-you-need-a-drone-licence-in-sri-lanka).",
     ],
-    updated: ADDED,
+    updated: LITO_IN_SHOP,
   },
   "dji-lito-1-vs-dji-flip": {
     answer:
