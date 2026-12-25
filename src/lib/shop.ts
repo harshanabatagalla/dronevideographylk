@@ -1,8 +1,8 @@
 /**
  * Drone shop catalog.
  *
- * DJI consumer drones from the Mavic Mini (the original "Mini 1") upward, all
- * under USD 5,000. Prices are DJI launch prices in USD for the listed kit and
+ * DJI consumer drones from the Neo and the Mavic Mini (the original "Mini 1")
+ * upward. The rupee prices on the kits are what the site shows and charges, and
  * are the single source of truth: the order API re-prices every cart from this
  * file, so a tampered client price can never reach an order.
  *
@@ -14,7 +14,7 @@
  * sentences, no dashes or hyphens in customer-facing text.
  */
 
-export type ShopSeries = "Mini" | "Flip" | "Air" | "Mavic" | "FPV";
+export type ShopSeries = "Mini" | "Lito" | "Flip" | "Neo" | "Air" | "Mavic" | "FPV";
 
 export type Variant = {
   id: string;
@@ -35,8 +35,8 @@ export type ShopProduct = {
   name: string;
   series: ShopSeries;
   released: number;
-  /** USD, for the kit described in `kit`. */
-  price: number;
+  /** DJI's launch price in USD for the kit described in `kit`, never shown. Left out when DJI gave none. */
+  price?: number;
   /** What the price includes. */
   kit: string;
   /** Standard and combo options. The first one is the default. */
@@ -61,10 +61,12 @@ export type ShopProduct = {
 
 export const SERIES: { key: ShopSeries; label: string; blurb: string }[] = [
   { key: "Mini", label: "Mini", blurb: "Small and light. Under 250 g. Easy to carry on a trip." },
+  { key: "Lito", label: "Lito", blurb: "Made for beginners. Sees obstacles on every side. Under 250 g." },
   { key: "Flip", label: "Flip", blurb: "Very small, with covers around the propellers. Safe near people." },
+  { key: "Neo", label: "Neo", blurb: "The smallest ones. They take off from your hand and film you." },
   { key: "Air", label: "Air", blurb: "Medium size. Better in wind. Better camera." },
   { key: "Mavic", label: "Mavic", blurb: "The best cameras. Made for paid work." },
-  { key: "FPV", label: "Goggle drones", blurb: "You fly them wearing goggles, as if you are sitting in the drone." },
+  { key: "FPV", label: "Goggle drones", blurb: "You fly them wearing goggles, as if you are sitting in the drone. The Avata 360 also flies with a normal remote." },
 ];
 
 const kmh = (ms: number) => Math.round(ms * 3.6);
@@ -139,6 +141,7 @@ export const products: ShopProduct[] = [
     ],
     discontinued: true,
     inStock: true,
+    updated: "2026-12-25",
     headline: "Almost the same as the Mavic Mini, for less money.",
     purpose:
       "The Mini SE has the same body and camera as the Mavic Mini, with stronger motors. It is good for practice and simple holiday videos if you do not need 4K.",
@@ -157,7 +160,7 @@ export const products: ShopProduct[] = [
       { label: "Weight", value: "249 g" },
     ],
     benefits: [
-      "The cheapest way to own a DJI drone.",
+      "A low cost way to own a DJI drone.",
       "It holds still in the air, even for beginners.",
       "It flies back to you by itself if the signal is lost.",
       "Folds small for travel.",
@@ -278,9 +281,9 @@ export const products: ShopProduct[] = [
     ],
     inStock: true,
     updated: "2026-12-25",
-    headline: "The cheapest DJI drone with 4K video.",
+    headline: "The lowest price DJI Mini with 4K video.",
     purpose:
-      "The Mini 4K is the lowest price DJI drone that films in 4K. It is made for beginners and travellers who want sharp video without paying for extra features.",
+      "The Mini 4K is the lowest price DJI Mini that films in 4K. It is made for beginners and travellers who want sharp video without paying for extra features.",
     bestFor: ["Beginners", "4K on a budget", "Holidays"],
     wind: {
       ms: 10.7,
@@ -494,6 +497,103 @@ export const products: ShopProduct[] = [
     goodToKnow: ["The bigger Plus battery takes it to 250 g or more, and then it needs insurance in Sri Lanka."],
   },
 
+  /* ------------------------------ Lito ------------------------------ */
+  {
+    slug: "dji-lito-1",
+    name: "DJI Lito 1",
+    series: "Lito",
+    released: 2026,
+    kit: KIT_BASIC,
+    variants: [
+      { id: "standard", label: "Standard (RC-N3)", includes: "Drone, RC-N3 remote, 1 battery, spare propellers and cables", lkr: 124000 },
+      { id: "combo", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, 3 batteries, charging hub, spare propellers, cables, a screwdriver and a shoulder bag", lkr: 177500 },
+    ],
+    inStock: true,
+    updated: "2026-12-25",
+    headline: "A first drone that sees obstacles on every side.",
+    purpose:
+      "The Lito 1 is made for people buying their first drone. It sees obstacles in every direction, follows you by itself and stays in the air for a long time. The camera is good for holidays and social media in daylight.",
+    bestFor: ["First drone", "Family holidays", "Travel"],
+    wind: {
+      ms: 10.7,
+      level: "Level 5",
+      note: "Steady in a normal sea breeze. It is still a small drone, so keep it close on windy beaches and hill tops.",
+    },
+    specs: [
+      { label: "Camera", value: "Small sensor (1/2 inch), 48 MP photos" },
+      { label: "Video", value: "4K HDR, 60 fps. Slow motion at 100 fps" },
+      { label: "Flight time", value: "Up to 36 minutes (52 with the bigger battery)" },
+      { label: "Signal range", value: "Up to 15 km" },
+      { label: "Sees obstacles", value: "All sides" },
+      { label: "Weight", value: "249 g" },
+    ],
+    benefits: [
+      "Sees obstacles on all sides, which helps when you are still learning.",
+      "Follows you by itself and keeps you in the frame.",
+      "Long flight time for a small drone.",
+      "Folds small enough for a day bag.",
+    ],
+    issues: [
+      "It has no storage inside, so it cannot record without a memory card.",
+      "Evening shots look grainier than on the Lito X1, which has a bigger sensor.",
+      "No flat colour mode for editing.",
+      "No laser sensor, so it sees obstacles less well when the light drops.",
+    ],
+    goodToKnow: [
+      "The bigger Plus battery takes it over 250 g, and then it needs insurance in Sri Lanka.",
+      "The RC-N3 remote in both kits uses your phone as the screen.",
+    ],
+  },
+  {
+    slug: "dji-lito-x1",
+    name: "DJI Lito X1",
+    series: "Lito",
+    released: 2026,
+    kit: KIT_BASIC,
+    image: "/media/shop/dji-lito-x1-v1.webp",
+    variants: [
+      { id: "standard", label: "Standard (RC-N3)", includes: "Drone, RC-N3 remote, 1 battery and spare propellers", lkr: 159500 },
+      { id: "combo", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, 3 batteries, charging hub, spare propellers and a carrying case", lkr: 219500 },
+      { id: "combo-rc2", label: "Fly More Combo (RC 2)", includes: "Drone, RC 2 remote with screen, 3 batteries, charging hub, spare propellers and a carrying case", lkr: 249500 },
+      { id: "combo-plus", label: "Fly More Combo Plus (RC 2)", includes: "Drone, RC 2 remote with screen, 3 Plus batteries, charging hub, spare propellers and a carrying case", lkr: 272500 },
+    ],
+    inStock: true,
+    updated: "2026-12-25",
+    headline: "A small drone with a bigger camera sensor and a laser sensor at the front.",
+    purpose:
+      "The Lito X1 is the higher of the two Lito drones. It has a bigger camera sensor than the Lito 1, a laser sensor that helps it see obstacles in low light, and storage inside. Choose it if you want better video and still want an easy drone to learn on.",
+    bestFor: ["First drone", "Travel and vlogs", "People who edit their videos"],
+    wind: {
+      ms: 10.7,
+      level: "Level 5",
+      note: "Steady in normal coastal wind. Turn back early if the app shows a wind warning over the sea.",
+    },
+    specs: [
+      { label: "Camera", value: "Larger sensor (1/1.3 inch), 48 MP photos" },
+      { label: "Video", value: "4K HDR, 60 fps. Slow motion at 100 fps" },
+      { label: "Flight time", value: "Up to 36 minutes (52 with the bigger battery)" },
+      { label: "Signal range", value: "Up to 15 km" },
+      { label: "Sees obstacles", value: "All sides, plus a laser sensor at the front" },
+      { label: "Weight", value: "249 g" },
+    ],
+    benefits: [
+      "Same camera sensor size as the Mini 4 Pro, for less money.",
+      "The laser sensor helps it see obstacles when the light is low.",
+      "42 GB of storage inside, so you can still film if you forget the memory card.",
+      "Has a flat colour mode that is good for editing.",
+    ],
+    issues: [
+      "The signal does not reach as far as on the Mini 4 Pro.",
+      "Only one camera, with no zoom lens.",
+      "New model, so spare parts are still hard to find.",
+      "The price goes up fast with extra batteries and the screen remote.",
+    ],
+    goodToKnow: [
+      "The Plus batteries in the Fly More Combo Plus take it over 250 g, and then it needs insurance in Sri Lanka.",
+      "The RC 2 has its own screen. The RC-N3 uses your phone as the screen.",
+    ],
+  },
+
   /* ------------------------------ Flip ------------------------------ */
   {
     slug: "dji-flip",
@@ -539,6 +639,105 @@ export const products: ShopProduct[] = [
       "It can lose you in a crowd when it follows you.",
     ],
     goodToKnow: ["Great for selfies and group shots. For wide landscape videos, choose a Mini or an Air."],
+  },
+
+  /* ------------------------------- Neo ------------------------------- */
+  {
+    slug: "dji-neo",
+    name: "DJI Neo",
+    series: "Neo",
+    released: 2024,
+    price: 199,
+    kit: "Drone and 1 battery",
+    image: "/media/shop/dji-neo-v1.webp",
+    // A sale price at the distributor that ends about 2027-01-01. The normal price there is 99,900.
+    variants: [
+      { id: "combo", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, 3 batteries, charging hub, propeller guards, spare propellers, a cable and a screwdriver", lkr: 88500 },
+    ],
+    inStock: true,
+    updated: "2026-12-25",
+    headline: "The lightest DJI drone here, at 135 g. It takes off from your hand.",
+    purpose:
+      "The Neo is for quick clips of yourself, your friends and your family. It takes off from your hand, films you and comes back to land on your hand. The kit we list has a remote too, so you can also fly it like a normal drone.",
+    bestFor: ["Clips of yourself", "Family trips", "Learning to fly"],
+    wind: {
+      ms: 8,
+      level: "Level 4",
+      note: "It is very light, so the wind pushes it around. Fly it on calm days and in sheltered places. An open beach is often too windy for it.",
+    },
+    specs: [
+      { label: "Camera", value: "Small sensor (1/2 inch), 12 MP photos" },
+      { label: "Video", value: "4K, 30 fps" },
+      { label: "Flight time", value: "Up to 18 minutes" },
+      { label: "Signal range", value: "Up to 10 km with the remote, about 50 m with a phone" },
+      { label: "Sees obstacles", value: "Only below it" },
+      { label: "Weight", value: "135 g" },
+    ],
+    benefits: [
+      "Takes off from your hand and lands back on it.",
+      "Follows you by itself, with no remote in your hands.",
+      "Covers around the propellers make it safer near people.",
+      "Lighter than most phones, so it is easy to take along.",
+    ],
+    issues: [
+      "Short flight time.",
+      "It cannot see obstacles in front, behind or at the sides.",
+      "The camera is steadied in one direction only, so wind shows in the video.",
+      "Evening shots look grainy.",
+    ],
+    goodToKnow: [
+      "The Neo 2 is the newer model. It sees obstacles on every side and flies in stronger wind.",
+      "Stay close when you fly it without the remote, because the phone only reaches about 50 m.",
+    ],
+  },
+  {
+    slug: "dji-neo-2",
+    name: "DJI Neo 2",
+    series: "Neo",
+    released: 2025,
+    kit: "Drone and 1 battery",
+    image: "/media/shop/dji-neo-2-v1.webp",
+    variants: [
+      { id: "standard", label: "Drone only, no remote", includes: "Drone, 1 battery, propeller guards, spare propellers, gimbal protector, a cable and a screwdriver", lkr: 86500 },
+      { id: "combo", label: "Fly More Combo, no remote", includes: "Drone, 3 batteries, charging hub, propeller guards, spare propellers, gimbal protector, a cable and a screwdriver", lkr: 112000 },
+      { id: "combo-rcn3", label: "Fly More Combo (RC-N3)", includes: "Drone, RC-N3 remote, Digital Transceiver, 3 batteries, charging hub, propeller guards, spare propellers, gimbal protector, cables and a screwdriver", lkr: 152500 },
+      { id: "combo-motion", label: "Motion Fly More Combo", includes: "Drone, Goggles N3, RC Motion 3 controller, Digital Transceiver, 3 batteries, charging hub, propeller guards, spare propellers and a cable", lkr: 215500 },
+    ],
+    inStock: true,
+    updated: "2026-12-25",
+    headline: "A 151 g drone that follows you and sees obstacles on every side.",
+    purpose:
+      "The Neo 2 films you while you walk, run or ride. It takes off from your hand, and you can guide it with your hands, a phone or a remote. It sees obstacles on every side, so it is safer near trees than the first Neo.",
+    bestFor: ["Clips of yourself", "Running and cycling", "Family trips"],
+    wind: {
+      ms: 10.7,
+      level: "Level 5",
+      note: "Much better in wind than the first Neo. It is still very light, so bring it back early when the wind picks up on the coast.",
+    },
+    specs: [
+      { label: "Camera", value: "Small sensor (1/2 inch), 12 MP photos" },
+      { label: "Video", value: "4K, 60 fps. 100 fps with a remote" },
+      { label: "Flight time", value: "Up to 19 minutes" },
+      { label: "Signal range", value: "Up to 10 km with a remote, about 50 m with a phone" },
+      { label: "Sees obstacles", value: "All sides, plus a laser sensor at the front" },
+      { label: "Weight", value: "151 g, or 160 g with the Digital Transceiver" },
+    ],
+    benefits: [
+      "Sees obstacles on every side, which the first Neo cannot do.",
+      "Takes off from your hand and lands back on it.",
+      "Follows you by itself and moves when you wave it closer or further away.",
+      "49 GB of storage inside, so you do not need a memory card.",
+    ],
+    issues: [
+      "Short flight time.",
+      "There is no slot for a memory card, so copy your files before the storage is full.",
+      "No RAW photos and no flat colour mode for editing.",
+      "Evening shots look grainy next to a drone with a bigger sensor.",
+    ],
+    goodToKnow: [
+      "Two of the kits have no remote. Without one, the drone only works close to you, up to about 50 m.",
+      "The Digital Transceiver is the small part that links the drone to a remote or goggles. It comes in the two kits that have a controller.",
+    ],
   },
 
   /* ------------------------------- Air ------------------------------- */
@@ -894,7 +1093,7 @@ export const products: ShopProduct[] = [
     benefits: [
       "The sharpest camera in any DJI drone in this shop.",
       "The camera turns in a full circle for new kinds of shots.",
-      "The longest flight time in this shop.",
+      "The longest flight time in this shop on a standard battery.",
       "A very strong signal for long flights.",
     ],
     issues: [
@@ -1126,6 +1325,55 @@ export const products: ShopProduct[] = [
       "Not everyone likes the motion controller.",
     ],
     goodToKnow: ["Have a friend watch the drone while you wear the goggles."],
+  },
+  {
+    slug: "dji-avata-360",
+    name: "DJI Avata 360",
+    series: "FPV",
+    released: 2026,
+    kit: "Drone, RC 2 remote with screen and 1 battery",
+    image: "/media/fleet/dji-avata-360-v2.webp",
+    // The box list of the RC 2 combo is DJI's own: the distributor's page repeats the standard kit.
+    variants: [
+      { id: "standard", label: "Standard (RC 2)", includes: "Drone, RC 2 remote with screen, 1 battery, spare propellers, gimbal protector, landing pad, lens cloth and a screwdriver", lkr: 279500 },
+      { id: "combo", label: "Fly More Combo (RC 2)", includes: "Drone, RC 2 remote with screen, 3 batteries, charging hub, spare propellers, gimbal protector, landing pad, lens cloth, a cable, a screwdriver and a sling bag", lkr: 322500 },
+      { id: "combo-motion", label: "Motion Fly More Combo", includes: "Drone, Goggles N3, RC Motion 3 controller, 3 batteries, charging hub, spare propellers, gimbal protector, landing pad, lens cloth, a cable, a screwdriver and a sling bag", lkr: 344500 },
+    ],
+    inStock: true,
+    updated: "2026-12-25",
+    headline: "Films in every direction at once, in 8K.",
+    purpose:
+      "The Avata 360 has two lenses that film everything around it, so you choose the angle later, when you edit. It has guards around its propellers and sees obstacles on every side. It is made for tours of hotels, villas and venues, and for social media clips.",
+    bestFor: ["Hotel and villa tours", "Event videos", "Social media clips"],
+    wind: {
+      ms: 10.7,
+      level: "Level 5",
+      note: "Steady in normal wind. The battery is short, so turn back early when you fly against the wind.",
+    },
+    specs: [
+      { label: "Camera", value: "Two lenses with large sensors (1/1.1 inch), 120 MP photos in 360" },
+      { label: "Video", value: "8K 360 video, 60 fps. 4K, 60 fps on one lens" },
+      { label: "Flight time", value: "Up to 23 minutes" },
+      { label: "Signal range", value: "Up to 20 km" },
+      { label: "Sees obstacles", value: "All sides, with a laser sensor too" },
+      { label: "Weight", value: "455 g" },
+    ],
+    benefits: [
+      "You choose the camera angle after the flight.",
+      "One flight can give you both wide and upright videos.",
+      "The guards protect it from small bumps.",
+      "Sees obstacles on all sides, which the Avata 2 cannot do.",
+    ],
+    issues: [
+      "You have to pick the angles and edit 360 video before you can share it.",
+      "Short flight time compared with normal drones.",
+      "8K files are large and need a fast computer.",
+      "It is wide and does not fold.",
+    ],
+    goodToKnow: [
+      "The two kits with the RC 2 fly like a normal drone, with no goggles. The Motion Fly More Combo comes with goggles and a motion controller.",
+      "If you wear the goggles, have a friend watch the drone.",
+    ],
   },
 ];
 

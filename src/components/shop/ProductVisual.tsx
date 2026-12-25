@@ -1,16 +1,8 @@
 import Image from "next/image";
-import type { ShopProduct, ShopSeries } from "@/lib/shop";
-
-const SERIES_TINT: Record<ShopSeries, string> = {
-  Mini: "from-ocean/40 via-night-700 to-night",
-  Flip: "from-coral/40 via-night-700 to-night",
-  Air: "from-teal/45 via-night-700 to-night",
-  Mavic: "from-sunset/40 via-night-700 to-night",
-  FPV: "from-ocean-light/35 via-night-700 to-night",
-};
+import type { ShopProduct } from "@/lib/shop";
 
 /**
- * Product image. Uses `product.image` when set; otherwise a branded tile with a
+ * Product image. Uses `product.image` when set; otherwise a plain tile with a
  * drone outline and the model name, so no stock photo of the wrong drone is
  * ever shown next to a price.
  */
@@ -43,7 +35,7 @@ export function ProductVisual({
 
   return (
     <div
-      className={`absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br ${SERIES_TINT[product.series]}`}
+      className="absolute inset-0 flex flex-col items-center justify-center bg-night"
       role="img"
       aria-label={product.name}
     >

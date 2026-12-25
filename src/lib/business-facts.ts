@@ -53,7 +53,7 @@ export const SERVICES_INTRO =
 export const CONTACT_INTRO =
   "Tell us your dates and the shots you want. WhatsApp is the fastest way to reach us, and you can message us before you arrive in Sri Lanka.";
 export const SHOP_INTRO =
-  "DJI drones from the Mavic Mini to the Mavic 3 Cine, with spare batteries, propellers and tools. Each drone comes as a standard kit or a Fly More Combo.";
+  "DJI drones from the small Neo to the Mavic 3 Cine, with spare batteries, propellers and tools. Most drones come as a standard kit or a Fly More Combo.";
 export const SHOP_WHATSAPP_MESSAGE = "Hi! Can you help me choose a DJI drone to buy?";
 
 /** Above the price factors on /services and every service page. */
