@@ -10,7 +10,7 @@ export const buyingDrone: BlogPost = {
     "Behind every drone price in Sri Lanka sits an import process and a set of papers. Here is what CAASL says, what our shop prices include and what to do before the first flight.",
   category: "Drones",
   published: "2026-12-24",
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   cover: "kalpitiya-lagoon-island",
   keywords: [
     "buy a drone in Sri Lanka",
@@ -73,7 +73,7 @@ export const buyingDrone: BlogPost = {
     {
       type: "ul",
       items: [
-        "Register the drone with CAASL and fix its label to it. A drone with a camera needs registration even under 250 g.",
+        "[Register the drone with CAASL](/blog/drone-registration-and-flyer-id-in-sri-lanka) and fix its label to it. A drone with a camera needs registration even under 250 g.",
         "Get your Flyer ID, the pilot certificate you earn with the CAASL online training and theory exam.",
         "Insure the drone if it is heavier than 250 g, using the table below.",
         "Apply for flight approval for each flight. Our [permit guide](/sri-lanka-drone-rules/how-to-get-a-drone-permit) shows the steps.",
