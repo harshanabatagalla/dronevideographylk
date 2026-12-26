@@ -10,7 +10,7 @@ export const mirissaShoot: BlogPost = {
     "Beach and couple photoshoots around Mirissa with drone shots: places, light, people on the sand and how to book.",
   category: "Places",
   published: "2026-12-01",
-  updated: "2026-12-01",
+  updated: "2026-12-26",
   cover: "hiriketiya-bay",
   keywords: ["photographer in Mirissa", "Mirissa photoshoot", "Mirissa beach drone", "couple photoshoot south coast Sri Lanka"],
   intro: [
@@ -75,7 +75,7 @@ export const mirissaShoot: BlogPost = {
     { type: "h2", id: "book", text: "How to book" },
     {
       type: "p",
-      text: "Tell us where you are staying, your dates and the kind of shoot you want. We check the beaches, apply for approval and suggest the best morning or evening. We can work next to your ground photographer, or film on our own and send you photos and edited clips. Start with our [drone photography service](/services/drone-photography) or [message us](/contact).",
+      text: "Tell us where you are staying, your dates and the kind of shoot you want. We check the beaches, apply for approval and suggest the best morning or evening. We can work next to your ground photographer, or film on our own and send you photos and edited clips. For a wedding pre shoot, our [pre shoot ideas](/blog/pre-wedding-shoot-in-sri-lanka) list other places and who to ask at each one. Start with our [drone photography service](/services/drone-photography) or [message us](/contact).",
     },
     {
       type: "p",
