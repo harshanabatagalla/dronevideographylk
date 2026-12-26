@@ -80,7 +80,7 @@ export const eastCoast: BlogPost = {
     { type: "h2", id: "drone", text: "Which drone for the coast" },
     {
       type: "p",
-      text: "Sea wind is the main issue on a long open beach. The DJI Air 3 holds steady in wind up to 12 m/s, and its zoom camera helps frame a surfer from a safe distance. For a hotel or a surf camp, the DJI Air 3S has a bigger sensor that copes with the soft light at sunrise. See [DJI Air 3, Mavic 4 Pro or Mini 2 for travel video](/blog/dji-air-3-vs-mavic-4-pro-vs-mini-2-for-travel-video).",
+      text: "Sea wind is the main issue on a long open beach. The DJI Air 3 holds steady in wind up to 12 m/s, and its zoom camera helps frame a surfer from a safe distance. For a hotel or [a surf camp](/blog/drone-video-for-retreats-and-surf-camps-in-sri-lanka), the DJI Air 3S has a bigger sensor that copes with the soft light at sunrise. See [DJI Air 3, Mavic 4 Pro or Mini 2 for travel video](/blog/dji-air-3-vs-mavic-4-pro-vs-mini-2-for-travel-video).",
     },
   ],
   faqs: [
