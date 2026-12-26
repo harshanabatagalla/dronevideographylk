@@ -26,7 +26,7 @@ export const honeymoonDrone: BlogPost = {
     { type: "h2", id: "idea", text: "How a honeymoon shoot works" },
     {
       type: "p",
-      text: "You tell us your route and dates. We tell you which places work for drone filming and which need extra permission. On the day we film you walking, driving, swimming or sitting at a viewpoint, and the drone follows you where that is allowed.",
+      text: "You tell us your route and dates. We tell you which places work for drone filming and which need extra permission. On the day we film you walking, driving, swimming or sitting at a viewpoint, and the drone follows you where that is allowed. If you plan to ask the big question on this trip, read about [surprise proposal drone video](/blog/surprise-proposal-drone-video-in-sri-lanka).",
     },
     {
       type: "p",

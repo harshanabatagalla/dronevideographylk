@@ -82,7 +82,7 @@ export const southCoast: BlogPost = {
     { type: "h2", id: "uses", text: "What people film here" },
     {
       type: "p",
-      text: "Hotels and villas on the beach use drone video for their booking pages. Couples film a honeymoon on the sand, and surfers film a session from above. Read about [hotel drone video](/blog/hotel-drone-video-in-sri-lanka) and [honeymoon drone video](/blog/honeymoon-drone-video-in-sri-lanka), or see our [travel drone videography](/services/travel-drone-videography) page.",
+      text: "Hotels and villas on the beach use drone video for their booking pages. Couples film a honeymoon on the sand, and surfers film [a surf session from above](/blog/surf-drone-video-in-sri-lanka). Read about [hotel drone video](/blog/hotel-drone-video-in-sri-lanka) and [honeymoon drone video](/blog/honeymoon-drone-video-in-sri-lanka), or see our [travel drone videography](/services/travel-drone-videography) page.",
     },
   ],
   faqs: [

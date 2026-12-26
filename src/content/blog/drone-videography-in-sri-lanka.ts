@@ -104,7 +104,7 @@ export const pillar: BlogPost = {
       type: "p",
       text: "There is no single price, because every shoot is different. Five things change it: how many hours or days we film, where the shoot is and how far we travel, which drone it needs, the approvals the place needs, and how much editing you want. Our guide to [drone videography cost in Sri Lanka](/blog/drone-videography-cost-in-sri-lanka) explains each one and lists the questions to ask any pilot.",
     },
-    { type: "p", text: "Send us your plan and we send you a price before you book." },
+    { type: "p", text: "Send us your plan and we send you a price before you book. If you are still comparing people, read [how to choose a drone videographer in Sri Lanka](/blog/how-to-choose-a-drone-videographer-in-sri-lanka) first." },
 
     { type: "h2", id: "how-booking-works", text: "How booking works" },
     {
