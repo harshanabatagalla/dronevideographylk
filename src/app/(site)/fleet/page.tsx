@@ -10,7 +10,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 export const metadata = pageMetadata({
   title: "Our Drones for Filming in Sri Lanka",
   description:
-    "The DJI drones we use for filming in Sri Lanka, from the small Mini 2 to the Mavic 4 Pro. What each one is good at, explained in plain words, so you can choose.",
+    "The DJI drones we use for filming in Sri Lanka, from the small Mini 2 to the Mavic 4 Pro. What each one is good at, explained in plain words.",
   path: "/fleet",
 });
 
