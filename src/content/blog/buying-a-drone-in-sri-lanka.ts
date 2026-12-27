@@ -10,7 +10,7 @@ export const buyingDrone: BlogPost = {
     "Behind every drone price in Sri Lanka sits an import process and a set of papers. Here is what CAASL says, what our shop prices include and what to do before the first flight.",
   category: "Drones",
   published: "2026-12-24",
-  updated: "2026-12-25",
+  updated: "2026-12-27",
   cover: "kalpitiya-lagoon-island",
   keywords: [
     "buy a drone in Sri Lanka",
@@ -119,7 +119,7 @@ export const buyingDrone: BlogPost = {
       items: [
         "Ask what the price includes, in writing: import duty, taxes and delivery.",
         "Ask for the exact model name. DJI names are easy to mix up, so check it against our [guide to the names](/blog/dji-drone-names-explained).",
-        "Ask if the model is on the CAASL approved drone type list.",
+        "Ask if the model is on the CAASL approved drone type list. We copied the entries for [small DJI drones under 250 g](/blog/flying-a-drone-under-250g-in-sri-lanka) into one table.",
         "Plan for registration, the Flyer ID and insurance, so the first flight is not delayed.",
         "Confirm how and when you pay. Our shop takes bank transfer or cash on delivery after we confirm stock and delivery.",
       ],
