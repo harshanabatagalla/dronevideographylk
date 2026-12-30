@@ -115,6 +115,13 @@ export default function ComparePage() {
             );
           })}
         </ul>
+        <p className="mt-8 max-w-3xl leading-relaxed text-night/75">
+          Not sure what the names mean?{" "}
+          <Link href="/blog/dji-drone-names-explained" className="font-semibold text-ocean hover:underline">
+            Our guide to DJI drone names
+          </Link>{" "}
+          explains the families, the letters and what each one weighs.
+        </p>
       </Section>
 
       <Section id="ranking" className="bg-sand py-14 sm:py-16">
