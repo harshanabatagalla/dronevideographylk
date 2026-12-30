@@ -35,6 +35,8 @@ const UPDATED = {
   shop: "2026-12-24",
   /** Two more popular pairs on the hub, and the insurance cover line and guide links on every pair. */
   compare: "2026-12-24",
+  /** The link to the DJI names guide, on the hub only. */
+  compareHub: "2026-12-30",
   credits: "2026-12-25",
 } as const;
 
@@ -96,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Drone comparisons: the hub and the popular pairs. Other pairs are noindex, so they stay out.
   const comparePages: MetadataRoute.Sitemap = [
-    { url: abs(COMPARE_PATH), lastModified: newest(COMPARE_UPDATED, UPDATED.compare) },
+    { url: abs(COMPARE_PATH), lastModified: newest(COMPARE_UPDATED, UPDATED.compare, UPDATED.compareHub) },
     ...POPULAR.map(([a, b]) => {
       const images = [getCompareDrone(a)?.image, getCompareDrone(b)?.image]
         .filter((src): src is string => Boolean(src))
