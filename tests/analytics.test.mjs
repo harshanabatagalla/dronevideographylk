@@ -117,7 +117,9 @@ test('only supported ranges and public labels are accepted', () => {
   assert.equal(publicPageLabel('/admin/enquiries'), 'Other pages');
   assert.equal(publicPageLabel('/customer/person@example.test'), 'Other pages');
   assert.equal(publicPageLabel('/fleet/alice-smith'), 'Other pages');
-  assert.equal(publicPageLabel('/shop/dji-mini-2?email=example'), '/shop/dji-mini-2');
+  assert.equal(publicPageLabel('/services/drone-photography?email=example'), '/services/drone-photography');
+  // The shop closed on 2026-12-31, so its old pages count as other pages.
+  assert.equal(publicPageLabel('/shop/dji-mini-2'), 'Other pages');
   assert.equal(publicPageLabel('/blog'), '/blog');
   assert.equal(publicPageLabel('/blog/bringing-a-drone-to-sri-lanka/'), '/blog/bringing-a-drone-to-sri-lanka');
   assert.equal(publicPageLabel('/blog/not-a-post'), 'Other pages');

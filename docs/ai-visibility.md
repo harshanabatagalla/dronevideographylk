@@ -9,13 +9,13 @@ plain Markdown, without the layout. Both come from the same data, so they cannot
 | --- | --- |
 | `/agent` | Markdown: key facts, services, booking, prices, home questions, and a list of every text view |
 | `/agent/services`, `/agent/services/<slug>` | Markdown of the services page and each service page |
-| `/agent/contact`, `/agent/shop`, `/agent/shop/<slug>` | Markdown of contact, the shop and each drone page |
+| `/agent/contact` | Markdown of the contact page |
 | `/agent/blog/<slug>` | Markdown of each guide |
-| Any other `/agent/...` | 404 |
+| `/agent/shop`, `/agent/shop/<slug>` | 308 to `/agent/services` (the shop closed on 2026-12-31) |
 
 Every text view:
 
-* is built at deploy time, like the pages (84 files today);
+* is built at deploy time, like the pages;
 * sends `Content-Type: text/markdown; charset=utf-8`;
 * sends `Link: <page>; rel="canonical"`, so search engines index and show the normal page;
 * sends an `ETag` made from the Markdown, so it never matches the page's own ETag;
@@ -28,10 +28,9 @@ The sitemap lists only the normal pages. robots.txt is unchanged.
 
 | What | File |
 | --- | --- |
-| Key facts, shop and contact notes, home questions, reply time | `src/lib/business-facts.ts` |
+| Key facts, contact notes, home questions, reply time | `src/lib/business-facts.ts` |
 | Services, booking steps, price factors | `src/lib/services.ts` |
 | Guides | `src/content/blog` through `src/lib/blog.ts` |
-| Drones and rupee prices | `src/lib/shop.ts` |
 | Contact details, drones we fly, portfolio photos | admin settings in the store |
 | Markdown layout | `src/lib/agent-view.ts` |
 
@@ -55,7 +54,7 @@ the `Accept` header. It is **off** in production. The rules (`src/lib/negotiate.
    the answer is 406.
 3. Nothing is decided by the User-Agent. A bot name can be copied by anyone.
 
-Never negotiated: the cart, the admin area, the API, files, addresses with a query, and the app's
+Never negotiated: the admin area, the API, files, addresses with a query, and the app's
 own page loads (requests with an `RSC` header).
 
 The negotiated Markdown is sent with `Cache-Control: private, no-store` and `Vary: Accept`.

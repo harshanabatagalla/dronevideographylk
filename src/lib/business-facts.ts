@@ -1,8 +1,8 @@
 /**
  * The facts a customer needs to decide whether this business suits them, in one place.
  *
- * Both views read this file: the normal pages (service sidebar, shop notes, contact page, home
- * questions) and the plain text view for AI assistants at /agent (src/lib/agent-view.ts). Change a
+ * Both views read this file: the normal pages (service sidebar, contact page, home questions)
+ * and the plain text view for AI assistants at /agent (src/lib/agent-view.ts). Change a
  * fact here and both views change together on the next deploy.
  *
  * Each fact records where it comes from, when it was last checked and what should make someone
@@ -52,35 +52,12 @@ export const SERVICES_INTRO =
   "We film and photograph from the air for travellers, couples, hotels and property owners across Sri Lanka. Choose a service below, or send us your plan and we will suggest the right shoot.";
 export const CONTACT_INTRO =
   "Tell us your dates and the shots you want. WhatsApp is the fastest way to reach us, and you can message us before you arrive in Sri Lanka.";
-export const SHOP_INTRO =
-  "DJI drones from the small Neo to the Mavic 3 Cine, with spare batteries, propellers and tools. Most drones come as a standard kit or a Fly More Combo.";
-export const SHOP_WHATSAPP_MESSAGE = "Hi! Can you help me choose a DJI drone to buy?";
 
 /** Above the price factors on /services and every service page. */
 export const PRICE_INTRO = "There is no single price, because every shoot is different. These things change the price:";
 
 /** Contact page description. */
 export const REPLY_TIME = "We reply within 24 hours.";
-
-/** Shop: how an order and payment work. Shown on /shop and the contact page. */
-export const SHOP_PAYMENT =
-  "Place your order and we confirm stock and delivery by WhatsApp or email. Then pay by bank transfer or cash on delivery.";
-
-/** Shop: what the prices are. Shown on /shop. */
-export const SHOP_PRICES =
-  "Prices are in Sri Lankan rupees and follow the DJI distributor here. They include import duty and all taxes. Some older models have no set price, so ask us and we will check.";
-
-/** Under the kit chooser on every drone page. */
-export const PRODUCT_PRICE_NOTE =
-  "Prices follow the DJI distributor in Sri Lanka and can change. They include import duty and all taxes. We confirm the final price and delivery before you pay. Payment is by bank transfer or cash on delivery.";
-
-/** Shop: the rule every buyer must follow before flying. */
-export const SHOP_REGISTRATION =
-  "Drones must be registered with the Civil Aviation Authority of Sri Lanka (CAASL) before you fly.";
-
-/** Cart page, above the order form. */
-export const CART_PRICE_NOTE =
-  "Prices in Sri Lankan rupees. We confirm stock, the final price and any delivery cost before you pay.";
 
 /**
  * Questions on the home page. Answers use the blog markup: [text](/path) and **bold**.
@@ -128,10 +105,10 @@ export const KEY_FACTS: BusinessFact[] = [
   {
     id: "what",
     label: "What we do",
-    text: `Drone services in Sri Lanka: ${services.map((s) => s.label.toLowerCase()).join(", ").replace(/, ([^,]+)$/, " and $1")}. The shop sells DJI drones.`,
-    source: "/services and /shop (src/lib/services.ts, src/lib/shop.ts)",
-    checked: CHECKED,
-    recheck: "A service or the shop is added or removed",
+    text: `Drone services in Sri Lanka: ${services.map((s) => s.label.toLowerCase()).join(", ").replace(/, ([^,]+)$/, " and $1")}.`,
+    source: "/services (src/lib/services.ts). The drone shop closed on 2026-12-31",
+    checked: "2026-12-31",
+    recheck: "A service is added or removed",
   },
   {
     id: "where",
@@ -166,14 +143,6 @@ export const KEY_FACTS: BusinessFact[] = [
     recheck: "The drone rules change",
   },
   {
-    id: "shop",
-    label: "Buying a drone",
-    text: `${SHOP_PAYMENT} ${SHOP_PRICES} ${SHOP_REGISTRATION}`,
-    source: "/shop and every drone page (src/app/(site)/shop/page.tsx, VariantPicker). Tax: confirmed by the owner",
-    checked: "2026-12-12",
-    recheck: "Payment methods, the price source, what prices include or the registration rule change",
-  },
-  {
     id: "contact",
     label: "How to book",
     text: `Send your date, place and the shots you want on WhatsApp or through the contact form. ${REPLY_TIME}`,
@@ -190,6 +159,4 @@ export const KEY_FACTS: BusinessFact[] = [
 export const NOT_STATED = [
   "Deposits, cancellation and refund terms for a shoot",
   "How long editing takes and how files are delivered",
-  "Delivery times and delivery costs for shop orders",
-  "Warranty terms for drones bought in the shop",
 ];

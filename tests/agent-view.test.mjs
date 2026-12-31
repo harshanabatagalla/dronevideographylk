@@ -10,7 +10,6 @@ const facts = loadTs('src/lib/business-facts.ts', { cache });
 const sitemap = loadTs('src/app/sitemap.ts', { cache }).default;
 const { services, servicePath, PRICE_FACTORS } = loadTs('src/lib/services.ts', { cache });
 const { posts, postPath, plain } = loadTs('src/lib/blog.ts', { cache });
-const { products, formatLkr } = loadTs('src/lib/shop.ts', { cache });
 const { drones, footage } = loadTs('src/lib/content.ts', { cache });
 const { site } = loadTs('src/lib/site.ts', { cache });
 
@@ -67,7 +66,7 @@ test('every sitemap page has a text view exactly when the proxy thinks it does',
 });
 
 test('pages that must never be negotiated', () => {
-  for (const path of ['/shop/cart', '/admin', '/admin/login', '/api/orders', '/blog', '/fleet', '/compare', '/agent', '/agent/services']) {
+  for (const path of ['/shop', '/shop/dji-mini-2', '/shop/cart', '/admin', '/admin/login', '/api/orders', '/blog', '/fleet', '/compare', '/agent', '/agent/services']) {
     assert.equal(hasTextView(path), false, path);
   }
   assert.equal(textViewPath('/'), '/agent');
@@ -87,7 +86,7 @@ test('every listed path renders, and other paths do not', () => {
     assert.ok(!/\]\(\//.test(md), `${path} has a relative link`);
     assert.ok(!md.includes('undefined') && !md.includes('[object Object]'), `${path} prints a missing value`);
   }
-  for (const path of ['/blog', '/shop/cart', '/fleet', '/nope', '/services/nope', '/blog/nope', '/shop/nope']) {
+  for (const path of ['/blog', '/shop', '/shop/dji-mini-2', '/shop/cart', '/fleet', '/nope', '/services/nope', '/blog/nope']) {
     assert.equal(view(path), null, path);
   }
 });
@@ -100,21 +99,6 @@ test('service text views carry the same facts as the service pages', () => {
     }
     for (const sec of s.sections) assert.ok(md.includes(`## ${sec.heading}`), `${s.slug}: section ${sec.heading}`);
     for (const f of s.faqs) assert.ok(md.includes(`### ${f.q}`), `${s.slug}: question ${f.q}`);
-  }
-});
-
-test('product text views show every confirmed rupee price and the payment terms', () => {
-  for (const p of products) {
-    const md = view(`/shop/${p.slug}`);
-    assert.ok(md.includes(facts.PRODUCT_PRICE_NOTE), p.slug);
-    assert.ok(md.includes(facts.SHOP_PAYMENT), p.slug);
-    for (const v of p.variants ?? []) {
-      assert.ok(md.includes(typeof v.lkr === 'number' ? formatLkr(v.lkr) : 'Price on request'), `${p.slug} ${v.label}`);
-    }
-    // USD list prices are not shown on the product pages, so they stay out of the text view too.
-    assert.ok(!/\$\s?\d|USD/.test(md), `${p.slug} shows a dollar price`);
-    // Stock is confirmed after an order, so the text view never claims a drone is in stock.
-    assert.ok(!/in stock/i.test(md), `${p.slug} claims stock`);
   }
 });
 
@@ -139,7 +123,7 @@ test('the home and contact text views carry the home questions, the contact rout
   }
   assert.ok(contact.includes(facts.CONTACT_INTRO), "contact intro");
   assert.ok(view("/services").includes(facts.SERVICES_INTRO), "services intro");
-  assert.ok(view("/shop").includes(facts.SHOP_INTRO), "shop intro");
+  assert.ok(!/\/shop\b/.test(home), "the closed shop is still listed");
   // The index at /agent lists every text view and the pages that have none yet.
   for (const path of agentPaths()) assert.ok(home.includes(path === '/' ? `${site.url}/agent` : `${site.url}/agent${path}`), path);
 });
@@ -156,8 +140,7 @@ test('key facts say where they come from, when they were checked and what makes 
 test('shared copy follows the writing rules: no dashes or hyphens, no claims waiting for the owner', () => {
   const DASHES = /[\u2010-\u2015-]/;
   const texts = [
-    facts.BASE_AND_AREA, facts.PERMIT_HELP, facts.REPLY_TIME, facts.SHOP_PAYMENT, facts.SHOP_PRICES,
-    facts.PRODUCT_PRICE_NOTE, facts.SHOP_REGISTRATION, facts.CART_PRICE_NOTE, ...facts.WHAT_TO_SEND,
+    facts.BASE_AND_AREA, facts.PERMIT_HELP, facts.REPLY_TIME, ...facts.WHAT_TO_SEND,
     ...facts.NOT_STATED, ...facts.KEY_FACTS.flatMap((f) => [f.label, f.text]),
     ...facts.HOME_FAQS.flatMap((f) => [f.q, f.a.replace(/\]\([^)]+\)/g, ']')]),
   ];

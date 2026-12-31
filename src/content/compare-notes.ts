@@ -7,12 +7,12 @@
  *
  * Every number comes from src/lib/compare-data.ts (DJI's own figures). tests/compare-notes.test.mjs
  * fails when a number here is not a number one of the two drones really has, so a spec change
- * cannot leave an old figure behind. No prices here: they live in src/lib/shop.ts.
+ * cannot leave an old figure behind. No prices here.
  *
  * The Lito X1 vs Flip page has no note on purpose until its title test is read on 10 January 2027.
  */
 export type CompareNote = {
-  /** Left out when the answer is built from live shop prices in src/lib/short-answers.ts. */
+  /** Left out when the answer is built in src/lib/short-answers.ts. */
   answer?: string;
   title: string;
   body: string[];
@@ -21,8 +21,8 @@ export type CompareNote = {
 };
 
 const ADDED = "2026-12-24";
-/** The day the Lito 1 and the Lito X1 joined the shop. */
-const LITO_IN_SHOP = "2026-12-25";
+/** The day the shop closed and its links left these notes. */
+const SHOP_CLOSED = "2026-12-31";
 
 export const COMPARE_NOTES: Record<string, CompareNote> = {
   "dji-air-2s-vs-dji-air-3s": {
@@ -76,9 +76,9 @@ export const COMPARE_NOTES: Record<string, CompareNote> = {
     body: [
       "**If you own a Mini 4 Pro**, stay with it. The sensor size and the lens match, so your video should look much the same, and 2 more minutes in the air will not change your day.",
       "**If you are buying your first drone of this size**, look at the Lito X1 first. The 42 GB inside means a forgotten memory card does not end the shoot, and the laser sensor at the front keeps seeing obstacles when the light drops.",
-      "Both have a listed price in our shop, so you can see the gap in rupees. Look at the kits for the [Lito X1](/shop/dji-lito-x1) and the [Mini 4 Pro](/shop/dji-mini-4-pro).",
+      "If you want a bigger sensor than either, read [Lito X1 vs Mini 5 Pro](/compare/dji-lito-x1-vs-dji-mini-5-pro). The Mini 5 Pro has a 1 inch sensor and handles more wind.",
     ],
-    updated: LITO_IN_SHOP,
+    updated: SHOP_CLOSED,
   },
   "dji-lito-x1-vs-dji-mini-5-pro": {
     answer:
@@ -98,9 +98,9 @@ export const COMPARE_NOTES: Record<string, CompareNote> = {
     body: [
       "**Buy the Mini SE** only if the price is well below a Mini 2 and you want short holiday clips. 2.7K looks fine on a phone.",
       "**Buy the Mini 2** if you want to edit or crop. 4K gives you more room, and RAW photos let you bring back detail in a bright sky.",
-      "The video link is the difference you feel in the air. The Mini SE uses WiFi, and the Mini 2 uses OcuSync 2.0, which holds the picture better near walls and trees. DJI no longer makes either drone, so look at [Mini 2 vs Mini 4K](/compare/dji-mini-2-vs-dji-mini-4k) too. The Mini 4K is still made and has a listed price in [our shop](/shop/dji-mini-4k).",
+      "The video link is the difference you feel in the air. The Mini SE uses WiFi, and the Mini 2 uses OcuSync 2.0, which holds the picture better near walls and trees. DJI no longer makes either drone, so look at [Mini 2 vs Mini 4K](/compare/dji-mini-2-vs-dji-mini-4k) too. The Mini 4K is still made.",
     ],
-    updated: ADDED,
+    updated: SHOP_CLOSED,
   },
   "dji-mini-4k-vs-dji-mini-2-se": {
     answer:
@@ -119,10 +119,10 @@ export const COMPARE_NOTES: Record<string, CompareNote> = {
     title: "Which is the better first drone?",
     body: [
       "**Choose the Lito 1** if you worry about crashing. Sensors on every side do not make a crash impossible, but they help with a typical beginner mistake, flying backwards into a tree.",
-      "**Choose the Mini 4K** if price comes first. 4K at 30 fps is enough for travel clips. Both have a listed price in our shop, so check the [Lito 1](/shop/dji-lito-1) and the [Mini 4K](/shop/dji-mini-4k) before you decide.",
+      "**Choose the Mini 4K** if price comes first. 4K at 30 fps is enough for travel clips, and it folds smaller for your bag.",
       "Both weigh under 250 g, so neither needs insurance in Sri Lanka with the standard battery. You still have to register the drone and yourself with the Civil Aviation Authority. See [which papers you need](/blog/do-you-need-a-drone-licence-in-sri-lanka).",
     ],
-    updated: LITO_IN_SHOP,
+    updated: SHOP_CLOSED,
   },
   "dji-lito-1-vs-dji-flip": {
     answer:
@@ -162,9 +162,9 @@ export const COMPARE_NOTES: Record<string, CompareNote> = {
     body: [
       "**Choose the Mini 3** if you film at sunrise or sunset. That is when the bigger sensor and the brighter lens show.",
       "**Choose the Mini 4K** if you film in daylight and want to spend less. In bright sun the two look closer than the numbers suggest.",
-      "Both have a listed price in [our shop](/shop), so you can see the gap in rupees before you decide.",
+      "Neither drone sees obstacles in front of it, so stay well away from trees and wires until you know the controls.",
     ],
-    updated: ADDED,
+    updated: SHOP_CLOSED,
   },
   "dji-air-3s-vs-dji-air-3": {
     answer:
@@ -173,9 +173,9 @@ export const COMPARE_NOTES: Record<string, CompareNote> = {
     body: [
       "**Keep the Air 3** if you film in daylight. The zoom is the same 70 mm, it flies for 46 minutes against 45, and its video bitrate is higher, 150 Mbps against 130 Mbps.",
       "**Move to the Air 3S** if you film early or late in the day, or want smoother slow motion in 4K. The bigger sensor makes the difference when the light drops.",
-      "DJI no longer makes the Air 3. The Air 3S is a current model with a listed rupee price in [our shop](/shop/dji-air-3s).",
+      "DJI no longer makes the Air 3, so check the age of the batteries on any one you are offered.",
     ],
-    updated: ADDED,
+    updated: SHOP_CLOSED,
   },
   "dji-mavic-3-classic-vs-dji-air-3s": {
     answer:

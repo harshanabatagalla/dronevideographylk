@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
-import { CartButton } from "@/components/shop/CartButton";
 import { BookButton } from "@/components/booking/BookingDialog";
 
 export function Header() {
@@ -59,7 +58,6 @@ export function Header() {
               </Link>
             );
           })}
-          <CartButton />
           <BookButton
             className="btn btn-primary btn-sm whitespace-nowrap"
           >
@@ -68,7 +66,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 xl:hidden">
-          <CartButton />
           <button
             type="button"
             onClick={() => setMenu({ pathname, open: !open })}

@@ -7,7 +7,6 @@ const cache = new Map();
 const sitemap = loadTs('src/app/sitemap.ts', { cache }).default;
 const { HOME_POSTS, getPost, posts } = loadTs('src/lib/blog.ts', { cache });
 const { services, servicePath } = loadTs('src/lib/services.ts', { cache });
-const { products } = loadTs('src/lib/shop.ts', { cache });
 const { site } = loadTs('src/lib/site.ts', { cache });
 
 const entries = sitemap();
@@ -19,6 +18,10 @@ const lastmod = (path) => {
 
 test('every page is listed once', () => {
   assert.equal(new Set(entries.map((e) => e.url)).size, entries.length);
+});
+
+test('the closed shop is gone from the sitemap', () => {
+  for (const e of entries) assert.ok(!new URL(e.url).pathname.startsWith('/shop'), e.url);
 });
 
 test('every lastmod is a real date and not in the future', () => {
@@ -51,19 +54,12 @@ test('each service page is no older than its own last change', () => {
   }
 });
 
-test('each product page is no older than its own last change', () => {
-  for (const p of products) {
-    if (p.updated) assert.ok(lastmod(`/shop/${p.slug}`) >= p.updated, `${p.slug} is older than ${p.updated}`);
-  }
-});
-
 test('the blog list carries the newest post date', () => {
   assert.equal(lastmod('/blog'), posts.map((p) => p.updated).sort().at(-1));
 });
 
 test('pages changed in December 2026 are not dated earlier', () => {
   assert.ok(lastmod('/contact') >= '2026-12-10', 'contact got the review box on 10 Dec');
-  assert.ok(lastmod('/shop/dji-mini-2') >= '2026-12-10', 'the Mini 2 page got new text on 10 Dec');
   assert.ok(lastmod('/sri-lanka-drone-rules') >= '2026-12-01', 'the rules page got two questions on 1 Dec');
   for (const s of services) assert.ok(lastmod(servicePath(s.slug)) >= '2026-12-01', `${s.slug} got guide links on 1 Dec`);
 });

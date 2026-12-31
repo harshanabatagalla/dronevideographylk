@@ -10,7 +10,7 @@ export const insurance: BlogPost = {
     "Any drone of 250 g or more needs public liability insurance in Sri Lanka. Here is what that means and how to check your cover.",
   category: "Rules",
   published: "2026-11-09",
-  updated: "2026-12-24",
+  updated: "2026-12-31",
   cover: "kalpitiya-sand-islands",
   keywords: [
     "drone insurance Sri Lanka",
@@ -58,7 +58,7 @@ export const insurance: BlogPost = {
 
     {
       type: "p",
-      text: "To see which row your drone falls in, look at the weight column in our [DJI drone price list](/shop), which shows the minimum cover for each model. An upgrade can change the row. The Mavic 2 Pro weighs 907 g and needs LKR 400,000 of cover, while the Air 3S at 724 g needs LKR 100,000. See [Mavic 2 Pro vs Air 3S](/compare/dji-mavic-2-pro-vs-dji-air-3s) for the rest of the differences.",
+      text: "To see which row your drone falls in, check its weight on our [drone comparison pages](/compare), which also show the minimum cover. An upgrade can change the row. The Mavic 2 Pro weighs 907 g and needs LKR 400,000 of cover, while the Air 3S at 724 g needs LKR 100,000. See [Mavic 2 Pro vs Air 3S](/compare/dji-mavic-2-pro-vs-dji-air-3s) for the rest of the differences.",
     },
 
     { type: "h2", id: "what", text: "What public liability cover means" },

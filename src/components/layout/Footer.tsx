@@ -31,7 +31,6 @@ const explore = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "Compare drones", href: "/compare" },
-  { label: "Drone shop", href: "/shop" },
   { label: "Contact", href: "/contact" },
 ];
 

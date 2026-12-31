@@ -237,8 +237,8 @@ export default function ComparePage() {
                       See our drones
                     </Link>{" "}
                     or{" "}
-                    <Link href="/shop" className="font-semibold text-ocean hover:underline">
-                      buy one from our shop
+                    <Link href="/services" className="font-semibold text-ocean hover:underline">
+                      book a shoot with us
                     </Link>
                     .
                   </p>

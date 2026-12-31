@@ -86,8 +86,8 @@ export default async function FleetPage() {
             <Link href="/portfolio" className="text-white/60 hover:text-white">
               See photos we took with these drones
             </Link>
-            <Link href="/shop" className="text-white/60 hover:text-white">
-              Want to buy a DJI drone? Visit our shop
+            <Link href="/compare" className="text-white/60 hover:text-white">
+              Compare these drones with other DJI models
             </Link>
           </p>
         </div>

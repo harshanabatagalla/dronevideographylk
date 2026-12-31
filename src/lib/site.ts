@@ -54,6 +54,5 @@ export const nav = [
   { label: "Drone Rules", href: "/sri-lanka-drone-rules" },
   { label: "Blog", href: "/blog" },
   { label: "Compare", href: "/compare" },
-  { label: "Shop", href: "/shop" },
   { label: "Contact", href: "/contact" },
 ] as const;
