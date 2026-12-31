@@ -5,29 +5,28 @@ export const buyingDrone: BlogPost = {
   title: "Buying a drone in Sri Lanka: import rules and what to do after",
   seoTitle: "Buying a Drone in Sri Lanka: Import and Papers",
   description:
-    "Buying a drone in Sri Lanka: what CAASL says about import, why a local seller can be simpler, what our shop prices include and the papers to get first.",
+    "Buying a drone in Sri Lanka: what CAASL says about import, why a local seller can be simpler, what to ask about the price and the papers to get first.",
   excerpt:
-    "Behind every drone price in Sri Lanka sits an import process and a set of papers. Here is what CAASL says, what our shop prices include and what to do before the first flight.",
+    "Behind every drone price in Sri Lanka sits an import process and a set of papers. Here is what CAASL says, what to ask a seller and what to do before the first flight.",
   category: "Drones",
   published: "2026-12-24",
-  updated: "2026-12-25",
+  updated: "2026-12-31",
   cover: "kalpitiya-lagoon-island",
   keywords: [
     "buy a drone in Sri Lanka",
     "import a drone to Sri Lanka",
     "drone import rules Sri Lanka",
-    "drone shop Sri Lanka",
-    "drone price in Sri Lanka",
+   "drone price in Sri Lanka",
   ],
   intro: [
     "Searches for a drone price in Sri Lanka are some of the most common ones that reach our site. Behind the price sits a question people rarely ask: how did the drone get into the country, and what must you do once it is yours?",
-    "This guide covers both. It uses what the Civil Aviation Authority of Sri Lanka (CAASL) says on its drones page, which we read in December 2026, and what our own shop says about its prices. It does not quote prices, because they can change and we only publish the ones we have confirmed.",
+    "This guide covers both. It uses what the Civil Aviation Authority of Sri Lanka (CAASL) says on its drones page, which we read in December 2026. It does not quote prices, because they change, and we film with drones rather than sell them.",
   ],
   blocks: [
     { type: "h2", id: "two-routes", text: "Two ways a drone reaches you" },
     {
       type: "p",
-      text: "The first is to buy from a seller that has already imported the drone. The seller deals with the import steps, and the price you see includes them. In our [shop](/shop), prices are in Sri Lankan rupees, follow the DJI distributor in Sri Lanka and include import duty and all taxes. We confirm stock and delivery by WhatsApp or email, and you pay by bank transfer or cash on delivery.",
+      text: "The first is to buy from a seller that has already imported the drone. The seller deals with the import steps, and the price you see should include them. Ask the seller to confirm in writing that the price includes import duty and all taxes, and how stock, delivery and payment work.",
     },
     {
       type: "p",
@@ -68,7 +67,7 @@ export const buyingDrone: BlogPost = {
     { type: "h2", id: "after", text: "What to do after you buy" },
     {
       type: "p",
-      text: "Buying the drone is the start. Our shop page says drones must be registered with CAASL before you fly, and the standard asks for more than that.",
+      text: "Buying the drone is the start. A drone must be registered with CAASL before you fly, and the standard asks for more than that.",
     },
     {
       type: "ul",
@@ -110,7 +109,7 @@ export const buyingDrone: BlogPost = {
     { type: "h2", id: "prices", text: "What drones cost here" },
     {
       type: "p",
-      text: "Prices for DJI drones in Sri Lanka follow the distributor and can change, and some older models have no set price at all. Our [DJI drone price list](/shop) shows a rupee price only where we have confirmed one. For the others, send us a message and we will check. If a price looks far below the shop, ask the seller if it includes import duty and taxes, and if the model is on the CAASL approved drone type list.",
+      text: "Prices for DJI drones in Sri Lanka follow the distributor and can change, and some older models have no set price at all. Compare a few local sellers before you decide. If a price looks far below the others, ask the seller if it includes import duty and taxes, and if the model is on the CAASL approved drone type list. To weigh up two models first, use our [drone comparison](/compare).",
     },
 
     { type: "h2", id: "before-you-pay", text: "Before you pay" },
@@ -121,7 +120,7 @@ export const buyingDrone: BlogPost = {
         "Ask for the exact model name. DJI names are easy to mix up, so check it against our [guide to the names](/blog/dji-drone-names-explained).",
         "Ask if the model is on the CAASL approved drone type list.",
         "Plan for registration, the Flyer ID and insurance, so the first flight is not delayed.",
-        "Confirm how and when you pay. Our shop takes bank transfer or cash on delivery after we confirm stock and delivery.",
+        "Confirm how and when you pay, and keep the receipt.",
       ],
     },
   ],
@@ -132,7 +131,7 @@ export const buyingDrone: BlogPost = {
     },
     {
       q: "Do I pay import duty on a drone in Sri Lanka?",
-      a: "The CAASL page does not give a duty rate, and we do not quote one. Prices in our shop include import duty and all taxes. If you import a drone yourself, ask Sri Lanka Customs and the Import and Export Control Department.",
+      a: "The CAASL page does not give a duty rate, and we do not quote one. When you buy from a local seller, ask if the price includes import duty and all taxes. If you import a drone yourself, ask Sri Lanka Customs and the Import and Export Control Department.",
     },
     {
       q: "Do tourists need import permission for a drone?",
@@ -152,5 +151,5 @@ export const buyingDrone: BlogPost = {
     "drone-insurance-in-sri-lanka",
     "dji-air-3-vs-mavic-4-pro-vs-mini-2-for-travel-video",
   ],
-  ctaMessage: "Hi! Can you help me choose a DJI drone to buy? What I want to film is: ",
+  ctaMessage: "Hi! I read your guide on buying a drone in Sri Lanka. I would like to ask about a drone shoot: ",
 };

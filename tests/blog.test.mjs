@@ -75,7 +75,7 @@ test('every photo is one of our own portfolio photos', () => {
 
 test('internal links point at real pages and related posts exist', () => {
   const fixed = new Set([
-    '/', '/services', '/fleet', '/portfolio', '/locations', '/contact', '/shop', '/blog', '/compare',
+    '/', '/services', '/fleet', '/portfolio', '/locations', '/contact', '/blog', '/compare',
     '/sri-lanka-drone-rules', '/sri-lanka-drone-rules/how-to-get-a-drone-permit',
     '/services/travel-drone-videography', '/services/wedding-drone-videography',
     '/services/hotel-resort-drone-videography', '/services/property-drone-photography',

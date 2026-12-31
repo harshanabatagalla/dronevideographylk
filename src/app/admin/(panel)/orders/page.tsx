@@ -1,8 +1,11 @@
 import { getOrders, type Order } from "@/lib/db";
 import { setOrderStatusAction } from "@/app/admin/actions";
 import { AdminHeading } from "@/components/admin/form";
-import { formatLkr } from "@/lib/shop";
 import { buildWhatsappHref } from "@/lib/site";
+
+/** Rupee amount as the shop showed it. */
+const formatLkr = (amount: number) =>
+  `Rs ${new Intl.NumberFormat("en-LK", { maximumFractionDigits: 0 }).format(amount)}`;
 
 const STATUSES: Order["status"][] = ["new", "confirmed", "paid", "shipped", "cancelled"];
 
@@ -24,11 +27,11 @@ export default async function AdminOrdersPage() {
 
   return (
     <div>
-      <AdminHeading title="Orders" description="Drone orders placed through the shop. Confirm each one with the customer before taking payment." />
+      <AdminHeading title="Orders" description="Drone orders placed before the shop closed on 31 December 2026. New orders can no longer be placed." />
 
       {orders.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-night/20 bg-white p-10 text-center text-night/65">
-          No orders yet. Orders from the shop will appear here.
+          No orders. The shop closed on 31 December 2026, so no new orders will arrive.
         </div>
       ) : (
         <ul className="space-y-4">

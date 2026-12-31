@@ -30,12 +30,10 @@ test('many requests at the same moment all keep their data and the file stays va
   const s = freshStore();
   await Promise.all(Array.from({ length: 60 }, (_, i) => s.db.addEnquiry(enquiry(i))));
   assert.equal(s.read().enquiries.length, 60);
-  const orders = await Promise.all(
-    Array.from({ length: 20 }, () => s.db.addOrder({ items: [], total: 0, currency: 'LKR', customer: {}, payment: 'bank-transfer', notes: '' })),
-  );
-  assert.equal(new Set(orders.map((o) => o.ref)).size, 20, 'every order has its own reference');
-  assert.equal(s.read().orders.length, 20);
-  assert.equal(s.read().enquiries.length, 60, 'orders did not remove enquiries');
+  const ids = s.read().enquiries.map((e) => e.id);
+  await Promise.all(ids.slice(0, 20).map((id) => s.db.setEnquiryStatus(id, 'handled')));
+  assert.equal(s.read().enquiries.filter((e) => e.status === 'handled').length, 20);
+  assert.equal(s.read().enquiries.length, 60, 'status changes did not remove enquiries');
 });
 
 test('saves leave no temporary files behind', async () => {

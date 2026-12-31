@@ -10,7 +10,7 @@ export const under250: BlogPost = {
     "What the 250 g line changes for a small drone in Sri Lanka, and the rules that still apply to a DJI Mini.",
   category: "Rules",
   published: "2026-12-01",
-  updated: "2026-12-24",
+  updated: "2026-12-31",
   cover: "bomburu-ella",
   keywords: [
     "Sri Lanka drone laws under 250g",
@@ -90,7 +90,7 @@ export const under250: BlogPost = {
     },
     {
       type: "p",
-      text: "If you are thinking about buying a small drone, our [shop](/shop) lists the DJI Mini range next to the bigger models.",
+      text: "If you are thinking about buying a small drone, our [drone comparison](/compare) puts the DJI Mini range next to the bigger models.",
     },
   ],
   faqs: [

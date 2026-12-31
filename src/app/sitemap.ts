@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { footage } from "@/lib/content";
-import { products } from "@/lib/shop";
 import { services, servicePath, SERVICES_PATH } from "@/lib/services";
 import { PERMIT_PATH, RULES_PATH, RULES_REVIEWED } from "@/lib/drone-rules";
 import { BLOG_PATH, HOME_POSTS, getPhoto, getPost, postPath, posts } from "@/lib/blog";
@@ -19,8 +18,10 @@ import { visitorPages } from "@/lib/visitors";
  * or in a service page's guide list moves that page's date without a manual edit.
  */
 const UPDATED = {
-  /** Portfolio and fleet: no text change since the SEO overhaul. */
+  /** Portfolio: no text change since the SEO overhaul. */
   site: "2026-09-28",
+  /** The shop link under the drone list became a link to the drone comparison. */
+  fleet: "2026-12-31",
   /** The "Read before you book" block. */
   home: "2026-11-09",
   servicesHub: "2026-11-09",
@@ -29,15 +30,14 @@ const UPDATED = {
   /** Links to our guides in each section. RULES_REVIEWED is a separate date: when the rules themselves were re checked. */
   rules: "2026-12-24",
   locations: "2026-11-09",
-  /** The "Buying a drone?" box. */
-  contact: "2026-12-11",
-  /** The price list and questions on the shop page, and the price answer on every product page. */
-  shop: "2026-12-24",
-  /** Two more popular pairs on the hub, and the insurance cover line and guide links on every pair. */
-  compare: "2026-12-24",
-  /** The link to the DJI names guide, on the hub only. */
-  compareHub: "2026-12-30",
-  credits: "2026-12-25",
+  /** The "Buying a drone?" box left with the shop. */
+  contact: "2026-12-31",
+  /** The shop links on every pair became a box about our filming services. */
+  compare: "2026-12-31",
+  /** The shop link in the questions became a link to our services. */
+  compareHub: "2026-12-31",
+  /** Credits now list only photos on the fleet and comparison pages. */
+  credits: "2026-12-31",
 } as const;
 
 /** The latest of some YYYY-MM-DD dates. */
@@ -59,8 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs(PERMIT_PATH), lastModified: newest(UPDATED.rules, RULES_REVIEWED) },
     { url: abs("/locations"), lastModified: UPDATED.locations, images: allPhotos },
     { url: abs("/portfolio"), lastModified: UPDATED.site, images: allPhotos },
-    { url: abs("/fleet"), lastModified: UPDATED.site },
-    { url: abs("/shop"), lastModified: newest(UPDATED.shop, ...products.map((p) => p.updated)) },
+    { url: abs("/fleet"), lastModified: UPDATED.fleet },
     { url: abs("/contact"), lastModified: UPDATED.contact },
     { url: abs("/credits"), lastModified: UPDATED.credits },
     ...visitorPages.map((p) => ({ url: abs(p.path), lastModified: p.updated, images: photoUrls(p.photos) })),
@@ -75,12 +74,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // /fleet/<slug> pages are noindex (thin spec cards), so they stay out of the sitemap.
-  // A product page also shows links to drone comparisons when the drone is in the compare data.
-  const shopPages: MetadataRoute.Sitemap = products.map((p) => ({
-    url: abs(`/shop/${p.slug}`),
-    lastModified: newest(UPDATED.shop, getCompareDrone(p.slug) ? COMPARE_UPDATED : undefined, p.updated),
-    ...(p.image ? { images: [abs(p.image)] } : {}),
-  }));
 
   // Blog: the list page changes whenever a post does, and each post lists its own photos.
   const blogLatest = newest(UPDATED.site, ...posts.map((p) => p.updated));
@@ -110,5 +103,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   ];
 
-  return [...core, ...blogPages, ...comparePages, ...servicePages, ...shopPages];
+  return [...core, ...blogPages, ...comparePages, ...servicePages];
 }

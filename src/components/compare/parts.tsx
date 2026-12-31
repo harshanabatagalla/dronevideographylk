@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { comparePath, drones, getCompareDrone, score, type CompareDrone } from "@/lib/compare";
 import type { Series } from "@/lib/compare-data";
-import { formatLkr, getProduct, lowestPrice } from "@/lib/shop";
 import { getDrone } from "@/lib/content";
 import type { PickerOption } from "./ComparePicker";
 import { DroneThumb } from "./DroneThumb";
@@ -20,14 +19,6 @@ export function pickerOptions(): PickerOption[] {
 }
 
 export const seriesList = () => SERIES_ORDER.filter((s) => drones.some((d) => d.series === s));
-
-/** Our shop page for this drone and its price line, when we sell it. */
-export function shopInfo(d: CompareDrone): { href: string; price: string } | null {
-  const p = getProduct(d.slug);
-  if (!p) return null;
-  const from = lowestPrice(p);
-  return { href: `/shop/${p.slug}`, price: from ? `from ${formatLkr(from)}` : "ask us for today's price" };
-}
 
 /** Our fleet page, when we fly this drone on paid shoots. */
 export function fleetHref(d: CompareDrone): string | null {

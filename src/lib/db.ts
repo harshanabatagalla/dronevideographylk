@@ -369,25 +369,11 @@ export async function setEnquiryStatus(id: string, status: Enquiry["status"]): P
 
 /* ------------------------------ Orders ----------------------------- */
 
+// The shop closed on 2026-12-31. Orders placed before then stay readable in the admin.
+
 export async function getOrders(): Promise<Order[]> {
   const s = await read();
   return [...(s.orders ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-}
-
-export async function addOrder(
-  data: Omit<Order, "id" | "ref" | "status" | "createdAt">,
-): Promise<Order> {
-  return mutate((s) => {
-    const order: Order = {
-      ...data,
-      id: randomUUID(),
-      ref: `DV-${randomUUID().replace(/-/g, "").slice(0, 6).toUpperCase()}`,
-      status: "new",
-      createdAt: new Date().toISOString(),
-    };
-    s.orders = [...(s.orders ?? []), order];
-    return order;
-  });
 }
 
 export async function setOrderStatus(id: string, status: Order["status"]): Promise<void> {
