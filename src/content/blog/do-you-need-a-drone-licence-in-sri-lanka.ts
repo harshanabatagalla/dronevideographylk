@@ -2,32 +2,33 @@ import type { BlogPost } from "@/lib/blog";
 
 export const droneLicence: BlogPost = {
   slug: "do-you-need-a-drone-licence-in-sri-lanka",
-  title: "Do you need a drone licence in Sri Lanka? The papers explained",
-  seoTitle: "Drone Licence in Sri Lanka: Which Papers You Need",
+  title: "Do you need a drone licence in Sri Lanka? The test and the papers",
+  seoTitle: "Drone Licence in Sri Lanka: Test and Papers",
   description:
-    "Is there a drone licence in Sri Lanka? Not one paper but five: drone registration, Flyer ID, flight approval, insurance and extra letters. Here is each.",
+    "Drone licence in Sri Lanka: the CAASL online test and Flyer ID, the pilot licence planned for commercial work, and the other papers you need before you fly.",
   excerpt:
-    "People search for a drone licence in Sri Lanka and expect one card. What CAASL asks for is five separate papers, and this guide lists them in the order to get them.",
+    "People search for a drone licence in Sri Lanka and expect one card. What CAASL asks for is five separate papers. Here is each one, how the test works and what is planned for commercial pilots.",
   category: "Rules",
   published: "2026-12-24",
-  updated: "2026-12-24",
+  updated: "2026-12-31",
   cover: "theppukulama-mountain",
   keywords: [
     "drone licence Sri Lanka",
     "drone license Sri Lanka",
     "do I need a licence to fly a drone in Sri Lanka",
     "CAASL Flyer ID",
-    "drone pilot certificate Sri Lanka",
+    "drone licence test Sri Lanka",
+    "drone pilot licence Sri Lanka",
   ],
   intro: [
-    "People search for a drone licence in Sri Lanka and expect one card and one fee. There is no single licence. The Civil Aviation Authority of Sri Lanka (CAASL) asks for several separate papers, and each answers a different question: is the drone known, is the pilot trained, is this flight allowed, and who pays if something goes wrong.",
-    "This guide puts the papers side by side and lists them in the order to get them. It follows the current CAASL standard, SLCAIS 053 Edition 02, and the CAASL drones page as we read it in December 2026. Rules change, so confirm anything important with CAASL before you fly.",
+    "People search for a drone licence in Sri Lanka and expect one card and one fee. No single card covers everything. The Civil Aviation Authority of Sri Lanka (CAASL) asks for several separate papers, and each answers a different question: is the drone known, is the pilot trained, is this flight allowed, and who pays if something goes wrong.",
+    "This guide puts the papers side by side and lists them in the order to get them. It follows the current CAASL standard, SLCAIS 053 Edition 02, the CAASL pilot licence manual (SLCAP 4610) and the CAASL drones page, all read again on 31 December 2026. Rules change, so confirm anything important with CAASL before you fly.",
   ],
   blocks: [
     { type: "h2", id: "short-answer", text: "The short answer" },
     {
       type: "p",
-      text: "No, there is no one drone licence in Sri Lanka. The nearest thing is the Flyer ID, which is a pilot certificate. On its own it lets you do nothing. To fly legally you also need the drone registered, insurance if the drone is heavier than 250 g, and an approval for each flight at a named place and time.",
+      text: "Yes, you need a pilot certificate, and it is the nearest thing to a drone licence. CAASL calls it the Flyer ID, and you get it after online training and a test. On its own it does not let you fly. To fly legally you also need the drone registered, insurance if the drone is heavier than 250 g, and an approval for each flight at a named place and time.",
     },
     {
       type: "p",
@@ -65,6 +66,58 @@ export const droneLicence: BlogPost = {
     {
       type: "p",
       text: "More complex flights need a practical test and a medical as well. A licence from another country does not replace the Flyer ID for normal flights. CAASL may accept one for more advanced flights, but its theory exam and medical still apply. So a certificate from home does not let you skip the Sri Lankan one.",
+    },
+
+    { type: "h2", id: "test", text: "What is in the drone licence test" },
+    {
+      type: "p",
+      text: "The [current CAASL standard](https://www.caa.lk/images/stories/pdf/implementing_standards/sn053.pdf) says the test for normal flights is multiple choice and covers four subjects. An older CAASL document, the [pilot licence manual SLCAP 4610](https://www.caa.lk/images/stories/pdf/guidance_materials/subject_specific/flight_operations/SLCAP_4610.pdf) from January 2024, adds the pass mark and the topics inside each subject.",
+    },
+    {
+      type: "table",
+      caption: "The four subjects, with examples of topics from SLCAP 4610.",
+      head: ["Subject", "What to study"],
+      rows: [
+        ["Safety and operating principles", "Checks before a flight, keeping the drone in sight, safe distances from people, lost signal, tiredness, alcohol and medicines"],
+        ["Aviation regulation", "Section 80 of the Civil Aviation Act, the SLCAIS 053 standard, registration, zones, insurance, reporting accidents and privacy"],
+        ["Meteorology", "Reading a forecast, wind and turbulence, cloud, lightning and visibility"],
+        ["Flight performance", "How the drone flies, its limits, battery life, the control link and automatic flight modes"],
+      ],
+    },
+    {
+      type: "ul",
+      items: [
+        "**Pass mark:** 75%, according to SLCAP 4610.",
+        "**Tries:** no more than two in 30 days.",
+        "**How long it lasts:** the standard says the certificate for normal flights is valid for five years. The manual also says a theory pass is valid for 12 months, so apply for the certificate soon after you pass.",
+        "**Proof of who you are:** a valid National Identity Card or passport when you apply.",
+      ],
+    },
+    {
+      type: "p",
+      text: "The two documents do not agree on everything. The 2024 manual calls the training optional, while the 2025 standard says pilots must complete the online training and the exam. The standard is the newer rule, so plan to do both. For study, start with those two documents. We have not found an official set of past questions.",
+    },
+
+    { type: "h2", id: "commercial-licence", text: "The new pilot licence for commercial work" },
+    {
+      type: "p",
+      text: "CAASL has announced a separate licence for people who fly drones for commercial and professional work. Its [news page](https://caa.lk/en/news/608-caasl-to-introduce-licensing-system-for-drone-pilots), last updated in March 2026, says the first evaluation for the licence has taken place. It describes the system as something still to be introduced. We found no start date on the CAASL pages we read, so ask CAASL before you take paid work.",
+    },
+    {
+      type: "table",
+      caption: "The two licence classes in SLCAP 4610, January 2024.",
+      head: ["What it covers", "Class A", "Class S"],
+      rows: [
+        ["Meant for", "Hobby and private flying", "Commercial and other work, with a separate subclass for farming"],
+        ["Theory test", "Multiple choice", "Multiple choice, and it can include written answers"],
+        ["Practical test", "Not listed", "Yes, after the theory test"],
+        ["Medical report", "Not listed", "Yes, from a doctor registered in Sri Lanka"],
+        ["Security clearance", "The manual says all licence holders need it", "Yes, from the Ministry of Defence"],
+      ],
+    },
+    {
+      type: "p",
+      text: "If you are hiring someone and not flying yourself, this is still useful. Ask to see the pilot's papers before you pay. Our guide to [choosing a drone videographer](/blog/how-to-choose-a-drone-videographer-in-sri-lanka) lists the questions to ask.",
     },
     {
       type: "photo",
@@ -125,11 +178,19 @@ export const droneLicence: BlogPost = {
   faqs: [
     {
       q: "Do I need a licence to fly a drone in Sri Lanka?",
-      a: "There is no single licence. You need a Flyer ID as the pilot, the drone registered with CAASL, insurance if the drone is heavier than 250 g, and flight approval for each flight. Visitors follow the same rules as residents.",
+      a: "Yes, you need a pilot certificate, which CAASL calls the Flyer ID. You also need the drone registered with CAASL, insurance if the drone is heavier than 250 g, and flight approval for each flight. Visitors follow the same rules as residents.",
     },
     {
       q: "How much does a drone licence cost in Sri Lanka?",
       a: "CAASL says drone registration and the Flyer ID are issued on payment of a set fee, but its drones page does not list the amounts. Check with CAASL before you apply. Insurance is paid separately to an insurer.",
+    },
+    {
+      q: "Is there a drone licence test in Sri Lanka, and is it online?",
+      a: "Yes. For normal flights, CAASL asks for online training and an online multiple choice exam on safety, regulation, weather and flight performance. Its 2024 manual gives a pass mark of 75%.",
+    },
+    {
+      q: "Do I need a different licence to earn money with a drone?",
+      a: "CAASL has announced a pilot licence for commercial and professional work, with a theory exam, a practical test, a medical and security clearance. We found no published start date on 31 December 2026, so ask CAASL what applies to your work now.",
     },
     {
       q: "Can I fly in Sri Lanka with a drone licence from another country?",

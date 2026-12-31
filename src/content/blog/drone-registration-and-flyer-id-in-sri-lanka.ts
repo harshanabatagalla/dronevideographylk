@@ -10,7 +10,7 @@ export const registration: BlogPost = {
     "Two registrations come before a flight approval in Sri Lanka: your drone and you as the pilot. Here are the forms, what they ask for and what happens after.",
   category: "Rules",
   published: "2026-11-09",
-  updated: "2026-12-25",
+  updated: "2026-12-31",
   cover: "lakegala-peak-meemure",
   keywords: [
     "drone registration Sri Lanka",
@@ -117,7 +117,7 @@ export const registration: BlogPost = {
     },
     {
       type: "p",
-      text: "Visitors follow the same rules. A licence from another country does not replace the Flyer ID for normal flights. CAASL may accept one for more advanced flights, but its theory exam and medical still apply. All the papers are side by side in [do you need a drone licence in Sri Lanka](/blog/do-you-need-a-drone-licence-in-sri-lanka).",
+      text: "Visitors follow the same rules. A licence from another country does not replace the Flyer ID for normal flights. CAASL may accept one for more advanced flights, but its theory exam and medical still apply. The test subjects and all the papers are in [do you need a drone licence in Sri Lanka](/blog/do-you-need-a-drone-licence-in-sri-lanka).",
     },
 
     { type: "h2", id: "fees", text: "Fees and how long it takes" },
