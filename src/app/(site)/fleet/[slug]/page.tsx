@@ -6,10 +6,10 @@ import { Icon } from "@/components/ui/Icon";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { WhatsAppLink } from "@/components/booking/EnquiryCta";
 import { getDrone, getDrones } from "@/lib/db";
-import { getProduct } from "@/lib/shop";
+import { COMPARE_PATH, getCompareDrone } from "@/lib/compare";
 import { getService, servicePath, type Service } from "@/lib/services";
 import { fitDescription, pageMetadata } from "@/lib/seo";
-import { PhotoCredit } from "@/components/shop/PhotoCredit";
+import { PhotoCredit } from "@/components/fleet/PhotoCredit";
 
 /** Which service page fits each "best for" tag on a drone. */
 const TAG_TO_SERVICE: Record<string, string> = {
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const drone = await getDrone(slug);
   if (!drone) return {};
   // Kept for visitors, but not indexed: each page is a short spec card that repeats
-  // /fleet (the indexed hub) and would compete with /shop/<model> for "<model> Sri Lanka".
+  // /fleet (the indexed hub).
   return {
     ...droneMeta(drone),
     robots: { index: false, follow: true },
@@ -75,7 +75,7 @@ export default async function DroneDetailPage({ params }: { params: Promise<{ sl
     new Set(drone.bestFor.map((t) => TAG_TO_SERVICE[t.toLowerCase()]).filter(Boolean)),
   );
   const relatedServices = serviceSlugs.map((s) => getService(s)).filter((s): s is Service => s !== undefined);
-  const product = getProduct(drone.slug);
+  const compared = getCompareDrone(drone.slug);
 
   return (
     <>
@@ -144,7 +144,7 @@ export default async function DroneDetailPage({ params }: { params: Promise<{ sl
         </div>
       </Section>
 
-      {(relatedServices.length > 0 || product) && (
+      {(relatedServices.length > 0 || compared) && (
         <Section className="pb-16">
           <div className="grid gap-6 md:grid-cols-2">
             {relatedServices.length > 0 && (
@@ -166,18 +166,17 @@ export default async function DroneDetailPage({ params }: { params: Promise<{ sl
                 </ul>
               </div>
             )}
-            {product && (
+            {compared && (
               <div className="rounded-3xl border border-night/10 bg-sand/60 p-6">
-                <h2 className="font-display text-xl font-semibold text-night">Want your own {drone.name}?</h2>
+                <h2 className="font-display text-xl font-semibold text-night">How the {drone.name} compares</h2>
                 <p className="mt-2 text-sm text-night/70">
-                  This page is about filming with our drone. If you want to buy one, see the price, the kit and
-                  the common problems in our shop.
+                  See its camera, flight time and weight next to other DJI drones, with a score for each area.
                 </p>
                 <Link
-                  href={`/shop/${product.slug}`}
+                  href={COMPARE_PATH}
                   className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:underline"
                 >
-                  {product.name} in our shop <Icon name="arrow-right" size={14} />
+                  Compare DJI drones <Icon name="arrow-right" size={14} />
                 </Link>
               </div>
             )}

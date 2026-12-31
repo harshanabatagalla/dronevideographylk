@@ -7,7 +7,6 @@ const { COMPARE_NOTES } = loadTs('src/content/compare-notes.ts', { cache });
 const { POPULAR, rows, getCompareDrone } = loadTs('src/lib/compare.ts', { cache });
 const { pairAnswer } = loadTs('src/lib/short-answers.ts', { cache });
 const { minimumCoverLkr, formatCover } = loadTs('src/lib/drone-cover.ts', { cache });
-const { getProduct } = loadTs('src/lib/shop.ts', { cache });
 const { getPost } = loadTs('src/lib/blog.ts', { cache });
 
 const DASHES = /[-‐-―−]/;
@@ -43,7 +42,7 @@ test('notes follow the writing rules', () => {
       assert.ok(!DASHES.test(t), `${key}: dash in "${t.slice(0, 80)}"`);
       const low = t.toLowerCase();
       for (const w of BANNED) assert.ok(!low.includes(w), `${key}: "${w}"`);
-      assert.ok(!/\bRs\b/.test(t), `${key}: prices belong in shop.ts`);
+      assert.ok(!/\bRs\b|\bLKR\b(?! [\d,]*\d)/.test(t), `${key}: no prices in notes`);
     }
     assert.ok(note.body.length >= 3, `${key}: body`);
     assert.match(note.updated, /^\d{4}-\d{2}-\d{2}$/);
@@ -56,25 +55,16 @@ test('links in notes point at real pages', () => {
   for (const { key, texts } of pairs) {
     for (const m of texts.join('\n').matchAll(/\]\(([^)]+)\)/g)) {
       const href = m[1];
-      const ok =
-        href === '/shop' ||
-        popular.has(href) ||
-        (href.startsWith('/shop/') && getProduct(href.slice(6))) ||
-        (href.startsWith('/blog/') && getPost(href.slice(6)));
+      const ok = popular.has(href) || (href.startsWith('/blog/') && getPost(href.slice(6)));
       assert.ok(ok, `${key}: broken link ${href}`);
       assert.notEqual(href, `/compare/${key}`, `${key} links to itself`);
     }
   }
 });
 
-test('a note only says "in our shop" with a listed price when the shop has one', () => {
+test('no note links to the closed shop', () => {
   for (const { key, texts } of pairs) {
-    for (const t of texts) {
-      if (!/listed (rupee )?price|with a rupee price/.test(t)) continue;
-      for (const m of t.matchAll(/\/shop\/([a-z0-9-]+)\)/g)) {
-        assert.ok(getProduct(m[1]).variants.some((v) => v.lkr), `${key}: ${m[1]} has no listed price`);
-      }
-    }
+    for (const t of texts) assert.ok(!/\/shop\b/.test(t), `${key}: links to /shop`);
   }
 });
 

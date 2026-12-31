@@ -25,7 +25,7 @@ The panel appears after the existing footer, without covering page content. Acce
 - No Google script is loaded without accepted consent.
 - Rejection/withdrawal sets Google's `ga-disable` guard before a consent update and removes only the two Analytics cookies. Denied consent mode alone is insufficient because it can allow cookieless pings.
 - Consent lasts 180 days in local storage. Analytics cookies expire after 30 days without renewal on visits. Storage events, pageshow/visibility checks and an expiry timer synchronize choices; inaccessible storage fails closed.
-- Only exact public paths from the static catalog are permitted. Fixed titles and canonical URLs omit query strings, fragments and referrers. Admin/cart/unknown routes are excluded. Form/booking values and WhatsApp URLs are never read.
+- Only exact public paths from the static catalog are permitted. Fixed titles and canonical URLs omit query strings, fragments and referrers. Admin and unknown routes are excluded. Form/booking values and WhatsApp URLs are never read.
 - One manual `page_view` source handles initial load and client navigation. Every tag configuration disables automatic page views. Google may send normal session/engagement events after consent.
 - Advertising consent remains denied; Signals, ad personalization, User-ID and enhanced form/search/link/video/download tracking are not enabled.
 - Referrer/UTM attribution is deliberately omitted initially, so channel reports will be limited.

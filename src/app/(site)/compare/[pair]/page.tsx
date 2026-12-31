@@ -13,7 +13,7 @@ import { CreditLine, DroneThumb } from "@/components/compare/DroneThumb";
 import { ScoreRing } from "@/components/compare/ScoreRing";
 import { SpecRecord } from "@/components/compare/SpecRecord";
 import { VisualCompare } from "@/components/compare/Visuals";
-import { DroneMini, PairCards, fleetHref, pickerOptions, shopInfo } from "@/components/compare/parts";
+import { DroneMini, PairCards, fleetHref, pickerOptions } from "@/components/compare/parts";
 import {
   AREAS,
   COMPARE_PATH,
@@ -40,6 +40,7 @@ import {
   similarTo,
   under250,
   weightLabel,
+  joinList,
   type CompareDrone,
   type Row,
 } from "@/lib/compare";
@@ -47,6 +48,7 @@ import { RULES_PATH } from "@/lib/drone-rules";
 import { pairAnswer, pairNote } from "@/lib/short-answers";
 import { INSURANCE_GUIDE, formatCover, minimumCoverLkr } from "@/lib/drone-cover";
 import { whatsappHref } from "@/lib/site";
+import { SERVICES_PATH } from "@/lib/services";
 import { fitDescription, pageMetadata } from "@/lib/seo";
 
 type Params = { params: Promise<{ pair: string }> };
@@ -94,6 +96,7 @@ export default async function PairPage({ params }: Params) {
   const verdict = ruling(a, b);
   const answer = pairAnswer(a, b);
   const note = pairNote(a, b);
+  const flown = [a, b].filter((d) => fleetHref(d));
   const sa = areaScores(a);
   const sb = areaScores(b);
   const toItem = (r: Row): DiffItem => ({
@@ -234,24 +237,26 @@ export default async function PairPage({ params }: Params) {
       </Section>
 
       <Section className="py-14 sm:py-16">
-        <SectionHeading title="Buy one, or let us fly" align="left" />
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {[a, b].map((d, i) => (
-            <GetCard key={d.slug} d={d} side={i === 0 ? "a" : "b"} />
-          ))}
-          <div className="flex flex-col rounded-3xl bg-night p-6 text-white">
-            <h3 className="font-display text-xl font-semibold">Need the footage, not the drone?</h3>
-            <p className="mt-2 flex-1 text-white/75">
+        <div className="flex flex-col gap-6 rounded-3xl bg-night p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-semibold">Need the footage, not the drone?</h2>
+            <p className="mt-2 text-white/75">
               We film travel, weddings, hotels and property across Sri Lanka, and we handle the drone permits.
+              {flown.length > 0 && ` We fly the ${joinList(flown.map((d) => d.short))} on our own shoots.`}
             </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
             <a
               href={whatsappHref(`Hi! I was comparing the ${a.name} and the ${b.name}. Can you film for me instead?`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-whatsapp mt-5"
+              className="btn btn-whatsapp"
             >
               <Icon name="whatsapp" size={18} /> Ask us on WhatsApp
             </a>
+            <Link href={SERVICES_PATH} className="btn btn-light">
+              See our services
+            </Link>
           </div>
         </div>
       </Section>
@@ -283,7 +288,6 @@ export default async function PairPage({ params }: Params) {
 /* ------------------------------------------------------------------ */
 
 function Side({ d, side }: { d: CompareDrone; side: "a" | "b" }) {
-  const shop = shopInfo(d);
   const fleet = fleetHref(d);
   const tone = side === "a" ? "text-ocean-light" : "text-sunset";
   return (
@@ -305,22 +309,13 @@ function Side({ d, side }: { d: CompareDrone; side: "a" | "b" }) {
         </div>
       </div>
       <p className="mt-3 hidden text-white/75 sm:block">{d.headline}</p>
-      <ul className="mt-3 space-y-1 text-sm">
-        {shop && (
-          <li>
-            <Link href={shop.href} className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
-              In our shop, {shop.price}
-            </Link>
-          </li>
-        )}
-        {fleet && (
-          <li>
-            <Link href={fleet} className="text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white">
-              We fly this drone on our shoots
-            </Link>
-          </li>
-        )}
-      </ul>
+      {fleet && (
+        <p className="mt-3 text-sm">
+          <Link href={fleet} className="text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white">
+            We fly this drone on our shoots
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
@@ -366,37 +361,6 @@ function WhyList({ a, b, side }: { a: CompareDrone; b: CompareDrone; side: "a" |
         </ul>
       ) : (
         <p className="mt-4 text-sm text-night/70">It does not win any spec we score against the {other.short}.</p>
-      )}
-    </div>
-  );
-}
-
-function GetCard({ d, side }: { d: CompareDrone; side: "a" | "b" }) {
-  const shop = shopInfo(d);
-  const fleet = fleetHref(d);
-  const tone = side === "a" ? "text-ocean" : "text-sunset-ink";
-  return (
-    <div className="flex flex-col rounded-3xl border border-night/10 bg-white p-6">
-      <h3 className={`font-display text-xl font-semibold ${tone}`}>{d.name}</h3>
-      <p className="mt-2 flex-1 text-night/75">
-        {shop
-          ? `We sell the ${d.short}, ${shop.price}. Prices are in Sri Lankan rupees.`
-          : `We do not sell the ${d.short} in our shop. Ask us and we will tell you where to find one.`}
-        {fleet && ` We also fly it on our own shoots.`}
-      </p>
-      {shop ? (
-        <Link href={shop.href} className="btn btn-primary mt-5">
-          View in our shop
-        </Link>
-      ) : (
-        <a
-          href={whatsappHref(`Hi! Where can I buy the ${d.name} in Sri Lanka?`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-ghost mt-5"
-        >
-          Ask us about it
-        </a>
       )}
     </div>
   );

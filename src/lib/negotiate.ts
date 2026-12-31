@@ -71,9 +71,8 @@ export function chooseRepresentation(accept: string | null | undefined): Represe
  * check this against every address in the sitemap, so the two cannot drift apart.
  */
 export function hasTextView(pathname: string): boolean {
-  if (pathname === "/" || pathname === "/services" || pathname === "/contact" || pathname === "/shop") return true;
+  if (pathname === "/" || pathname === "/services" || pathname === "/contact") return true;
   if (/^\/services\/[a-z0-9-]+$/.test(pathname)) return true;
-  if (/^\/shop\/[a-z0-9-]+$/.test(pathname)) return pathname !== "/shop/cart";
   if (/^\/blog\/[a-z0-9-]+$/.test(pathname)) return true;
   return false;
 }

@@ -47,7 +47,7 @@ export function proxy(request: NextRequest) {
  * set to keep separate cached copies per Accept header. /agent/... works either way.
  *
  * Left alone: other methods, addresses with a query, the app's own page loads (RSC requests),
- * the admin area (handled above), the cart, the API and static files (not matched at all).
+ * the admin area (handled above), the API and static files (not matched at all).
  */
 function negotiate(request: NextRequest): NextResponse | null {
   if (process.env.AGENT_NEGOTIATION !== "on") return null;

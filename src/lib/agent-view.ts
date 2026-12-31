@@ -3,7 +3,7 @@
  * the facts without the layout. Served at /agent and /agent/<page path>, for example
  * /agent/services/wedding-drone-videography for /services/wedding-drone-videography.
  *
- * Every word comes from the same data the normal pages render: services.ts, blog posts, shop.ts,
+ * Every word comes from the same data the normal pages render: services.ts, blog posts,
  * business-facts.ts and the store (settings, drones, photos). So an edit, a removal or a new page
  * reaches both views in the same deploy. Nothing here is written only for machines: no hidden
  * instructions, no claims the pages do not make.
@@ -16,26 +16,17 @@ import type { Drone, Footage } from "@/lib/content";
 import type { SiteSettings } from "@/lib/db";
 import { BOOKING_STEPS, PRICE_FACTORS, SERVICES_PATH, getService, services, servicePath } from "@/lib/services";
 import { BLOG_PATH, CATEGORIES, HOME_POSTS, formatDate, getPost, getRelated, postPath, posts, type BlogPost } from "@/lib/blog";
-import { SERIES, accessories, formatLkr, getProduct, getProducts, lowestPrice, windLabel, type ShopProduct } from "@/lib/shop";
 import { PERMIT_PATH, RULES_PATH } from "@/lib/drone-rules";
 import {
   HOME_FAQS,
   KEY_FACTS,
   NOT_STATED,
   PRICE_INTRO,
-  PRODUCT_PRICE_NOTE,
   CONTACT_INTRO,
   REPLY_TIME,
   SERVICES_INTRO,
-  SHOP_INTRO,
-  SHOP_WHATSAPP_MESSAGE,
-  SHOP_PAYMENT,
-  SHOP_PRICES,
-  SHOP_REGISTRATION,
   WHAT_TO_SEND,
 } from "@/lib/business-facts";
-import { underFiveLakhs } from "@/lib/short-answers";
-import { priceAnswer, productFaqs, shopFaqs, type Answer } from "@/lib/product-answers";
 import { textViewPath } from "@/lib/negotiate";
 
 export const MARKDOWN_CONTENT_TYPE = "text/markdown; charset=utf-8";
@@ -58,8 +49,6 @@ export function agentPaths(): string[] {
     SERVICES_PATH,
     ...services.map((s) => servicePath(s.slug)),
     "/contact",
-    "/shop",
-    ...getProducts().map((p) => `/shop/${p.slug}`),
     ...posts.map((p) => postPath(p.slug)),
   ];
 }
@@ -160,7 +149,6 @@ function home(data: AgentData): string {
     `## What changes the price\n\n${PRICE_INTRO}\n\n${list(PRICE_FACTORS)}`,
     `## Questions travellers ask us\n\n${HOME_FAQS.map((f) => `### ${f.q}\n\n${md(f.a)}`).join("\n\n")}`,
     `## Latest guides\n\n${list(HOME_POSTS.map(postLink))}`,
-    `## Drone shop\n\n${SHOP_PAYMENT} ${SHOP_PRICES} See ${url("/shop")}.`,
     notStated(),
     nextStep(data, data.settings.whatsappMessage),
     index(),
@@ -171,9 +159,8 @@ function home(data: AgentData): string {
 function index(): string {
   const line = (path: string, title: string) => `* [${title}](${url(path)}), text view: ${url(agentPath(path))}`;
   const groups: [string, string[]][] = [
-    ["Main pages", [line("/", "Home"), line(SERVICES_PATH, "Services"), line("/contact", "Contact"), line("/shop", "Drone shop")]],
+    ["Main pages", [line("/", "Home"), line(SERVICES_PATH, "Services"), line("/contact", "Contact")]],
     ["Services", services.map((s) => line(servicePath(s.slug), s.title))],
-    ["Drones in the shop", getProducts().map((p) => line(`/shop/${p.slug}`, `${p.name} price in Sri Lanka`))],
     ...CATEGORIES.map(
       (c): [string, string[]] => [
         `Guides: ${c.label}`,
@@ -240,74 +227,8 @@ function contact(data: AgentData): string {
     nextStep(data, s.whatsappMessage),
     `## Based in\n\n${s.address}. We film all over the island.`,
     `## What to send us\n\n${list(WHAT_TO_SEND)}`,
-    `## Buying a drone?\n\n${SHOP_PAYMENT} See drone prices in the shop: ${url("/shop")}`,
     socials.length > 0 && `## Our profiles\n\n${list(socials.map(([name, href]) => `${name}: ${href}`))}`,
     keyFacts(),
-    notStated(),
-  ]);
-}
-
-function priceLabel(p: ShopProduct): string {
-  const from = lowestPrice(p);
-  return typeof from === "number" ? `from ${formatLkr(from)}` : "price on request";
-}
-
-const answers = (items: Answer[]) => items.map((f) => `### ${f.q}\n\n${md(f.a)}`).join("\n\n");
-
-function shop(data: AgentData): string {
-  const products = getProducts();
-  return doc([
-    header("DJI drone prices in Sri Lanka", "/shop", data),
-    SHOP_INTRO,
-    `## How payment works\n\n${SHOP_PAYMENT}`,
-    `## About prices\n\n${SHOP_PRICES}`,
-    `## Flying in Sri Lanka\n\n${SHOP_REGISTRATION} Read the drone rules: ${url(RULES_PATH)}`,
-    underFiveLakhs(),
-    ...SERIES.map((series) => {
-      const items = products.filter((p) => p.series === series.key);
-      if (items.length === 0) return null;
-      return `## ${series.label} drones\n\n${series.blurb}\n\n${table(
-        ["Drone", "Released", "Price", "Page"],
-        items.map((p) => [p.name + (p.discontinued ? " (no longer made)" : ""), String(p.released), priceLabel(p), url(`/shop/${p.slug}`)]),
-      )}`;
-    }),
-    `## Batteries, propellers and tools\n\n${table(
-      ["Item", "Fits", "Price"],
-      accessories.map((a) => [a.name, a.fits, typeof a.lkr === "number" ? formatLkr(a.lkr) : "Price on request"]),
-    )}`,
-    `## Questions before you buy\n\n${answers(shopFaqs())}`,
-    notStated(),
-    nextStep(data, SHOP_WHATSAPP_MESSAGE),
-  ]);
-}
-
-function product(slug: string, data: AgentData): string | null {
-  const p = getProduct(slug);
-  if (!p) return null;
-  const path = `/shop/${p.slug}`;
-  const series = SERIES.find((s) => s.key === p.series)?.label ?? p.series;
-  const kits = (p.variants ?? []).map(
-    (v) => `* **${v.label}:** ${typeof v.lkr === "number" ? formatLkr(v.lkr) : "Price on request"}. In the box: ${v.includes}.`,
-  );
-  return doc([
-    header(`${p.name} price in Sri Lanka`, path, data),
-    `${p.headline} ${series} series, released ${p.released}${p.discontinued ? ", no longer made" : ""}.`,
-    `## Kits and prices\n\n${kits.join("\n")}\n\n${PRODUCT_PRICE_NOTE}`,
-    `## How much is the ${p.name} in Sri Lanka?\n\n${priceAnswer(p).map(md).join("\n\n")}`,
-    `## What it is good for\n\n${p.purpose}\n\nBest for: ${p.bestFor.join(", ")}.`,
-    `## How it handles wind\n\n${windLabel(p)}. ${p.wind.note}`,
-    `## Specs\n\n${list(p.specs.map((s) => `${s.label}: ${s.value}`))}`,
-    `## Why buy the ${p.name}\n\n${list(p.benefits)}`,
-    `## Common problems\n\n${list(p.issues)}`,
-    `## Good to know\n\n${list([
-      ...p.goodToKnow,
-      `Register your drone with the Civil Aviation Authority of Sri Lanka (CAASL) before flying. Read the Sri Lanka drone rules: ${url(RULES_PATH)}`,
-    ])}`,
-    `## Before you fly it here\n\n${answers(productFaqs(p))}`,
-    `## How to order\n\n${SHOP_PAYMENT}\n\n* Order on the page: ${url(path)}\n* Ask about price and stock on WhatsApp: ${buildWhatsappHref(
-      data.settings.whatsapp,
-      `Hi! I would like the price and stock for the ${p.name} (${p.variants?.[0]?.label ?? "Standard"}).`,
-    )}`,
     notStated(),
   ]);
 }
@@ -355,10 +276,8 @@ export function renderAgentView(path: string, data: AgentData): string | null {
   if (path === "/") return home(data);
   if (path === SERVICES_PATH) return servicesHub(data);
   if (path === "/contact") return contact(data);
-  if (path === "/shop") return shop(data);
   const [, section, slug] = path.split("/");
   if (section === "services") return service(slug, data);
-  if (section === "shop") return product(slug, data);
   if (section === "blog") return post(slug, data);
   return null;
 }

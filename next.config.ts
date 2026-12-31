@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Fleet drones were renamed; keep the old links working.
+  // Old addresses that moved; keep the links working.
   async redirects() {
     return [
       { source: "/fleet/skymaster-pro", destination: "/fleet/dji-air-3", permanent: true },
@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
       { source: "/fleet/summit-explorer", destination: "/fleet/dji-mavic-4-pro", permanent: true },
       { source: "/fleet/long-range-6k-drone", destination: "/fleet/dji-mavic-4-pro", permanent: true },
       { source: "/fleet/dji-mavic-2-pro", destination: "/fleet", permanent: true },
+      // The drone shop closed on 2026-12-31 so the site can focus on filming. Its old pages
+      // (the list, the cart and every product) send visitors to the services instead.
+      { source: "/shop", destination: "/services", permanent: true },
+      { source: "/shop/:path*", destination: "/services", permanent: true },
+      { source: "/agent/shop", destination: "/agent/services", permanent: true },
+      { source: "/agent/shop/:path*", destination: "/agent/services", permanent: true },
     ];
   },
   images: {

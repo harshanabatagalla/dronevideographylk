@@ -10,7 +10,7 @@ export const djiNames: BlogPost = {
     "DJI sells drones in six families with a long list of letters and numbers. Here is how to read the names, and why the weight matters for insurance in Sri Lanka.",
   category: "Drones",
   published: "2026-12-24",
-  updated: "2026-12-24",
+  updated: "2026-12-31",
   cover: "bomburu-ella",
   keywords: [
     "DJI drone names",
@@ -105,7 +105,7 @@ export const djiNames: BlogPost = {
     },
     {
       type: "p",
-      text: "To see two drones side by side, use the [drone comparison pages](/compare). If you want to buy one, read [buying a drone in Sri Lanka](/blog/buying-a-drone-in-sri-lanka) first, then ask about a model in the [shop](/shop).",
+      text: "To see two drones side by side, use the [drone comparison pages](/compare). If you want to buy one, read [buying a drone in Sri Lanka](/blog/buying-a-drone-in-sri-lanka) first.",
     },
   ],
   faqs: [
