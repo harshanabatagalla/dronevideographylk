@@ -120,7 +120,11 @@ export default function ComparePage() {
           <Link href="/blog/dji-drone-names-explained" className="font-semibold text-ocean hover:underline">
             Our guide to DJI drone names
           </Link>{" "}
-          explains the families, the letters and what each one weighs.
+          explains the families, the letters and what each one weighs. If you plan to buy one here, read{" "}
+          <Link href="/blog/buying-a-drone-in-sri-lanka" className="font-semibold text-ocean hover:underline">
+            buying a drone in Sri Lanka
+          </Link>{" "}
+          for the import rules and what to ask the seller.
         </p>
       </Section>
 
