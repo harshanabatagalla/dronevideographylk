@@ -118,7 +118,7 @@ export const buyingDrone: BlogPost = {
       items: [
         "Ask what the price includes, in writing: import duty, taxes and delivery.",
         "Ask for the exact model name. DJI names are easy to mix up, so check it against our [guide to the names](/blog/dji-drone-names-explained).",
-        "Ask if the model is on the CAASL approved drone type list.",
+        "Ask if the model is on the CAASL approved drone type list. We copied the entries for [small DJI drones under 250 g](/blog/flying-a-drone-under-250g-in-sri-lanka) into one table.",
         "Plan for registration, the Flyer ID and insurance, so the first flight is not delayed.",
         "Confirm how and when you pay, and keep the receipt.",
       ],

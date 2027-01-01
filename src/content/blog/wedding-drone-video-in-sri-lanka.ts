@@ -10,7 +10,7 @@ export const weddingDrone: BlogPost = {
     "The shots, the drone rules, the venue letter and the timing for wedding drone video in Sri Lanka, including destination weddings.",
   category: "Shoots",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-26",
   cover: "hiriketiya-bay",
   keywords: [
     "wedding drone video Sri Lanka",
@@ -38,7 +38,7 @@ export const weddingDrone: BlogPost = {
     },
     {
       type: "p",
-      text: "A drone does not replace your photographer or videographer. We can work alongside them on the day, and the aerial shots give their film a change of scene.",
+      text: "A drone does not replace your photographer or videographer. We can work alongside them on the day, and the aerial shots give their film a change of scene. If you want a separate day for the two of you, see our [pre shoot ideas in Sri Lanka](/blog/pre-wedding-shoot-in-sri-lanka).",
     },
     {
       type: "photo",

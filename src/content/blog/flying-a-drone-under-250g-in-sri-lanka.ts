@@ -2,10 +2,10 @@ import type { BlogPost } from "@/lib/blog";
 
 export const under250: BlogPost = {
   slug: "flying-a-drone-under-250g-in-sri-lanka",
-  title: "Flying a drone under 250 g in Sri Lanka",
-  seoTitle: "Flying a Drone Under 250 g in Sri Lanka",
+  title: "Sri Lanka drone laws for drones under 250 g",
+  seoTitle: "Sri Lanka Drone Laws for Drones Under 250 g",
   description:
-    "Do DJI Mini drones under 250 g need registration in Sri Lanka? What the 250 g line changes, what it does not, and the rules for every flight.",
+    "Sri Lanka drone laws under 250 g: a DJI Mini still needs registration, a Flyer ID and flight approval. See what changes, and which models CAASL lists.",
   excerpt:
     "What the 250 g line changes for a small drone in Sri Lanka, and the rules that still apply to a DJI Mini.",
   category: "Rules",
@@ -16,6 +16,7 @@ export const under250: BlogPost = {
     "Sri Lanka drone laws under 250g",
     "can I fly a small drone in Sri Lanka",
     "DJI Mini rules Sri Lanka",
+    "CAASL approved drone list",
     "drone without licence Sri Lanka",
   ],
   intro: [
@@ -23,6 +24,16 @@ export const under250: BlogPost = {
     "That is only partly true here. The 250 g line changes one thing in Sri Lanka, and leaves the rest as it is. This guide explains both, so you know what to sort before your trip.",
   ],
   blocks: [
+    { type: "h2", id: "short-answer", text: "The short answer" },
+    {
+      type: "p",
+      text: "A camera drone under 250 g still has to be registered with the Civil Aviation Authority of Sri Lanka (CAASL). You still need a Flyer ID, and outdoor flights still need approval. What you can leave out is third party insurance. Visitors follow the same flying rules as people who live here.",
+    },
+    {
+      type: "p",
+      text: "We checked this on 27 December 2026 against the [CAASL drones page](https://www.caa.lk/en/drones) and its [drone standard, SLCAIS 053 Edition 02](https://www.caa.lk/images/stories/pdf/implementing_standards/sn053.pdf).",
+    },
+
     { type: "h2", id: "line", text: "What the 250 g line changes" },
     {
       type: "p",
@@ -51,10 +62,45 @@ export const under250: BlogPost = {
       ],
     },
 
+    { type: "h2", id: "approved-list", text: "Small DJI drones on the CAASL approved list" },
+    {
+      type: "p",
+      text: "CAASL keeps a list of drone types it has approved. The [list dated 26 October 2026](https://www.caa.lk/images/pdf/2026_October/Approved_Drone_List_as_of_26102026.pdf) has every small DJI drone in this table. The names are written the way CAASL writes them.",
+    },
+    {
+      type: "table",
+      caption: "Small DJI drones on the CAASL approved drone type list of 26 October 2026",
+      head: ["Model on the list", "Approved on", "CAASL reference"],
+      rows: [
+        ["Mavic Mini", "28 June 2021", "CAASL/APT/0020"],
+        ["Mavic Mini SE", "7 February 2022", "CAASL/APT/0086"],
+        ["Mini 2", "28 June 2021", "CAASL/APT/0024"],
+        ["Mini 2 SE", "24 April 2023", "CAASL/APT/0111"],
+        ["Mini 3 Pro", "17 June 2022", "CAASL/APT/0097"],
+        ["Mini 3", "19 December 2022", "CAASL/APT/0101"],
+        ["Mini 4 Pro", "5 October 2023", "CAASL/APT/0121"],
+        ["Mini 4K", "19 July 2024", "CAASL/APT/0135"],
+        ["Mini 5 Pro", "23 September 2025", "CAASL/APT/0164"],
+        ["Neo", "9 September 2024", "CAASL/APT/0141"],
+        ["Neo 2", "19 November 2025", "CAASL/APT/0168"],
+        ["Flip", "3 January 2025", "CAASL/APT/0147"],
+        ["Lito X1", "30 April 2026", "CAASL/APT/0180"],
+        ["Lito 1", "18 May 2026", "CAASL/APT/0181"],
+      ],
+    },
+    {
+      type: "p",
+      text: "Read the list for what it is. It covers the type of drone, not yours. A Mini 4 Pro on the list still has to be registered in your name, and each flight still needs approval. The list matters most when you import a drone to keep here, because a type that is missing needs its own approval first. CAASL says that can take up to 7 working days. Our guide to [buying a drone in Sri Lanka](/blog/buying-a-drone-in-sri-lanka) has the other import steps.",
+    },
+    {
+      type: "p",
+      text: "Visitors who bring a drone for a short stay do not go through the import process. CAASL sends them to its online portal to ask for flying approval. See [bringing a drone to Sri Lanka](/blog/bringing-a-drone-to-sri-lanka).",
+    },
+
     { type: "h2", id: "weight", text: "Check the real weight" },
     {
       type: "p",
-      text: "The weight printed on the box is the drone with its standard battery. Fit a larger battery, propeller guards, a filter or a light, and many small drones pass 250 g. When that happens the insurance rule applies to you. Weigh the drone the way you will fly it, and write that weight on your forms.",
+      text: "The weight printed on the box is the drone with its standard battery. Fit a larger battery, propeller guards, a filter or a light, and many small drones pass 250 g. When that happens the insurance rule applies to you. CAASL works with the maximum take off weight, which includes everything the drone carries. Weigh the drone the way you will fly it, and check the maximum take off weight in the manual as well.",
     },
     {
       type: "p",
@@ -74,6 +120,10 @@ export const under250: BlogPost = {
     {
       type: "p",
       text: "Light drones also drift more in wind. That matters on the coast in the afternoon and in the hills, where wind funnels through valleys. Our guide to [the best time for drone filming](/blog/best-time-for-drone-filming-in-sri-lanka) explains the monsoon winds for each coast.",
+    },
+    {
+      type: "p",
+      text: "**People below the drone.** The standard treats the lightest class, C0, a little differently. A drone marked C0 may pass over people who are not part of the flight, but it may never fly over a crowd. Do not assume that your drone qualifies because it is small. The class has its own limits, such as a top speed of 19 m/s, so look for the C0 mark on the drone. We would still keep away from people who have not agreed to be near a drone.",
     },
     { type: "photo", id: "bomburu-ella", caption: "Bomburu Ella in Uva, a valley where wind matters for a light drone." },
 
@@ -108,7 +158,15 @@ export const under250: BlogPost = {
     },
     {
       q: "Which drones do not need permission in Sri Lanka?",
-      a: "Only toys fall outside the registration rules. Any camera drone, however small, needs registration and flight approval.",
+      a: "Only toys fall outside the registration rules, and the standard is strict about the word. If the packaging does not mark the drone as suitable for a person under 14, it is not a toy. A camera drone such as a DJI Mini needs registration and flight approval.",
+    },
+    {
+      q: "Is the DJI Mini 4 Pro approved in Sri Lanka?",
+      a: "Yes, as a type. It is on the CAASL approved list of 26 October 2026 with the reference CAASL/APT/0121. You still register your own drone and ask for approval before you fly.",
+    },
+    {
+      q: "Can I fly a small drone over people in Sri Lanka?",
+      a: "Never over a crowd. The standard lets a drone marked C0 pass over people who are not part of the flight, but the safer habit is to keep to one side of them.",
     },
   ],
   related: [

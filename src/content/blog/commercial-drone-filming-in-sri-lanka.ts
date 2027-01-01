@@ -10,7 +10,7 @@ export const commercialDrone: BlogPost = {
     "What a commercial drone flight in Sri Lanka needs: the letters, the timing, the rules for crews from abroad and the cameras for client work.",
   category: "Shoots",
   published: "2026-11-09",
-  updated: "2026-11-09",
+  updated: "2026-12-31",
   cover: "arippu-doric-sunset",
   keywords: [
     "commercial drone filming Sri Lanka",
@@ -61,7 +61,7 @@ export const commercialDrone: BlogPost = {
     { type: "h2", id: "crews", text: "Crews coming from abroad" },
     {
       type: "p",
-      text: "Anyone who flies a drone in Sri Lanka must be registered with CAASL, visitors included. If a pilot already holds a drone licence from another country, CAASL may accept it for more advanced flights, but the pilot still takes its theory exam and medical. Working with a local operator avoids that step for your crew.",
+      text: "Anyone who flies a drone in Sri Lanka must be registered with CAASL, visitors included. If a pilot already holds a drone licence from another country, CAASL may accept it for more advanced flights, but the pilot still takes its theory exam and medical. Working with a local operator avoids that step for your crew. CAASL has also announced a pilot licence for commercial work, and our [drone licence guide](/blog/do-you-need-a-drone-licence-in-sri-lanka) explains what is known so far.",
     },
     {
       type: "p",

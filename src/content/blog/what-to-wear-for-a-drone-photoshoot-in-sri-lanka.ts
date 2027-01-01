@@ -10,7 +10,7 @@ export const whatToWear: BlogPost = {
     "What reads well from high above: colours, fabrics and easy poses for beach, hill and temple shoots in Sri Lanka.",
   category: "Planning",
   published: "2026-12-01",
-  updated: "2026-12-01",
+  updated: "2026-12-26",
   cover: "kalpitiya-sand-islands",
   keywords: [
     "what to wear for a photoshoot in Sri Lanka",
@@ -51,7 +51,7 @@ export const whatToWear: BlogPost = {
     },
     {
       type: "p",
-      text: "For a wedding or a pre shoot, a saree or a lehenga in a strong colour looks wonderful from above. Read [pre wedding shoots in Sri Lanka](/blog/pre-wedding-shoot-in-sri-lanka).",
+      text: "For a wedding or a pre shoot, a saree or a lehenga in a strong colour looks wonderful from above. For places to wear it, read our [pre shoot ideas in Sri Lanka](/blog/pre-wedding-shoot-in-sri-lanka).",
     },
 
     { type: "h2", id: "places", text: "What to wear at each kind of place" },
