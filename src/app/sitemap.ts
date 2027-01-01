@@ -24,7 +24,8 @@ const UPDATED = {
   fleet: "2026-12-31",
   /** The "Read before you book" block. */
   home: "2026-11-09",
-  servicesHub: "2026-11-09",
+  /** A link to the guide on choosing a videographer. */
+  servicesHub: "2027-01-01",
   /** The "What changes the price" list on every service page. */
   services: "2026-12-11",
   /** Links to our guides in each section. RULES_REVIEWED is a separate date: when the rules themselves were re checked. */
@@ -34,8 +35,8 @@ const UPDATED = {
   contact: "2026-12-31",
   /** The shop links on every pair became a box about our filming services. */
   compare: "2026-12-31",
-  /** The shop link in the questions became a link to our services. */
-  compareHub: "2026-12-31",
+  /** A link to the guide on buying a drone. */
+  compareHub: "2027-01-01",
   /** Credits now list only photos on the fleet and comparison pages. */
   credits: "2026-12-31",
 } as const;

@@ -76,7 +76,14 @@ export default function ServicesPage() {
               <Link href="/blog/drone-videography-cost-in-sri-lanka" className="font-semibold text-ocean hover:underline">
                 drone videography cost in Sri Lanka
               </Link>{" "}
-              explains each factor.
+              explains each factor. Still deciding who to book? Read{" "}
+              <Link
+                href="/blog/how-to-choose-a-drone-videographer-in-sri-lanka"
+                className="font-semibold text-ocean hover:underline"
+              >
+                how to choose a drone videographer
+              </Link>
+              .
             </p>
           </section>
 
