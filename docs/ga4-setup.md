@@ -73,7 +73,7 @@ Before activation:
 3. Test actual GA traffic with Tag Assistant and Realtime/DebugView. Confirm no requests/cookies before acceptance, after rejection or after withdrawal, including other tabs and reloads. Check no duplicate page views and no PII in actual event payloads.
 4. Check important public pages, admin reports, mobile layouts and form/booking controls without real submissions. These full production checks remain pending.
 
-The repository's current workflow deploys pushes to `main` to Contabo. Opening this PR does not merge it or publish these changes. Preserve unrelated unpublished work.
+The repository's current workflow deploys pushes to `main` to production. Opening this PR does not merge it or publish these changes. Preserve unrelated unpublished work.
 
 The verified production checkout follows `harshanabatagalla/dronevideographylk`, not the `sankalpabandara/dronevideographylk-1` fork. This integration is based on production commit `aa10de790b8d5cf37498bb36f4bdb69945b89b4b`, preserving the newer SEO, services, navigation and contact-email changes. Deploy through the production repository's existing workflow. The additional deployment key created in the fork has not been authorized on the server and is not required for this workflow.
 

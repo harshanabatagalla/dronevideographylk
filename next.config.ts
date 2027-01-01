@@ -62,8 +62,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "i.ytimg.com" },
-      // Supabase Storage (admin-uploaded media)
-      { protocol: "https", hostname: "*.supabase.co" },
+      // Uploads are stored on this site. If they move to Supabase Storage, add
+      // the project's own host here, never "*.supabase.co": that would let this
+      // site resize and serve pictures from anyone's project.
     ],
   },
 };
